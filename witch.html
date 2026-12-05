@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15131f">
+  <meta name="description" content="平安夜的女巫密谈室。七位玩家，两瓶药剂，各自心中的结局。">
+  <title>女巫密谈室 · 平安夜</title>
+  <style>
+
+:root{color-scheme:dark;--bg:#15131f;--panel:#1e1b2b;--panel-deep:#181522;--panel-soft:#272235;--line:#3b344c;--line-soft:#302a3e;--text:#f5f0e8;--muted:#b3a8c0;--gold:#e7c99a;--gold-dark:#3c3029;--mint:#9bdfc3;--pink:#e5a7c2;--violet:#bea8e6;--radius:20px;font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 12% -10%,#37284470,transparent 48%),var(--bg);color:var(--text)}body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#b79bd2 0.7px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 66%);z-index:-1}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;transition:background .16s,border-color .16s,transform .16s}button:disabled{opacity:.42;cursor:not-allowed}button:active:not(:disabled){transform:translateY(1px)}button,input,select,a{outline-offset:4px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold)}p,h1,h2,h3{margin:0}[hidden]{display:none!important}a{color:inherit}button{min-height:44px}button,input,select{border-radius:10px}input,select{min-width:0;max-width:100%;font-size:1rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);flex-shrink:0}.muted{color:var(--muted);font-size:.9rem;line-height:1.65}.wide{width:100%}.app-shell{max-width:1440px;padding:28px 40px 20px;margin:auto}.masthead{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:17px}.moon-mark{position:relative;width:43px;height:43px;display:block;border:1px solid #a48a64;border-radius:50%;background:radial-gradient(circle at 63% 30%,var(--bg) 0 48%,transparent 49%),linear-gradient(135deg,#f6dfb0,#b49469)}.moon-mark::after{content:"✦";position:absolute;right:-8px;top:-8px;font-size:20px;color:var(--gold);text-shadow:0 0 12px #d5b48755}.eyebrow{color:var(--muted);font-size:.75rem;line-height:1.3;font-weight:600;letter-spacing:.15em;margin-bottom:7px}h1{font-size:1.8rem;letter-spacing:.06em;font-weight:600}h1 span{margin-left:16px;font-size:.85rem;letter-spacing:.1em;color:var(--gold);font-weight:400}h2{font-size:1.2rem;font-weight:600;letter-spacing:.02em}.header-actions{display:flex;align-items:center;gap:6px}.quiet-button{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.4;min-height:44px}.quiet-button:hover{color:var(--text);background:#2b2539}.game-link{color:var(--gold)}.veil-button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #6c5d77;background:#30273c;color:#ecdfef;padding:10px 14px;font-size:.875rem;white-space:nowrap}.veil-button span{font-size:1.2rem}.veil-button:hover{background:#40304e}.status-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #5a475b;border-bottom:1px solid #46364b;padding:18px 5px;margin-bottom:24px}.status-copy{display:flex;align-items:center;gap:16px}.small-orbit{font-size:1.65rem;color:var(--gold);flex-shrink:0}.status-copy h2{font-size:1rem;font-weight:500;margin-bottom:6px}.status-copy p{color:var(--muted);font-size:.875rem;line-height:1.5}.badge{display:inline-flex;justify-content:center;align-items:center;gap:5px;font-size:.75rem;line-height:1.4;padding:6px 10px;border-radius:20px;color:var(--violet);background:#33283f;border:1px solid #544360;white-space:nowrap}.phase-badge{color:var(--gold);border-color:#5d4b3a;background:#302820;font-size:.8125rem;flex-shrink:0}.main-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 17px}.section-heading .eyebrow{margin-bottom:5px}.section-note{font-size:.75rem;line-height:1.5;color:var(--muted);text-align:right}.players-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.player-card{position:relative;min-width:0;min-height:205px;display:flex;flex-direction:column;align-items:stretch;text-align:left;color:var(--text);border:1px solid #4a3c55;border-radius:var(--radius);padding:16px 15px 13px;background:linear-gradient(145deg,#292233,#1c1926 74%);overflow:hidden}.player-card::before{content:"";position:absolute;top:-34px;right:-18px;width:115px;height:115px;border:1px solid #66516c33;border-radius:50%;pointer-events:none}.player-card::after{content:"✦";position:absolute;right:15px;top:14px;color:#9c7a9866;font-size:14px}.player-card:hover{border-color:#a68aaf;background:linear-gradient(145deg,#352940,#211c2d 74%)}.player-card:disabled{opacity:.65}.player-card h3{font-size:1.125rem;line-height:1.3;font-weight:500;margin:6px 0 10px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat-label{font-size:.6875rem;line-height:1.3;color:#c4acbe;letter-spacing:.12em}.sealed-bottles{display:flex;align-items:center;justify-content:center;gap:15px;padding-top:6px;padding-bottom:10px;margin:auto 0}.bottle{display:inline-block;position:relative;width:34px;height:49px;border:1px solid #88718f;border-radius:10px 10px 9px 9px;background:linear-gradient(100deg,#8d71a414,#7a5e8d2b 60%,#6c517a0a);box-shadow:inset 3px 0 0 #b8a0d110}.bottle::before{content:"";position:absolute;width:13px;height:13px;top:-12px;left:9px;border:1px solid #88718f;border-radius:3px 3px 0 0;background:#342a42}.bottle::after{content:"✧";position:absolute;inset:0;display:grid;place-items:center;color:#bd9fc5;font-size:20px}.player-footer{border-top:1px solid #4b3a505e;padding-top:9px;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:#baacc7;font-size:.6875rem;line-height:1.4}.player-footer>span{display:inline-flex;align-items:center;gap:3px}.player-footer strong{font-weight:500;color:var(--gold)}.player-card.winner{border-color:#bfa27a}.player-card.winner::after{content:"✦";color:var(--gold)}.player-card.active{border-color:var(--gold)}.table-footer{display:flex;align-items:center;gap:9px;color:var(--muted);margin-top:14px;padding:11px 3px;font-size:.75rem;line-height:1.5}.seal-star{color:var(--gold);font-size:1.15rem}.table-total{margin-left:auto;white-space:nowrap;color:#d0b6b0}.control-panel{min-width:0;background:linear-gradient(145deg,#262030,#1b1824);border:1px solid #524055;border-radius:var(--radius);padding:22px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}.panel-heading .eyebrow{font-size:.65rem;margin:0;letter-spacing:.13em}.host-tag{font-size:.6875rem;color:var(--gold);border:1px solid #6b563f;border-radius:4px;padding:4px 6px;white-space:nowrap;letter-spacing:.04em}.section-description{color:var(--muted);font-size:.875rem;line-height:1.8;margin-top:12px;margin-bottom:18px}.name-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 9px}.name-fields label{font-size:.75rem;color:var(--muted);line-height:1.4;min-width:0}.name-fields input{display:block;width:100%;border:1px solid #51425e;background:#181421;color:var(--text);min-height:44px;padding:10px 11px;margin-top:5px}.name-fields label:last-child{grid-column:1/-1}.primary-button,.secondary-button,.danger-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:12px 17px;font-size:.9375rem;line-height:1.4;font-weight:500}.primary-button{border:1px solid #efce9b;background:var(--gold);color:#261e28}.primary-button:hover{background:#f4dcb7;border-color:#f8e1bc}.secondary-button{border:1px solid #675570;background:#2d2539;color:#f0e4ef}.secondary-button:hover{background:#3d304b;border-color:#a588ac}.danger-button{border:1px solid #996a80;background:#704056;color:#fff1f4}.control-panel .primary-button{margin-top:17px}.panel-footnote{font-size:.6875rem;color:var(--muted);line-height:1.6;text-align:center;margin-top:14px}.round-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.round-heading h2{font-size:1.4rem;line-height:1.4;overflow-wrap:anywhere}.round-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;margin-bottom:12px}.round-stats>div{padding:14px 10px;border:1px solid #44354e;border-radius:12px;background:#191521;text-align:center}.round-stats strong{display:block;color:var(--gold);font-size:1.7rem;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}.round-stats span,.round-stats small{display:block;font-size:.75rem;color:var(--muted);margin-top:7px}.control-actions{display:flex;flex-direction:column;gap:10px}.control-actions .primary-button{margin-top:12px}.finish-button{width:100%;color:#d4bca0}.host-note{display:flex;align-items:center;gap:12px;border-top:1px solid #423347;padding-top:16px;margin-top:13px;color:var(--muted);font-size:.8125rem;line-height:1.7}.host-note>span{color:var(--gold);font-size:1.3rem}.journal-panel{grid-column:1/-1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;background:#1b1724;border:1px solid var(--line-soft);border-radius:16px;padding:20px 23px}.journal-heading{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-right:1px solid var(--line);padding-right:18px}.journal-heading .eyebrow{font-size:.65rem;letter-spacing:.12em;margin-bottom:5px}.journal-heading h2{font-size:1rem}.journal-heading .section-note{text-align:left;margin-top:7px;font-size:.6875rem;line-height:1.8}.log-list{max-height:190px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#5c416c transparent}.empty-state{display:flex;align-items:center;justify-content:center;gap:12px;min-height:95px;color:var(--muted);text-align:center;font-size:.875rem}.empty-state>span{font-size:1.8rem;color:#917595}.history-entry{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:.875rem;line-height:1.65;color:var(--muted)}.history-entry:first-child{padding-top:0}.history-entry:last-child{border:0;padding-bottom:0}.history-entry strong{font-weight:500;color:#e2d5e3}.history-entry small{color:#a18caf;font-size:.75rem}.page-footer{display:flex;justify-content:space-between;gap:16px;font-size:.6875rem;line-height:1.6;color:#998ca6;padding:19px 3px 0}.runtime-notice{width:min(1360px,calc(100% - 32px));margin:12px auto;padding:12px 16px;border:1px solid #806642;border-radius:10px;background:#342b24;color:#f1dab7;font-size:.875rem;line-height:1.6}
+
+/* Quiet rooms: secrets live in a closable, separate layer. */
+dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid #806586;border-radius:22px;background:var(--panel);color:var(--text);padding:27px;box-shadow:0 30px 120px #0009}dialog:not([open]){display:none}dialog::backdrop{background:#08050edb;backdrop-filter:blur(7px)}.dialog-fallback[open]{display:block;position:fixed;inset:auto;top:50%;left:50%;margin:0;transform:translate(-50%,-50%);z-index:1000;box-shadow:0 0 0 100vmax #08050edb,0 30px 120px #0009}.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.dialog-top h2{font-size:1.35rem;line-height:1.4}.dialog-close{font-size:1.8rem;line-height:1;min-width:44px;padding:5px;border:0;background:transparent;color:var(--muted)}.dialog-note{font-size:.875rem;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.field{display:block;color:var(--muted);font-size:.875rem;line-height:1.6}.field input,.field select,.form-grid select,.form-grid input{display:block;width:100%;border:1px solid #62516e;background:#171320;color:var(--text);min-height:46px;margin-top:7px;padding:11px 13px}.field select,.form-grid select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23cbb6d5' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}.field input::placeholder{color:#8d7f9b}.winner-fieldset{padding:0;border:0;margin:23px 0 20px;min-width:0}.winner-fieldset legend{font-size:.9375rem;margin-bottom:8px}.winner-fieldset>.muted{font-size:.8125rem;margin-bottom:12px}.winner-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.winner-fields label,.winner-chip{display:flex;align-items:center;gap:9px;border:1px solid #51405d;border-radius:9px;background:#261e31;min-height:46px;padding:10px 12px;font-size:.875rem}.winner-fields label:has(input:checked){background:#3c302a;border-color:#b19366;color:var(--gold)}.checkbox-line{display:flex;align-items:center;gap:12px;font-size:.9rem;line-height:1.6}.checkbox-line input{margin:0}.checkbox-line strong{font-weight:500}.checkbox-line small{display:block;color:var(--muted);font-size:.8125rem;margin-top:3px}.final-round-option{border-top:1px solid var(--line);padding-top:18px;margin-bottom:22px}.action-row{display:flex;gap:12px;margin-top:18px}.action-row>button{flex:1;min-width:0}.confirm-copy{color:#d2c3d9;font-size:1rem;line-height:1.85;white-space:pre-line}.room-dialog{width:min(830px,calc(100% - 32px));padding:26px 30px 30px}.room-top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #60476c;padding-bottom:18px}.room-person{display:flex;align-items:center;gap:14px}.room-seat{width:42px;height:48px;display:grid;place-items:center;border:1px solid #8f739a;color:var(--gold);font-size:1.1rem;border-radius:20px 20px 8px 8px}.room-person .eyebrow{font-size:.65rem;margin-bottom:6px}.room-person h2{font-size:1.5rem;font-weight:500}.room-top button{min-height:44px;font-size:.875rem;padding:10px 16px}.private-note{display:flex;align-items:center;gap:9px;color:#c6afd2;font-size:.8125rem;line-height:1.7;margin:16px 0 22px}.private-note>span{color:var(--gold)}.identity-card{position:relative;overflow:hidden;padding:22px;border:1px solid #876b91;border-radius:15px;background:linear-gradient(115deg,#352943,#231d30);margin-bottom:20px}.identity-card::after{content:"☾";position:absolute;right:20px;top:9px;font-size:4rem;opacity:.11;line-height:1;pointer-events:none}.identity-card h3{font-size:1.4rem;font-weight:500;letter-spacing:.06em;margin-bottom:9px}.identity-card p{font-size:.9375rem;color:#d6c5df;line-height:1.8;max-width:90%}.identity-card small{display:block;margin-top:6px;font-size:.75rem;line-height:1.6;opacity:.8}.role-harmony{border-color:#5f9c89;background:linear-gradient(115deg,#1f3b36,#1d2b2b)}.role-harmony h3{color:var(--mint)}.role-harmony p{color:#bcdace}.role-purity{border-color:#a36e8b;background:linear-gradient(115deg,#3c2637,#2c2030)}.role-purity h3{color:var(--pink)}.role-purity p{color:#dec2d0}.role-oracle{border-color:#9b824d;background:linear-gradient(115deg,#3c322a,#2b2430)}.role-oracle h3{color:var(--gold)}.role-oracle p{color:#dfd0b9}.potion-pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 22px}.potion{position:relative;min-height:135px;padding:21px 18px;text-align:center;border:1px solid #5d466e;border-radius:14px;background:#211b2c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.potion h3,.potion strong{font-size:1.15rem;font-weight:500}.potion small,.potion>span:not(.bottle){font-size:.8125rem;opacity:.9}.potion .bottle{width:31px;height:42px;margin:8px 0 4px}.potion .bottle::before{left:8px;width:12px}.potion-a{background:linear-gradient(160deg,#1b3730,#192820);border-color:#4c8c74;color:#b7ead4}.potion-a .bottle{background:linear-gradient(0deg,#88d9b97a 0 67%,#a9ead520 68%);border-color:#86bda8}.potion-a .bottle::before{background:#254c3d;border-color:#86bda8}.potion-a .bottle::after{content:"✦";color:#cff6df}.potion-p{background:linear-gradient(160deg,#3e2436,#2d1a28);border-color:#935b7d;color:#efc2d9}.potion-p .bottle{background:linear-gradient(0deg,#d780b180 0 67%,#e8afd620 68%);border-color:#bb84a6}.potion-p .bottle::before{background:#563348;border-color:#bb84a6}.potion-p .bottle::after{content:"✦";color:#f4d8e8}.room-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}.room-section h3{font-size:1rem;line-height:1.4;font-weight:500;margin-bottom:10px}.room-section>p{font-size:.875rem;line-height:1.75;color:var(--muted);margin-bottom:13px}.room-section .badge{margin-left:8px;vertical-align:middle}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid label{font-size:.875rem;line-height:1.6;color:var(--muted);min-width:0}.room-section .primary-button,.room-section .secondary-button{min-height:44px;font-size:.875rem}.secret-clue{border-left:2px solid #a787b8;padding:13px 16px;background:#2a2036;border-radius:0 10px 10px 0;color:#e5d2ed;font-size:.9rem;line-height:1.75;margin-top:12px}.secret-clue strong{font-weight:500;color:var(--gold)}.secret-clue small{display:block;color:var(--muted);font-size:.75rem;line-height:1.8;margin-top:3px}.result-banner{grid-column:1/-1;padding:24px;border:1px solid #9e8559;border-radius:16px;background:linear-gradient(110deg,#3d322c,#292233);text-align:center;margin-bottom:20px}.result-banner h2,.result-banner h3{font-size:1.5rem;color:var(--gold);margin-bottom:10px}.result-banner p{color:#deceba;line-height:1.8}.result-banner .winner-chip{display:inline-flex;margin:10px 5px 0;border-color:#9f875c;color:var(--gold);background:#3d332c}.help-content{display:flex;flex-direction:column;gap:20px}.help-step{display:flex;gap:16px}.help-step>span{font-size:.75rem;color:var(--gold);border:1px solid #69543e;border-radius:50%;height:29px;width:29px;display:grid;place-items:center;flex-shrink:0;margin-top:2px}.help-step h3{font-size:.9375rem;font-weight:500;line-height:1.6;margin-bottom:6px}.help-step p{font-size:.875rem;color:var(--muted);line-height:1.85}.help-content .dialog-note{margin-top:0}.help-content+.wide{margin-top:23px}.curtain-dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;inset:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,#35263f55,transparent 60%),#15111f;padding:30px}.curtain-dialog.dialog-fallback[open]{top:0;left:0;transform:none}.curtain-content{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.curtain-content .eyebrow{font-size:.75rem;color:#b096ba;margin-bottom:18px}.curtain-content h2{font-size:2rem;font-weight:400;letter-spacing:.12em;line-height:1.6}.curtain-content>p:not(.eyebrow){font-size:.9375rem;color:#b6a3c3;line-height:1.8;margin-top:15px}.curtain-content button{margin-top:35px;min-width:170px}.curtain-moon{position:relative;border:1px solid #6d5175;width:144px;height:144px;display:grid;place-items:center;border-radius:50%;margin-bottom:38px}.curtain-moon::before,.curtain-moon::after{content:"";position:absolute;border:1px solid #61426760;border-radius:50%;inset:-13px}.curtain-moon::after{inset:-27px;border-color:#61426725}.curtain-moon span{width:73px;height:73px;border-radius:50%;background:radial-gradient(circle at 68% 30%,#1e1629 0 48%,transparent 49%),linear-gradient(135deg,#f1d9ad,#a28164)}.curtain-moon i{font-style:normal;font-size:24px;position:absolute;right:18px;top:20px;color:var(--gold)}.curtain-date{color:#8e789c;font-size:.75rem;letter-spacing:.18em;margin-top:62px}.toast{position:fixed;z-index:1100;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;background:#3d2c49;border:1px solid #8e6f9b;border-radius:12px;padding:14px 22px;color:#f6e9fb;font-size:.9rem;line-height:1.6;box-shadow:0 10px 40px #0007;pointer-events:none}
+
+@media(min-width:1440px){.app-shell{padding-top:36px}.players-grid{gap:17px}.player-card{min-height:222px;padding:19px}.bottle{width:37px;height:55px}.bottle::before{left:10px;width:14px}.table-section{padding-top:4px}.control-panel{padding:25px}.main-layout{grid-template-columns:minmax(0,1fr) 340px;gap:28px}}
+@media(max-width:1100px){.app-shell{padding:22px 24px 18px}.main-layout{grid-template-columns:minmax(0,1fr) 285px;gap:20px}.header-actions{gap:2px}.quiet-button{padding:10px 9px;font-size:.8125rem}.veil-button{padding:10px;font-size:.8125rem}.players-grid{gap:10px}.player-card{padding:14px 12px 11px;min-height:196px}.player-card h3{font-size:1rem}.player-footer{font-size:.625rem}.sealed-bottles{gap:12px}.table-footer{font-size:.6875rem;gap:6px}.control-panel{padding:19px}.panel-heading{padding-bottom:14px;margin-bottom:17px}.section-heading .section-note{font-size:.6875rem}.journal-panel{grid-template-columns:170px minmax(0,1fr);gap:21px;padding:18px 20px}}
+@media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.app-shell{padding:15px 24px 13px}.masthead{margin-bottom:15px;gap:15px}.moon-mark{width:36px;height:36px}.brand{gap:13px}.brand .eyebrow{font-size:.625rem;margin-bottom:5px}h1{font-size:1.5rem}h1 span{font-size:.75rem;margin-left:12px}.status-banner{padding:12px 3px;margin-bottom:18px}.status-copy{gap:11px}.status-copy h2{font-size:.9375rem;margin-bottom:4px}.status-copy p{font-size:.75rem}.status-copy .small-orbit{font-size:1.35rem}.main-layout{gap:17px;grid-template-columns:minmax(0,1fr) 280px}.section-heading{margin-bottom:12px}.section-heading h2{font-size:1.05rem}.section-heading .eyebrow{font-size:.625rem;margin-bottom:4px}.player-card{min-height:170px;padding:12px 11px 10px;border-radius:16px}.player-card h3{margin:5px 0 8px;font-size:1rem}.player-card::after{top:10px;right:10px}.seat-label{font-size:.625rem}.sealed-bottles{padding-top:5px;padding-bottom:5px;gap:13px}.bottle{height:39px;width:29px;border-radius:8px}.bottle::before{width:11px;height:11px;left:8px;top:-10px}.bottle::after{font-size:17px}.player-footer{padding-top:7px;margin-top:3px}.table-footer{margin-top:9px;padding:9px 2px}.control-panel{padding:16px 18px;border-radius:17px}.panel-heading{padding-bottom:11px;margin-bottom:14px}.section-description{font-size:.8125rem;line-height:1.7;margin-top:9px;margin-bottom:12px}.name-fields{gap:8px}.name-fields label{font-size:.6875rem}.name-fields input{min-height:44px;padding:8px 9px;margin-top:4px}.control-panel .primary-button{margin-top:12px;padding:10px 13px;font-size:.875rem;min-height:44px}.panel-footnote{font-size:.625rem;margin-top:10px}.round-heading{gap:9px}.round-heading h2{font-size:1.2rem}.round-stats{gap:9px;margin-top:14px;margin-bottom:6px}.round-stats>div{padding:11px 7px}.round-stats strong{font-size:1.5rem}.round-stats span,.round-stats small{font-size:.6875rem;margin-top:5px}.control-actions{gap:8px}.control-actions .secondary-button{font-size:.875rem;padding:10px 12px;min-height:44px}.host-note{font-size:.75rem;padding-top:11px;margin-top:9px;line-height:1.6}.journal-panel{grid-template-columns:170px minmax(0,1fr);padding:15px 19px;gap:20px;border-radius:14px}.journal-heading h2{font-size:.9375rem}.journal-heading .section-note{font-size:.625rem;margin-top:4px}.journal-heading .eyebrow{font-size:.5625rem}.log-list{max-height:115px}.empty-state{min-height:75px;font-size:.8125rem}.history-entry{font-size:.8125rem;padding:7px 0}.page-footer{padding-top:12px;font-size:.625rem}.room-dialog{max-height:94vh;max-height:94dvh;padding:21px 25px}.room-top{padding-bottom:14px}.private-note{margin:12px 0 16px}.identity-card{padding:18px;margin-bottom:15px}.potion-pair{margin:12px 0 18px}.potion{min-height:112px;padding:15px}.room-section{margin-top:18px;padding-top:18px}}
+@media(min-width:761px) and (max-width:1024px) and (orientation:portrait){.app-shell{padding:23px}.main-layout{grid-template-columns:1fr}.control-panel{display:block}.control-panel>#setup-view,.control-panel>#session-view{max-width:100%}.name-fields{grid-template-columns:repeat(4,minmax(0,1fr))}.name-fields label:last-child{grid-column:auto}.control-panel .primary-button{width:auto;min-width:240px}.panel-footnote{text-align:left}.round-stats{max-width:350px}.control-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.control-actions button{width:auto;margin:0!important;flex:1;min-width:170px}.host-note{margin-top:18px}.journal-panel{grid-column:auto}.masthead{gap:12px}.header-actions{gap:0}.brand .eyebrow{font-size:.6rem}h1{font-size:1.5rem}h1 span{display:none}.brand{gap:11px}}
+@media(max-width:760px){.app-shell{padding:22px 18px 18px}.masthead{flex-direction:column;align-items:stretch;gap:18px;margin-bottom:17px}.brand{gap:15px}.moon-mark{width:39px;height:39px}.brand .eyebrow{font-size:.625rem}h1{font-size:1.6rem}h1 span{font-size:.75rem;margin-left:11px}.header-actions{justify-content:space-between;gap:3px}.header-actions .quiet-button{font-size:.8125rem;padding:10px 8px}.veil-button{margin-left:auto}.status-banner{padding:14px 0;margin-bottom:21px;align-items:flex-start;gap:10px}.status-copy{align-items:flex-start;gap:10px}.small-orbit{font-size:1.2rem;margin-top:3px}.status-copy h2{font-size:.9375rem;margin-bottom:7px}.status-copy p{font-size:.75rem;line-height:1.75}.phase-badge{padding:5px 8px;font-size:.6875rem;margin-top:2px}.main-layout{grid-template-columns:1fr;gap:20px}.section-heading{margin-bottom:15px}.section-heading h2{font-size:1.1rem}.section-heading .eyebrow{font-size:.625rem}.section-heading .section-note{font-size:.6875rem;max-width:114px}.players-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.player-card{min-height:182px;padding:15px 15px 12px;border-radius:17px}.player-card h3{font-size:1.125rem}.seat-label{font-size:.6875rem}.player-footer{font-size:.6875rem}.table-footer{flex-wrap:wrap;gap:7px;font-size:.6875rem;padding:9px 0;margin-top:11px}.table-total{margin-left:22px;flex-basis:100%}.control-panel{padding:22px}.control-panel h2{font-size:1.3rem}.name-fields{gap:12px}.name-fields label{font-size:.8125rem}.name-fields input{min-height:47px}.panel-footnote{font-size:.75rem}.journal-panel{display:block;padding:20px}.journal-heading{border-right:0;border-bottom:1px solid var(--line);padding:0 0 15px;margin-bottom:16px}.journal-heading .section-note{font-size:.75rem;margin-top:5px}.journal-heading .eyebrow{font-size:.625rem}.journal-heading h2{font-size:1.1rem}.log-list{max-height:230px}.empty-state{min-height:90px;font-size:.8125rem}.page-footer{flex-direction:column;gap:5px;font-size:.6875rem;padding-top:19px}.room-dialog{padding:20px 19px;width:calc(100% - 20px);max-height:94vh;max-height:94dvh;border-radius:18px}.room-top{gap:12px;padding-bottom:16px}.room-person{gap:10px}.room-seat{height:41px;width:34px;font-size:.9rem}.room-person .eyebrow{font-size:.5rem;letter-spacing:.1em}.room-person h2{font-size:1.3rem}.room-top button{font-size:.8125rem;padding:9px 10px;white-space:nowrap}.private-note{font-size:.75rem;gap:7px;margin:14px 0 18px}.identity-card{padding:19px 17px}.identity-card h3{font-size:1.3rem}.identity-card p{font-size:.875rem;max-width:100%}.potion-pair{gap:11px}.potion{min-height:126px;padding:18px 12px}.room-section{padding-top:19px;margin-top:19px}.form-grid{gap:10px}.form-grid label{font-size:.8125rem}.form-grid input,.form-grid select{padding-left:10px}.action-row{gap:9px;flex-wrap:wrap}.action-row .primary-button,.action-row .secondary-button{padding:11px;font-size:.875rem}dialog{padding:23px 20px;border-radius:18px}.dialog-top h2{font-size:1.2rem}.winner-fields{gap:8px}.winner-fields label{font-size:.8125rem;padding:10px}.checkbox-line{font-size:.875rem}.checkbox-line small{font-size:.75rem}.help-step{gap:12px}.help-step p{font-size:.875rem}.curtain-dialog{padding:20px;border-radius:0}.curtain-content h2{font-size:1.5rem;letter-spacing:.08em}.curtain-content .eyebrow{font-size:.625rem;letter-spacing:.1em}.curtain-content>p:not(.eyebrow){font-size:.875rem}.curtain-date{font-size:.625rem}.toast{font-size:.8125rem;padding:12px 16px;bottom:17px}.result-banner{padding:22px 18px}.result-banner h2,.result-banner h3{font-size:1.25rem}}
+@media(max-width:370px){.app-shell{padding-right:13px;padding-left:13px}.header-actions .quiet-button{padding:9px 6px;font-size:.75rem}.veil-button{font-size:.75rem;padding:9px 8px}.status-banner{flex-wrap:wrap}.phase-badge{margin-left:27px}.room-top button{font-size:.75rem;padding:9px 8px}.room-seat{display:none}.potion-pair{gap:9px}.form-grid{grid-template-columns:1fr}.action-row{flex-direction:column}.winner-fields{grid-template-columns:1fr}}
+@supports(padding:max(0px)){.app-shell{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}.page-footer{padding-bottom:env(safe-area-inset-bottom)}dialog{padding-bottom:max(23px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Shared controls stay comfortable to read and tap on a tablet. */
+.room-close-bottom{margin-top:24px}.header-actions{flex-wrap:wrap}.player-footer{font-size:.8125rem;flex-wrap:wrap}.player-footer>span{white-space:nowrap}.name-fields label{font-size:.875rem}.round-stats span,.round-stats small{font-size:.875rem}.host-table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.6}.host-table th,.host-table td{text-align:left;border-bottom:1px solid var(--line);padding:12px 9px}.host-table th{font-weight:500;color:var(--muted)}.host-table td{color:var(--text)}.host-player{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.host-player h3{font-size:1rem;font-weight:500}.host-player p{font-size:.875rem;color:var(--muted);line-height:1.7}.host-player .potion-pair{margin:0;gap:8px}.host-player .potion{min-height:0;padding:8px 11px}.host-player .potion strong{font-size:.875rem}
+@media(max-width:760px){.header-actions{justify-content:flex-start;gap:2px}.header-actions .veil-button{margin-left:auto}.host-table{font-size:.8125rem}.host-table th,.host-table td{padding:10px 5px}.host-player{flex-wrap:wrap}.host-player .potion-pair{margin-left:auto}.player-footer{font-size:.8125rem}}
+/* Dynamic room and reveal content. */
+.host-table-wrap{overflow-x:auto;margin-top:16px}.revealed-pair{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;flex:1;padding:12px 0}.revealed-pair .badge{font-size:.75rem;min-height:30px;padding:6px 8px}.player-card.is-winner{border-color:#c6a675;background:linear-gradient(145deg,#3a2b36,#251e28 74%)}.player-card.is-winner::after{color:var(--gold)}.history-entry{display:flex;gap:12px;align-items:flex-start}.history-entry>.badge{flex-shrink:0;margin-top:2px}.history-entry .muted{font-size:.8125rem;margin-top:4px}.room-section form>.secondary-button,.room-section form>.primary-button{margin-top:14px}.room-section .potion-pair{margin-bottom:0}.player-card .player-footer{font-size:.75rem}.room-top .room-person .eyebrow{font-size:.625rem}.room-top .room-person h2{font-size:1.4rem}
+@media(max-width:760px){.room-top .room-person .eyebrow{font-size:.5rem}.room-top .room-person h2{font-size:1.25rem}.room-top{align-items:flex-start}.room-top>button{margin-top:10px}.host-table th,.host-table td{white-space:nowrap}.history-entry{gap:9px}.revealed-pair{flex-direction:column}}
+.round-stats>span{display:block;margin:0;padding:14px 10px;border:1px solid #44354e;border-radius:12px;background:#191521;text-align:center;font-size:.8125rem;line-height:1.6;color:var(--muted)}.round-stats>span>strong{margin-bottom:6px}
+@media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.round-stats>span{padding:11px 7px;font-size:.75rem}}
+
+</style>
+</head>
+<body>
+  <div id="runtime-notice" class="runtime-notice" role="status">正在点亮密谈室… 如果提示一直保留，请用 Safari 打开游戏网页。</div>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand"><span class="moon-mark" aria-hidden="true"></span><div><p class="eyebrow">CHRISTMAS GAME AFTERNOON</p><h1>女巫密谈室<span>12 / 24</span></h1></div></div>
+      <nav class="header-actions" aria-label="游戏操作"><a class="quiet-button game-link" href="./index.html">数字黑箱</a><button class="quiet-button" id="help-open">玩法</button><button class="quiet-button" id="host-open" disabled>主持总览</button><button class="quiet-button" id="setup-open">重新开局</button><button class="veil-button" id="veil-button"><span aria-hidden="true">☾</span> 暂时遮屏</button></nav>
+    </header>
+
+    <section class="status-banner" aria-label="夜宴进度">
+      <div class="status-copy"><span class="small-orbit" aria-hidden="true">✦</span><div><h2 id="status-title">七位来客，各有所愿</h2><p id="status-copy">让每个人单独来密谈。秘密留在房间里，命运留到最后揭晓。</p></div></div>
+      <span class="badge phase-badge" id="round-badge">等待开局</span>
+    </section>
+
+    <main class="main-layout">
+      <section class="table-section" aria-labelledby="table-title">
+        <div class="section-heading"><div><p class="eyebrow">THE SEVEN GUESTS</p><h2 id="table-title">今晚的席位</h2></div><span class="section-note">点选来客，开始私下密谈</span></div>
+        <div class="players-grid" id="players-grid"></div>
+        <div class="table-footer"><span class="seal-star" aria-hidden="true">✧</span><p>每人两瓶药 · 身份独立分配 · 全员参与到最后</p><span class="table-total">7 解药 / 7 毒药</span></div>
+      </section>
+
+      <aside class="control-panel" aria-label="主持人控制台">
+        <div class="panel-heading"><span class="eyebrow">THE HOST’S DESK</span><span class="host-tag">DM 主控</span></div>
+        <div id="setup-view">
+          <h2>准备这场夜宴</h2><p class="section-description">确认七位来客的名字，然后随机分配身份与药瓶。</p>
+          <form id="setup-form">
+            <div id="name-fields" class="name-fields"></div>
+            <button class="primary-button wide" id="deal-button" type="submit">随机分配，开始游戏</button>
+          </form>
+          <p class="panel-footnote">三位调和派 · 三位纯化派 · 一位占卜师</p>
+        </div>
+        <div id="session-view" hidden>
+          <div class="round-heading"><h2 id="round-title-display">等待第一关</h2><span class="badge" id="round-phase">尚未发放权限</span></div>
+          <p class="section-description" id="round-description">小游戏结束后，给所有人发放查看机会，并为获胜者增加一次换药机会。</p>
+          <div id="round-stats" class="round-stats"></div>
+          <div class="control-actions"><button class="primary-button wide" id="new-round-open">发放本关权限</button><button class="secondary-button wide" id="resolve-open">统一执行换药</button><button class="quiet-button" id="mark-final" hidden>将本关设为收官关</button><button class="quiet-button finish-button" id="finish-open">揭晓最终结局</button></div>
+          <div class="host-note"><span aria-hidden="true">✦</span><p>先逐个密谈、收集指令，<br>再一次性执行换药。</p></div>
+        </div>
+      </aside>
+
+      <section class="journal-panel" aria-labelledby="journal-title"><div class="journal-heading"><div><p class="eyebrow">A TRACE OF THE NIGHT</p><h2 id="journal-title">夜宴手记</h2></div><span class="section-note">只记录进程，秘密不会在这里展开</span></div><div id="log-list" class="log-list"><div class="empty-state"><span aria-hidden="true">✧</span><p>今晚的故事，还没有开始。</p></div></div></section>
+    </main>
+    <footer class="page-footer"><span>一间密谈室 · 七种心思 · 一个平安夜</span><span id="save-status">进度保存在当前浏览器</span></footer>
+  </div>
+
+  <dialog id="room-dialog" class="room-dialog" aria-labelledby="room-title">
+    <div class="room-top"><div class="room-person"><span class="room-seat" id="room-seat">01</span><div><p class="eyebrow">A MOMENT IN PRIVATE</p><h2 id="room-title">来客密谈</h2></div></div><button class="secondary-button" id="room-close" data-close="room-dialog">结束密谈</button></div>
+    <div class="private-note"><span aria-hidden="true">✦</span><p>这一页只给当前来客看。离开前，记得点「结束密谈」。</p></div>
+    <div id="room-body"></div>
+    <button class="secondary-button wide room-close-bottom" data-close="room-dialog">结束密谈，收起秘密</button>
+  </dialog>
+
+  <dialog id="host-dialog" class="room-dialog" aria-labelledby="host-title"><div class="dialog-top"><div><p class="eyebrow">FOR THE HOST ONLY</p><h2 id="host-title">主持人总览</h2></div><button class="secondary-button" id="host-close" data-close="host-dialog">收起总览</button></div><p class="private-note">此页展示所有秘密，仅供主持人查看。</p><div id="host-body"></div><button class="secondary-button wide room-close-bottom" data-close="host-dialog">收起总览</button></dialog>
+
+  <dialog id="round-dialog" aria-labelledby="round-dialog-title">
+    <div class="dialog-top"><div><p class="eyebrow">THE NEXT CHAPTER</p><h2 id="round-dialog-title">发放本关权限</h2></div><button class="dialog-close" data-close="round-dialog" aria-label="关闭权限设置">×</button></div>
+    <form id="round-form">
+      <label class="field">关卡名称<input id="round-title" maxlength="24" autocomplete="off" placeholder="例如：数字黑箱" required></label>
+      <fieldset class="winner-fieldset"><legend>这一关谁赢了？</legend><p class="muted">每个人获得 1 次查看；选中的玩家额外获得 1 次换药。</p><div id="winner-fields" class="winner-fields"></div></fieldset>
+      <label class="checkbox-line final-round-option"><input id="final-round" type="checkbox"><span><strong>这是最后一关</strong><small>请占卜师在执行换药前封存预言。</small></span></label>
+      <button class="primary-button wide" type="submit">发放权限，开始密谈</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-top"><h2 id="confirm-title">确认操作</h2><button class="dialog-close" data-close="confirm-dialog" aria-label="取消操作">×</button></div><p id="confirm-copy" class="confirm-copy"></p><div class="action-row"><button id="confirm-cancel" class="secondary-button" data-close="confirm-dialog">取消</button><button id="confirm-action" class="primary-button">确认</button></div></dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><div><p class="eyebrow">THE RULES OF THE NIGHT</p><h2 id="help-title">今晚怎么玩</h2></div><button class="dialog-close" data-close="help-dialog" aria-label="关闭玩法">×</button></div><div class="help-content">
+    <div class="help-step"><span>01</span><div><h3>各自带着一个愿望</h3><p>七人各拿两瓶药，合计 7 瓶解药与 7 瓶毒药。三位调和派希望最后有 5 或 7 人一解一毒；三位纯化派希望是 1 或 3 人。</p></div></div>
+    <div class="help-step"><span>02</span><div><h3>小游戏，争取改变局面的机会</h3><p>每个大关结束，每人有 1 次查看他人一瓶药的机会，赢家额外有 1 次换药。小游戏的队友，不一定和你拥有相同目标。</p></div></div>
+    <div class="help-step"><span>03</span><div><h3>来密谈，留下你的指令</h3><p>单独找主持人，查看自己的身份和药瓶，使用权限。换药指定两位不同玩家的各一瓶；指令先收集，再由主持人统一随机排序执行。</p></div></div>
+    <div class="help-step"><span>04</span><div><h3>预言封存，结局揭晓</h3><p>占卜师预测最终有 1、3、5、7 中的多少人一解一毒，在最后一关换药前封存。猜中便独立获胜，获胜阵营照常结算。</p></div></div>
+    <p class="dialog-note">可以口头交流、试探或保留秘密。每关的权限不累积，已看到的线索只代表当时的药瓶状态。所有人都参与到最后。</p>
+  </div><button class="primary-button wide" data-close="help-dialog">明白了，开始夜宴</button></dialog>
+
+  <dialog id="curtain-dialog" class="curtain-dialog" aria-labelledby="curtain-title"><div class="curtain-content"><div class="curtain-moon" aria-hidden="true"><span></span><i>✦</i></div><p class="eyebrow">THE ROOM IS KEEPING A SECRET</p><h2 id="curtain-title">请下一位来客入席</h2><p>上一段密谈，已经留在月光里。</p><button class="secondary-button" id="curtain-close">回到主控台</button><span class="curtain-date">CHRISTMAS EVE · 12 / 24</span></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.WitchGame = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const VERSION = 1;
+  const IDS = Object.freeze(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']);
+  const ROLES = Object.freeze({ harmony: '调和派', purity: '纯化派', oracle: '占卜师' });
+  const POTIONS = Object.freeze({ A: '解药', P: '毒药' });
+  const CHOICES = Object.freeze([1, 3, 5, 7]);
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const idOK = id => IDS.includes(id);
+  const slotOK = slot => slot === 0 || slot === 1;
+  const potionOK = potion => potion === 'A' || potion === 'P';
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const last = state => state.rounds[state.rounds.length - 1] || null;
+  const fail = message => { throw new Error(message); };
+
+  function shuffled(items, rng) {
+    const result = items.slice();
+    const random = rng || Math.random;
+    if (typeof random !== 'function') fail('随机函数无效。');
+    for (let i = result.length - 1; i > 0; i -= 1) {
+      const value = random();
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value >= 1) {
+        fail('随机函数必须返回 0 到 1 之间的数。');
+      }
+      const j = Math.floor(value * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function countMixed(state) {
+    return state.players.filter(player => player.potions[0] !== player.potions[1]).length;
+  }
+
+  function resultFor(state) {
+    const mixed = countMixed(state);
+    const winningFaction = mixed >= 5 ? 'harmony' : 'purity';
+    const oracle = state.players.find(player => player.role === 'oracle');
+    const prediction = state.prediction ? state.prediction.value : null;
+    const correct = prediction !== null && prediction === mixed;
+    return {
+      mixedCount: mixed,
+      winningFaction,
+      winners: state.players.filter(player => player.role === winningFaction ||
+        (player.id === oracle.id && correct)).map(player => player.id),
+      oracle: { playerId: oracle.id, prediction, correct },
+    };
+  }
+
+  function commandOK(command, actor) {
+    return object(command) && command.actor === actor && idOK(command.p1) &&
+      idOK(command.p2) && command.p1 !== command.p2 && slotOK(command.s1) && slotOK(command.s2);
+  }
+
+  function sameCommand(a, b) {
+    return ['actor', 'p1', 's1', 'p2', 's2'].every(key => a[key] === b[key]);
+  }
+
+  function quotaMapOK(map) {
+    return object(map) && Object.keys(map).length === IDS.length &&
+      IDS.every(id => own(map, id) && (map[id] === 0 || map[id] === 1));
+  }
+
+  function validateState(state) {
+    try {
+      if (!object(state) || state.version !== VERSION || !['active', 'finished'].includes(state.status)) return false;
+      if (!Array.isArray(state.players) || state.players.length !== 7 || !Array.isArray(state.rounds)) return false;
+      const counts = { A: 0, P: 0, harmony: 0, purity: 0, oracle: 0 };
+      for (let i = 0; i < 7; i += 1) {
+        const player = state.players[i];
+        if (!object(player) || player.id !== IDS[i] || typeof player.name !== 'string' ||
+          !player.name.trim() || player.name.length > 40 || !own(ROLES, player.role) ||
+          !Array.isArray(player.potions) || player.potions.length !== 2 || !player.potions.every(potionOK)) return false;
+        counts[player.role] += 1;
+        player.potions.forEach(potion => { counts[potion] += 1; });
+      }
+      if (counts.A !== 7 || counts.P !== 7 || counts.harmony !== 3 || counts.purity !== 3 || counts.oracle !== 1) return false;
+      if (!CHOICES.includes(countMixed(state))) return false;
+
+      for (let index = 0; index < state.rounds.length; index += 1) {
+        const round = state.rounds[index];
+        if (!object(round) || round.id !== 'r' + (index + 1) || round.number !== index + 1 ||
+          typeof round.title !== 'string' || !round.title.trim() || round.title.length > 80 ||
+          !['open', 'resolved'].includes(round.status) || typeof round.isFinal !== 'boolean' ||
+          !Array.isArray(round.winnerIds) || !round.winnerIds.every(idOK) ||
+          new Set(round.winnerIds).size !== round.winnerIds.length ||
+          !quotaMapOK(round.lookRemaining) || !quotaMapOK(round.swapRemaining) ||
+          !Array.isArray(round.lookLog) || !object(round.swaps) || !Array.isArray(round.resolution)) return false;
+        if ((round.status === 'open' || round.isFinal) && index !== state.rounds.length - 1) return false;
+        const seen = new Set();
+        for (const observation of round.lookLog) {
+          if (!object(observation) || !idOK(observation.actor) || !idOK(observation.target) ||
+            observation.actor === observation.target || !slotOK(observation.slot) ||
+            !potionOK(observation.potion) || seen.has(observation.actor)) return false;
+          seen.add(observation.actor);
+        }
+        if (IDS.some(id => round.lookRemaining[id] !== (round.status === 'open' && !seen.has(id) ? 1 : 0))) return false;
+        if (IDS.some(id => round.swapRemaining[id] !== (round.status === 'open' && round.winnerIds.includes(id) ? 1 : 0))) return false;
+        const submitted = Object.keys(round.swaps);
+        if (submitted.some(actor => !round.winnerIds.includes(actor) || !commandOK(round.swaps[actor], actor))) return false;
+        if (round.status === 'open' && round.resolution.length !== 0) return false;
+        if (round.status === 'resolved') {
+          if (round.resolution.length !== submitted.length || new Set(round.resolution.map(item => item.actor)).size !== submitted.length) return false;
+          if (round.resolution.some(item => !object(item) || !own(round.swaps, item.actor) ||
+            !sameCommand(item, round.swaps[item.actor]))) return false;
+        }
+      }
+      if (state.prediction !== null) {
+        if (!object(state.prediction) || !CHOICES.includes(state.prediction.value)) return false;
+        const round = last(state);
+        if (!round || !round.isFinal || state.prediction.roundId !== round.id) return false;
+      }
+      if (state.status === 'finished') {
+        if (!last(state) || state.rounds.some(round => round.status !== 'resolved')) return false;
+        const expected = resultFor(state);
+        if (!object(state.result) || state.result.mixedCount !== expected.mixedCount ||
+          state.result.winningFaction !== expected.winningFaction ||
+          !Array.isArray(state.result.winners) || JSON.stringify(state.result.winners) !== JSON.stringify(expected.winners) ||
+          !object(state.result.oracle) || state.result.oracle.playerId !== expected.oracle.playerId ||
+          state.result.oracle.prediction !== expected.oracle.prediction || state.result.oracle.correct !== expected.oracle.correct) return false;
+      } else if (state.result !== null) return false;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function checked(state) {
+    if (!validateState(state)) fail('游戏存档无效，请恢复有效备份或重新开始。');
+    return state;
+  }
+
+  function restore(raw) {
+    let state;
+    try { state = typeof raw === 'string' ? JSON.parse(raw) : clone(raw); }
+    catch (_) { fail('无法读取游戏存档。'); }
+    return checked(state);
+  }
+
+  function activeCopy(state) {
+    checked(state);
+    if (state.status !== 'active') fail('游戏已经结算，不能继续行动。');
+    return clone(state);
+  }
+
+  function openRound(state) {
+    const round = last(state);
+    if (!round || round.status !== 'open') fail('请先开启一个大关的行动阶段。');
+    return round;
+  }
+
+  function playerFor(state, id) {
+    if (!idOK(id)) fail('请选择有效的玩家。');
+    return state.players[IDS.indexOf(id)];
+  }
+
+  function createGame(names, rng) {
+    const labels = names === undefined ? IDS.map((_, i) => '玩家' + (i + 1)) : names;
+    if (!Array.isArray(labels) || labels.length !== 7 || labels.some(name =>
+      typeof name !== 'string' || !name.trim() || name.trim().length > 40)) fail('请填写七位玩家的名字，每个名字不超过 40 字。');
+    const roles = shuffled(['harmony', 'harmony', 'harmony', 'purity', 'purity', 'purity', 'oracle'], rng);
+    const potions = shuffled(['A', 'A', 'A', 'A', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P', 'P'], rng);
+    return checked({
+      version: VERSION,
+      status: 'active',
+      players: labels.map((name, index) => ({ id: IDS[index], name: name.trim(), role: roles[index], potions: potions.slice(index * 2, index * 2 + 2) })),
+      rounds: [],
+      prediction: null,
+      result: null,
+    });
+  }
+
+  function currentRound(state) { checked(state); return last(state); }
+  function mixedCount(state) { checked(state); return countMixed(state); }
+
+  function startRound(state, title, winnerIds, options) {
+    const next = activeCopy(state);
+    const previous = last(next);
+    if (previous && previous.status === 'open') fail('请先执行本关的换药指令。');
+    if (previous && previous.isFinal) fail('收官回合之后不能再开启新关。');
+    if (typeof title !== 'string' || !title.trim() || title.trim().length > 80) fail('请填写大关名称，不超过 80 字。');
+    if (!Array.isArray(winnerIds) || !winnerIds.every(idOK) || new Set(winnerIds).size !== winnerIds.length) fail('获胜者名单无效。');
+    const number = next.rounds.length + 1;
+    next.rounds.push({
+      id: 'r' + number, number, title: title.trim(), winnerIds: winnerIds.slice(), status: 'open',
+      isFinal: Boolean(options && options.final),
+      lookRemaining: Object.fromEntries(IDS.map(id => [id, 1])),
+      swapRemaining: Object.fromEntries(IDS.map(id => [id, winnerIds.includes(id) ? 1 : 0])),
+      lookLog: [], swaps: {}, resolution: [],
+    });
+    return checked(next);
+  }
+
+  function look(state, actor, target, slot) {
+    const next = activeCopy(state);
+    const round = openRound(next);
+    playerFor(next, actor);
+    const player = playerFor(next, target);
+    if (actor === target) fail('自己的药瓶可以随时看，查看权限请选择其他玩家。');
+    if (!slotOK(slot)) fail('请选择左瓶或右瓶。');
+    if (round.lookRemaining[actor] !== 1) fail('这位玩家本关的查看机会已用完。');
+    const potion = player.potions[slot];
+    round.lookRemaining[actor] = 0;
+    // This log is private. Public screens must omit the observed potion.
+    round.lookLog.push({ actor, target, slot, potion });
+    return { state: checked(next), potion };
+  }
+
+  function submitSwap(state, actor, p1, s1, p2, s2) {
+    const next = activeCopy(state);
+    const round = openRound(next);
+    playerFor(next, actor);
+    playerFor(next, p1);
+    playerFor(next, p2);
+    if (round.swapRemaining[actor] !== 1) fail('这位玩家本关没有换药权限。');
+    if (p1 === p2) fail('请选择两位不同的玩家，各交换一瓶。');
+    if (!slotOK(s1) || !slotOK(s2)) fail('请选择双方的左瓶或右瓶。');
+    round.swaps[actor] = { actor, p1, s1, p2, s2 };
+    return checked(next);
+  }
+
+  function cancelSwap(state, actor) {
+    const next = activeCopy(state);
+    const round = openRound(next);
+    playerFor(next, actor);
+    if (round.swapRemaining[actor] !== 1) fail('这位玩家本关没有换药权限。');
+    delete round.swaps[actor];
+    return checked(next);
+  }
+
+  function resolveSwaps(state, rng) {
+    const next = activeCopy(state);
+    const round = openRound(next);
+    const order = shuffled(Object.values(round.swaps), rng);
+    for (const command of order) {
+      const first = playerFor(next, command.p1);
+      const second = playerFor(next, command.p2);
+      [first.potions[command.s1], second.potions[command.s2]] = [second.potions[command.s2], first.potions[command.s1]];
+    }
+    round.resolution = order;
+    round.status = 'resolved';
+    IDS.forEach(id => { round.lookRemaining[id] = 0; round.swapRemaining[id] = 0; });
+    return checked(next);
+  }
+
+  function markFinalRound(state) {
+    const next = activeCopy(state);
+    openRound(next).isFinal = true;
+    return checked(next);
+  }
+
+  function lockPrediction(state, value) {
+    const next = activeCopy(state);
+    const round = openRound(next);
+    if (next.prediction !== null) fail('预言已经封存，不能再次修改。');
+    if (!CHOICES.includes(value)) fail('预言只能选择 1、3、5 或 7 人。');
+    round.isFinal = true;
+    next.prediction = { value, roundId: round.id };
+    return checked(next);
+  }
+
+  function settle(state) {
+    checked(state);
+    if (!last(state) || state.rounds.some(round => round.status !== 'resolved')) fail('请先结束所有大关的换药阶段，再揭晓结局。');
+    return resultFor(state);
+  }
+
+  function finishGame(state) {
+    const next = activeCopy(state);
+    next.result = settle(next);
+    next.status = 'finished';
+    return checked(next);
+  }
+
+  return Object.freeze({ VERSION, IDS, ROLES, POTIONS, CHOICES, createGame, validateState, restore,
+    currentRound, mixedCount, startRound, look, submitSwap, cancelSwap, resolveSwaps,
+    markFinalRound, lockPrediction, settle, finishGame });
+});
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const G = window.WitchGame;
+  const KEY = 'christmas-witch-dm-v1';
+  const NAMES_KEY = 'christmas-witch-roster-v1';
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const roleNames = {harmony:'调和派', purity:'纯化派', oracle:'占卜师'};
+  const roleGoals = {
+    harmony:'最终有 5 或 7 人拿着一瓶解药、一瓶毒药，你就获胜。',
+    purity:'最终有 1 或 3 人拿着一瓶解药、一瓶毒药，你就获胜。',
+    oracle:'收官换药前，秘密预测最终混合人数。猜中即可独立获胜。'
+  };
+  const potionNames = {A:'解药', P:'毒药'};
+  let names = Array.from({length:7}, (_, i) => `玩家${i+1}`);
+  let state = null;
+  let activePlayer = null;
+  let pendingConfirm = null;
+  let toastTimer;
+  let storageOK = true;
+  let corruptSave = false;
+
+  function validNames(value) {
+    return Array.isArray(value) && value.length === 7 && value.every(n => typeof n === 'string' && n.trim().length > 0 && n.trim().length <= 20) && new Set(value.map(n => n.trim())).size === 7;
+  }
+  try {
+    const storedNames = JSON.parse(localStorage.getItem(NAMES_KEY));
+    if (validNames(storedNames)) names = storedNames;
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      try { state = G.restore(saved); names = state.players.map(p => p.name); }
+      catch (_) { corruptSave = true; }
+    }
+  } catch (_) { storageOK = false; }
+  try {
+    const incoming = new URLSearchParams(location.hash.slice(1)).get('players');
+    if (incoming && !state) {
+      const roster = incoming.split('|').map(n => n.trim());
+      if (validNames(roster)) {
+        names = roster;
+        try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)); } catch (_) { storageOK = false; }
+      }
+    }
+    if (incoming) history.replaceState(null, '', location.pathname + location.search);
+  } catch (_) { /* The file viewer may not support changing its URL. */ }
+
+  function isOpen(id) { return $(id).hasAttribute('open'); }
+  function showDialog(id) {
+    const dialog = $(id);
+    if (dialog.hasAttribute('open')) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else { dialog.setAttribute('open', ''); dialog.classList.add('dialog-fallback'); }
+  }
+  function hideDialog(id) {
+    const dialog = $(id);
+    if (!dialog.hasAttribute('open')) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
+  }
+  function toast(message) {
+    clearTimeout(toastTimer);
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4200);
+  }
+  function blurInput() {
+    if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) document.activeElement.blur();
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(NAMES_KEY, JSON.stringify(names));
+      storageOK = true;
+      corruptSave = false;
+    } catch (_) { storageOK = false; }
+  }
+  function commit(next) {
+    state = next;
+    names = state.players.map(p => p.name);
+    save();
+    render();
+    if (activePlayer && isOpen('room-dialog')) renderRoom();
+    blurInput();
+  }
+  function attempt(fn) {
+    try { fn(); } catch (error) { toast(error.message || '操作未完成，请再试一次。'); }
+  }
+  function ask(title, copy, action, button='确认') {
+    $('confirm-title').textContent = title;
+    $('confirm-copy').textContent = copy;
+    $('confirm-action').textContent = button;
+    pendingConfirm = action;
+    showDialog('confirm-dialog');
+  }
+  function closeSecrets() {
+    activePlayer = null;
+    $('room-body').replaceChildren();
+    $('room-title').textContent = '密谈室';
+    $('room-seat').textContent = '';
+    $('host-body').replaceChildren();
+    hideDialog('room-dialog');
+    hideDialog('host-dialog');
+    $('toast').hidden = true;
+  }
+  function curtain() {
+    pendingConfirm = null;
+    hideDialog('confirm-dialog');
+    hideDialog('round-dialog');
+    hideDialog('help-dialog');
+    closeSecrets();
+    showDialog('curtain-dialog');
+  }
+  function player(id) { return state.players.find(p => p.id === id); }
+  function round() { return state ? G.currentRound(state) : null; }
+  function optionPlayers(selected, excluded=null) {
+    return state.players.filter(p => p.id !== excluded).map(p => `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  }
+  function optionSlots(selected=0) {
+    return [0,1].map(n => `<option value="${n}" ${n === selected ? 'selected' : ''}>${n === 0 ? '左瓶' : '右瓶'}</option>`).join('');
+  }
+  function locationLabel(id, slot) { return `${player(id).name}的${slot === 0 ? '左瓶' : '右瓶'}`; }
+  function bottle(potion, label) {
+    return `<div class="potion potion-${potion.toLowerCase()}"><span class="bottle bottle-${potion.toLowerCase()}" aria-hidden="true"><i></i></span><span class="muted">${label}</span><strong>${potionNames[potion]}</strong></div>`;
+  }
+
+  function render() {
+    const r = round();
+    const ended = state?.status === 'finished';
+    const open = !!r && r.status === 'open' && !ended;
+    $('setup-view').hidden = !!state;
+    $('session-view').hidden = !state;
+    $('host-open').disabled = !state;
+    $('setup-open').textContent = state ? '重新开局' : '编辑名单';
+    $('save-status').textContent = corruptSave ? '旧进度无法读取；确认重新开局后才会覆盖。' : storageOK ? '进度保存在这台设备的当前浏览器' : '浏览器未能保存进度，请保持此页打开';
+    if (!state) {
+      $('status-title').textContent = '七位来客，十四瓶秘密';
+      $('status-copy').textContent = '先确认名单，再随机分配身份和药瓶。之后请玩家逐一进入密谈室。';
+      $('round-badge').textContent = '开局准备';
+      $('name-fields').innerHTML = names.map((name,i) => `<label class="field"><span>${i+1} 号来客</span><input name="player-${i}" value="${esc(name)}" maxlength="20" autocomplete="off" required></label>`).join('');
+    } else if (ended) {
+      const result = state.result;
+      $('status-title').textContent = `${result.mixedCount} 人各持一解一毒 · ${roleNames[result.winningFaction]}获胜`;
+      const oracle = result.oracle;
+      $('status-copy').textContent = oracle.prediction == null ? '占卜师未封存预言。本局所有身份与药瓶已经揭晓。' : `占卜师预测 ${oracle.prediction} 人，${oracle.correct ? '预测正确，一同获胜' : '未能命中'}。本局所有身份与药瓶已经揭晓。`;
+      $('round-badge').textContent = '平安夜揭晓';
+    } else {
+      $('status-title').textContent = open ? `第 ${r.number} 关 · ${r.title}` : r ? '换药已完成，秘密重新流动' : '身份已分配，邀请第一位来客';
+      $('status-copy').textContent = open ? '点名字进入私人密谈；所有换药指令会在本关结束时统一执行。' : r ? '玩家可以重新查看自己的药瓶。准备好后继续下一关，或收官揭晓。' : '每个人先看自己的身份与药瓶。小游戏结束后，再为这一关发放权限。';
+      $('round-badge').textContent = open ? (r.isFinal ? '收官密谈' : '密谈进行中') : r ? '本关已执行' : '初次密谈';
+    }
+    const people = state ? state.players : names.map((name,i) => ({id:`p${i+1}`,name}));
+    $('players-grid').innerHTML = people.map((p,i) => {
+      const winner = ended && state.result.winners.includes(p.id);
+      const footer = ended ? `${roleNames[p.role]}${winner ? ' · 获胜' : ''}` : open ? `查看 ${r.lookRemaining[p.id]} 次 · ${r.swaps[p.id] ? '换药已提交' : `换药 ${r.swapRemaining[p.id]} 次`}` : state ? '进入私人密谈' : '等待分配身份';
+      return `<button type="button" class="player-card ${winner ? 'is-winner' : ''}" data-player="${p.id}" ${state ? '' : 'disabled'} aria-label="${esc(p.name)}，${ended ? '查看揭晓结果' : '进入密谈'}"><span class="seat-label">${String(i+1).padStart(2,'0')} 号来客</span><h3>${esc(p.name)}</h3>${ended ? `<div class="revealed-pair"><span class="badge potion-${p.potions[0].toLowerCase()}">左 · ${potionNames[p.potions[0]]}</span><span class="badge potion-${p.potions[1].toLowerCase()}">右 · ${potionNames[p.potions[1]]}</span></div>` : '<div class="sealed-bottles" aria-hidden="true"><span class="bottle sealed"><i></i></span><span class="bottle sealed"><i></i></span></div>'}<span class="player-footer">${footer}</span></button>`;
+    }).join('');
+    if (state) {
+      $('round-title-display').textContent = ended ? '本场已结束' : r ? r.title : '等待第一关';
+      $('round-phase').textContent = ended ? '结算完成' : open ? '收集指令' : r ? '换药完成' : '尚未发放权限';
+      $('round-description').textContent = ended ? '可以查看每位玩家的最终身份、药瓶与线索记录。' : open ? '每人查看一次；勾选的关卡赢家额外获得一次换药。未提交换药即视为放弃。' : r?.isFinal ? '收官换药已经执行。所有人到齐后，点击揭晓结算。' : '小游戏结束后填写关卡名和赢家，发放本关权限。';
+      const submitted = open ? Object.keys(r.swaps).length : r ? r.resolution.length : 0;
+      $('round-stats').innerHTML = open ? `<span><strong>${7 - Object.values(r.lookRemaining).reduce((a,b) => a+b,0)} / 7</strong>已查看</span><span><strong>${submitted} / ${r.winnerIds.length}</strong>换药指令</span>` : `<span><strong>${state.rounds.length}</strong>已开启关卡</span><span><strong>${submitted}</strong>本关换药</span>`;
+      $('new-round-open').hidden = ended || open || !!r?.isFinal;
+      $('new-round-open').textContent = r ? '开启下一关权限' : '发放第一关权限';
+      $('resolve-open').hidden = !open;
+      $('resolve-open').textContent = '统一执行本关换药';
+      $('finish-open').hidden = ended || !r || open;
+      const mark = $('mark-final');
+      if (mark) mark.hidden = !open || r.isFinal;
+    }
+    const logs = state ? [...state.rounds].reverse() : [];
+    $('log-list').innerHTML = logs.length ? logs.map(r => `<div class="history-entry"><span class="badge">第 ${r.number} 关</span><div><strong>${esc(r.title)}${r.isFinal ? ' · 收官' : ''}</strong><p class="muted">${r.status === 'resolved' ? `已统一执行 ${r.resolution.length} 次换药` : `密谈中 · 已提交 ${Object.keys(r.swaps).length} 条换药指令`}</p></div></div>`).join('') : '<div class="empty-state">夜宴还没有留下行动记录。</div>';
+  }
+
+  function renderRoom() {
+    const p = player(activePlayer);
+    if (!p) return closeSecrets();
+    const r = round();
+    const open = r?.status === 'open' && state.status !== 'finished';
+    const slot = Number(p.id.slice(1));
+    $('room-title').textContent = `${p.name}的密谈`;
+    $('room-seat').textContent = String(slot).padStart(2,'0');
+    let html = `<section class="identity-card role-${p.role}"><span class="eyebrow">你的秘密身份</span><h3>${roleNames[p.role]}</h3><p>${roleGoals[p.role]}</p></section><section class="room-section"><h3>你现在的两瓶药</h3><div class="potion-pair">${bottle(p.potions[0],'左瓶')}${bottle(p.potions[1],'右瓶')}</div></section>`;
+    if (open) {
+      html += `<section class="room-section"><h3>秘密查看 <span class="badge">剩余 ${r.lookRemaining[p.id]} 次</span></h3>`;
+      if (r.lookRemaining[p.id]) html += `<form id="look-form"><div class="form-grid"><label class="field">查看谁<select id="look-target">${optionPlayers(null,p.id)}</select></label><label class="field">哪一瓶<select id="look-slot">${optionSlots()}</select></label></div><button type="submit" class="secondary-button">查看这瓶药</button></form>`;
+      else {
+        const seen = r.lookLog.find(clue => clue.actor === p.id);
+        html += seen ? `<div class="secret-clue look-result">本关看到：${esc(locationLabel(seen.target,seen.slot))}是<strong>${potionNames[seen.potion]}</strong>。<p class="muted">这条线索已保存，本关查看次数已用完。</p></div>` : '<p class="muted">本关查看次数已用完。</p>';
+      }
+      html += '</section>';
+      const command = r.swaps[p.id];
+      html += `<section class="room-section"><h3>提交换药 <span class="badge">${command ? '已提交，可修改' : `剩余 ${r.swapRemaining[p.id]} 次`}</span></h3>`;
+      if (r.swapRemaining[p.id] || command) {
+        const other = state.players.find(person => person.id !== p.id).id;
+        html += `<p class="muted">选两位不同玩家，各交换一瓶。现在只提交，主持人稍后统一执行。</p><form id="swap-form"><div class="form-grid"><label class="field">第一位<select id="swap-p1">${optionPlayers(command?.p1 || p.id)}</select></label><label class="field">第一瓶<select id="swap-s1">${optionSlots(command?.s1 || 0)}</select></label><label class="field">第二位<select id="swap-p2">${optionPlayers(command?.p2 || other)}</select></label><label class="field">第二瓶<select id="swap-s2">${optionSlots(command?.s2 || 0)}</select></label></div><div class="action-row"><button type="submit" class="primary-button">${command ? '更新换药指令' : '提交换药指令'}</button>${command ? '<button id="swap-cancel" type="button" class="quiet-button">撤回指令</button>' : ''}</div></form>`;
+        if (command) html += `<p class="secret-clue">已提交：${esc(locationLabel(command.p1,command.s1))}，与${esc(locationLabel(command.p2,command.s2))}互换。</p>`;
+      } else html += '<p class="muted">本关没有换药权限。赢得下一关，就能改变药瓶的位置。</p>';
+      html += '</section>';
+    } else html += `<section class="room-section"><p class="muted">${state.status === 'finished' ? '本场已结算，下面保留你的私人线索。' : r ? '本关换药已执行；上方显示的是现在的药瓶。' : '身份和药瓶已分配。玩完第一关后，再来领取查看与换药权限。'}</p></section>`;
+    if (p.role === 'oracle') {
+      html += '<section class="room-section oracle-section"><h3>你的收官预言</h3>';
+      if (state.prediction) html += `<p class="secret-clue">你已封存预言：最终有 <strong>${state.prediction.value} 人</strong>各持一解一毒。预言不能再修改。</p>`;
+      else if (open && r.isFinal) html += '<p class="muted">预测本关换药执行后的最终人数。封存后不能修改。</p><form id="prediction-form"><label class="field">最终混合人数<select id="prediction-value" required><option value="">请选择</option><option value="1">1 人</option><option value="3">3 人</option><option value="5">5 人</option><option value="7">7 人</option></select></label><button class="primary-button" type="submit">封存我的预言</button></form>';
+      else html += `<p class="muted">${state.status === 'finished' || (r?.isFinal && r.status === 'resolved') ? '本局未封存预言，占卜师不会获胜。' : '主持人开启收官关后，在最后一次换药执行前回来封存预言。'}</p>`;
+      html += '</section>';
+    }
+    const clues = state.rounds.flatMap(r => r.lookLog.filter(c => c.actor === p.id).map(c => ({...c,title:r.title,number:r.number}))).reverse();
+    html += `<section class="room-section"><h3>我的私人线索 <span class="badge">${clues.length} 条</span></h3><p class="muted">记录的是查看当时的药，之后可能已经被换走。</p>${clues.length ? clues.map(c => `<div class="secret-clue"><span class="muted">第 ${c.number} 关 · ${esc(c.title)}</span><p>${esc(locationLabel(c.target,c.slot))}：<strong>${potionNames[c.potion]}</strong></p></div>`).join('') : '<p class="empty-state">还没有使用过查看权限。</p>'}</section>`;
+    $('room-body').innerHTML = html;
+  }
+
+  $('players-grid').addEventListener('click', event => {
+    const card = event.target.closest('[data-player]');
+    if (!card || !state) return;
+    closeSecrets();
+    activePlayer = card.dataset.player;
+    renderRoom();
+    showDialog('room-dialog');
+  });
+  $('room-close').addEventListener('click', closeSecrets);
+  $('room-dialog').addEventListener('close', () => {
+    activePlayer = null;
+    $('room-body').replaceChildren();
+    $('room-title').textContent = '密谈室';
+    $('room-seat').textContent = '';
+    $('toast').hidden = true;
+  });
+  $('room-body').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!activePlayer) return;
+    attempt(() => {
+      if (event.target.id === 'look-form') {
+        const outcome = G.look(state, activePlayer, $('look-target').value, Number($('look-slot').value));
+        commit(outcome.state);
+        toast('查看完成，结果已保存到你的私人线索。');
+      } else if (event.target.id === 'swap-form') {
+        commit(G.submitSwap(state, activePlayer, $('swap-p1').value, Number($('swap-s1').value), $('swap-p2').value, Number($('swap-s2').value)));
+        toast('指令已保存，等待主持人统一执行。');
+      } else if (event.target.id === 'prediction-form') {
+        const value = Number($('prediction-value').value);
+        if (![1,3,5,7].includes(value)) throw new Error('请选择 1、3、5 或 7 人。');
+        ask('封存这份预言？', '封存后不能修改，预言会在全场揭晓时公布。', () => {
+          commit(G.lockPrediction(state,value));
+          toast('预言已封存。');
+        }, '确认封存');
+      }
+    });
+  });
+  $('room-body').addEventListener('click', event => {
+    if (event.target.closest('#swap-cancel')) attempt(() => { commit(G.cancelSwap(state,activePlayer)); toast('指令已撤回，可以重新选择。'); });
+  });
+
+  $('setup-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const roster = Array.from({length:7},(_,i) => String(form.get(`player-${i}`) || '').trim());
+    if (!validNames(roster)) return toast('请填写七个不同的名字，每个名字不超过 20 字。');
+    const deal = () => { closeSecrets(); commit(G.createGame(roster)); toast('身份与药瓶已随机分配，可以邀请第一位玩家。'); };
+    if (corruptSave) ask('重新建立本局？', '旧进度无法读取。确认后会用这份新开局覆盖旧进度。', deal, '确认重新开局');
+    else attempt(deal);
+  });
+  $('setup-open').addEventListener('click', () => {
+    if (!state) { $('name-fields').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    ask('重新开一场夜宴？', '当前身份、药瓶、预言和行动记录将清空。七人名单会保留；数字推理游戏的进度不受影响。', () => {
+      closeSecrets();
+      state = null;
+      try { localStorage.removeItem(KEY); } catch (_) { storageOK = false; }
+      render();
+    }, '清空本局，重新开局');
+  });
+  $('new-round-open').addEventListener('click', () => {
+    const nextNumber = state.rounds.length + 1;
+    $('round-title').value = nextNumber === 1 ? '数字黑箱' : `第 ${nextNumber} 大关`;
+    $('final-round').checked = false;
+    $('winner-fields').innerHTML = state.players.map(p => `<label class="winner-chip"><input type="checkbox" name="winner" value="${p.id}"><span>${esc(p.name)}</span></label>`).join('');
+    showDialog('round-dialog');
+  });
+  $('round-form').addEventListener('submit', event => {
+    event.preventDefault();
+    attempt(() => {
+      const title = $('round-title').value.trim();
+      if (!title) throw new Error('先给这一关起个名字。');
+      const winners = [...$('winner-fields').querySelectorAll('input:checked')].map(input => input.value);
+      const next = G.startRound(state,title,winners,{final:$('final-round').checked});
+      hideDialog('round-dialog');
+      commit(next);
+      toast('本关权限已发放，请玩家逐一进入密谈。');
+    });
+  });
+  $('resolve-open').addEventListener('click', () => {
+    const r = round();
+    if (!r || r.status !== 'open') return;
+    const remaining = Object.values(r.lookRemaining).reduce((a,b) => a+b,0);
+    const count = Object.keys(r.swaps).length;
+    const missingPrediction = r.isFinal && !state.prediction;
+    ask('所有密谈都结束了吗？', `本关有 ${count} 条换药指令，将随机排序后一次执行。${remaining ? `还有 ${remaining} 次查看未使用，执行后不再补用。` : ''}${missingPrediction ? '占卜师尚未封存预言；现在执行会放弃本局预测机会。' : ''}未提交的换药视为放弃，执行后不能撤销。`, () => {
+      closeSecrets();
+      commit(G.resolveSwaps(state));
+      toast('换药完成。玩家现在可以查看自己的新药瓶。');
+    }, missingPrediction ? '确认放弃预言并执行' : '随机排序，执行换药');
+  });
+  $('finish-open').addEventListener('click', () => {
+    ask('向所有人揭晓本局？', `将公开七人的身份、当前药瓶和胜负，揭晓后不能继续操作。${state.prediction ? '封存的预言也会一起公布。' : '本局未封存预言，占卜师不会获胜。'}`, () => {
+      closeSecrets();
+      commit(G.finishGame(state));
+    }, '揭晓全场结果');
+  });
+  if ($('mark-final')) $('mark-final').addEventListener('click', () => {
+    ask('将本关设为收官关？', '本关统一换药后，不再开启下一关。请占卜师在执行换药前完成预言。', () => commit(G.markFinalRound(state)), '设为收官关');
+  });
+  $('host-open').addEventListener('click', () => {
+    closeSecrets();
+    const r = round();
+    $('host-body').innerHTML = `<div class="secret-clue"><strong>当前混合人数：${G.mixedCount(state)} 人</strong><p>这个数字只供主持人查看，尚未代表最终胜负。</p></div><div class="host-table-wrap"><table class="host-table"><thead><tr><th>玩家</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${state.players.map(p => `<tr><td>${esc(p.name)}</td><td>${roleNames[p.role]}</td><td>${potionNames[p.potions[0]]}</td><td>${potionNames[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><section class="room-section"><h3>收官预言</h3><p>${state.prediction ? `已封存：${state.prediction.value} 人` : '尚未封存'}</p></section>${r ? `<section class="room-section"><h3>${r.status === 'open' ? '本关待执行指令' : '本关执行顺序'}</h3>${(r.status === 'open' ? Object.values(r.swaps) : r.resolution).map((c,i) => `<p class="secret-clue">${i+1}. ${esc(player(c.actor).name)}：${esc(locationLabel(c.p1,c.s1))}，与${esc(locationLabel(c.p2,c.s2))}互换。</p>`).join('') || '<p class="muted">没有换药指令。</p>'}</section>` : ''}`;
+    showDialog('host-dialog');
+  });
+  $('host-close').addEventListener('click', closeSecrets);
+  $('host-dialog').addEventListener('close', () => { $('host-body').replaceChildren(); });
+  $('help-open').addEventListener('click', () => showDialog('help-dialog'));
+  $('veil-button').addEventListener('click', curtain);
+  $('curtain-close').addEventListener('click', () => hideDialog('curtain-dialog'));
+  $('confirm-action').addEventListener('click', () => {
+    const action = pendingConfirm;
+    pendingConfirm = null;
+    hideDialog('confirm-dialog');
+    if (action) attempt(action);
+  });
+  $('confirm-cancel').addEventListener('click', () => { pendingConfirm = null; hideDialog('confirm-dialog'); });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-close]');
+    if (button) hideDialog(button.dataset.close);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { pendingConfirm = null; closeSecrets(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state) curtain(); });
+  window.addEventListener('pagehide', closeSecrets);
+  window.addEventListener('storage', event => {
+    if (event.key !== KEY) return;
+    closeSecrets();
+    pendingConfirm = null;
+    hideDialog('confirm-dialog');
+    hideDialog('round-dialog');
+    attempt(() => {
+      state = event.newValue ? G.restore(event.newValue) : null;
+      if (state) names = state.players.map(p => p.name);
+      render();
+      showDialog('curtain-dialog');
+    });
+  });
+  render();
+  $('runtime-notice').hidden = true;
+})();
+
+</script>
+</body>
+</html>
