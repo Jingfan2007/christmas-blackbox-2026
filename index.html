@@ -858,6 +858,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   const HOST_PREVIEW=params.get('host')==='1';
   const DEMO=!HOST_PREVIEW&&params.get('demo')==='1';
   const REHEARSAL=DEMO||HOST_PREVIEW;
+  const CHILD_REVISION='cf5d0dd1bcd0';
   const KEY=HOST_PREVIEW?'christmas-afternoon-host-v1':DEMO?'christmas-afternoon-demo-v1':'christmas-afternoon-v1',ROSTER='christmas-witch-roster-v1';
   const $=id=>document.getElementById(id);
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -916,7 +917,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function createNight(roster){const id=globalThis.crypto?.randomUUID?.()||`night-${Date.now()}-${Math.random().toString(36).slice(2)}`;return{version:1,id,roster:roster.map((name,i)=>({id:`p${i+1}`,name})),witch:W.createGame(roster),stageIndex:0,phase:'briefing',demoOracleOutcome:'lose',stages:META.map(m=>({id:m.id,groups:null,status:'pending',scores:[],winners:[],data:freshGame(m)})),extra:null};}
   function selectViews(active){['setup-view','group-view','play-view','embed-view','demo-puzzle-view','final-view'].forEach(id=>$(id).hidden=id!==active);$('whisper-footer').hidden=!(night&&['briefing','whisper'].includes(night.phase));}
   function sendInit(){if(!night)return;const kind=$('game-frame').dataset.kind;const packet={type:'afternoon:init',token:night.id,state:kind==='witch'?night.witch:stage().data.state,teams:{A:'A 队',B:'B 队'}};$('game-frame').contentWindow.postMessage(packet,location.protocol==='file:'?'*':location.origin);}
-  function ensureFrame(kind){const key=`${night.id}:${night.stageIndex}:${kind}:${night.phase}`;if(frameKey===key)return;frameKey=key;$('game-frame').dataset.kind=kind;const url=new URL(kind==='numbers'?'number.html':'witch.html',location.href);url.searchParams.set('hub','1');url.searchParams.set('session',night.id);url.searchParams.set('stage',String(night.stageIndex));$('game-frame').src=url.href;}
+  function ensureFrame(kind){const key=`${night.id}:${night.stageIndex}:${kind}:${night.phase}`;if(frameKey===key)return;frameKey=key;$('game-frame').dataset.kind=kind;const url=new URL(kind==='numbers'?'number.html':'witch.html',location.href);url.searchParams.set('hub','1');url.searchParams.set('v',CHILD_REVISION);url.searchParams.set('session',night.id);url.searchParams.set('stage',String(night.stageIndex));$('game-frame').src=url.href;}
   function renderGroup(groups){$('group-slots').innerHTML=(groups||[]).map((ids,i)=>`<article class="group-team"><p class="eyebrow">${meta().id==='flip'?`席位 ${i+1}`:teamName(i)}</p><div class="member-list">${ids.map(id=>`<span>${esc(person(id).name)}</span>`).join('')}</div></article>`).join('');}
   function groupsForStage(){const ids=night.roster.map(x=>x.id);return meta().sizes?G.makeTeams(ids,meta().sizes):G.shuffle(ids).map(id=>[id]);}
   function teamSummary(s){return s.groups.map((ids,i)=>`<article class="team-summary ${s.data.teamIndex===i?'is-active':''}"><div><strong>${meta().id==='flip'?esc(person(ids[0]).name):teamName(i)}</strong><span class="score-pill">${meta().id==='flip'?s.data.totals[ids[0]]:s.scores[i]} 分</span></div><p class="member-list">${esc(ids.map(id=>person(id).name).join('、'))}</p></article>`).join('');}
