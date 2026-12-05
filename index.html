@@ -68,13 +68,13 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   <div class="app-shell">
     <header class="masthead">
       <div class="brand"><span class="moon-mark" aria-hidden="true"></span><div><p class="eyebrow">CHRISTMAS GAME AFTERNOON</p><h1>平安夜游戏下午</h1></div></div>
-      <nav class="header-actions" aria-label="主持人操作"><span class="date-tag">12 / 24</span><button class="quiet-button" id="demo-toggle">演示模式</button><button class="quiet-button" id="roster-open">名单与开局</button><button class="quiet-button" id="host-tools-open">主持工具</button><button class="veil-button" id="veil-button"><span aria-hidden="true">☾</span> 暂时遮屏</button></nav>
+      <nav class="header-actions" aria-label="主持人操作"><span class="date-tag">12 / 24</span><button class="quiet-button" id="demo-toggle">朋友演示</button><button class="quiet-button" id="host-preview-toggle">主持人预览</button><button class="quiet-button" id="roster-open">名单与开局</button><button class="quiet-button" id="host-tools-open">主持工具</button><button class="veil-button" id="veil-button"><span aria-hidden="true">☾</span> 暂时遮屏</button></nav>
     </header>
 
     <section class="status-banner" aria-label="当前进度"><div class="status-copy"><span class="status-star" aria-hidden="true">✦</span><div><h2 id="status-title">七位来客，五段故事</h2><p id="status-copy">从一场小游戏开始，在每次密谈后，继续下一关。</p></div></div><span class="badge phase-badge" id="phase-badge">开场准备</span></section>
     <section id="demo-toolbar" class="demo-toolbar" hidden aria-label="演示控制">
-      <div><strong>DEMO · 流程演示</strong><p>正式谜题已封存，演示进度单独保存。</p></div>
-      <div class="demo-options"><label class="field">演示结局<select id="demo-outcome"><option value="lose">占卜师未猜中</option><option value="win">占卜师猜中</option></select></label><label class="field" id="demo-winner-field">示例赢家<select id="demo-winner"></select></label></div>
+      <div><strong id="preview-heading">DEMO · 流程演示</strong><p id="preview-copy">正式谜题已封存，演示进度单独保存。</p></div>
+      <div class="demo-options"><label class="field"><span id="preview-outcome-label">演示结局</span><select id="demo-outcome"><option value="lose">占卜师未猜中</option><option value="win">占卜师猜中</option></select></label><label class="field" id="demo-winner-field">示例赢家<select id="demo-winner"></select></label></div>
       <div class="demo-actions"><button id="demo-advance" class="secondary-button">跳过当前环节</button><button id="demo-finale" class="quiet-button">直接看收尾</button></div>
     </section>
     <nav class="stage-nav" id="stage-nav" aria-label="五个大关的进度"></nav>
@@ -854,8 +854,11 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 (() => {
   'use strict';
   const G=window.AfternoonGames,W=window.WitchGame;
-  const DEMO=new URLSearchParams(location.search).get('demo')==='1';
-  const KEY=DEMO?'christmas-afternoon-demo-v1':'christmas-afternoon-v1',ROSTER='christmas-witch-roster-v1';
+  const params=new URLSearchParams(location.search);
+  const HOST_PREVIEW=params.get('host')==='1';
+  const DEMO=!HOST_PREVIEW&&params.get('demo')==='1';
+  const REHEARSAL=DEMO||HOST_PREVIEW;
+  const KEY=HOST_PREVIEW?'christmas-afternoon-host-v1':DEMO?'christmas-afternoon-demo-v1':'christmas-afternoon-v1',ROSTER='christmas-witch-roster-v1';
   const $=id=>document.getElementById(id);
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -893,14 +896,14 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     return n;
   }
   try{const r=JSON.parse(localStorage.getItem(ROSTER));if(validNames(r))names=r;const raw=localStorage.getItem(KEY);if(raw){try{night=restore(raw);names=night.roster.map(x=>x.name);}catch(_){corruptSave=true;}}}catch(_){storageOK=false;}
-  try{const p=new URLSearchParams(location.hash.slice(1)).get('players');if(p&&!night&&validNames(p.split('|'))){names=p.split('|');if(!DEMO)localStorage.setItem(ROSTER,JSON.stringify(names));}if(p)history.replaceState(null,'',location.pathname+location.search);}catch(_){}
+  try{const p=new URLSearchParams(location.hash.slice(1)).get('players');if(p&&!night&&validNames(p.split('|'))){names=p.split('|');if(!REHEARSAL)localStorage.setItem(ROSTER,JSON.stringify(names));}if(p)history.replaceState(null,'',location.pathname+location.search);}catch(_){}
   const stage=()=>night.stages[night.stageIndex];
   const meta=()=>META[night.stageIndex];
   const person=id=>night.roster.find(x=>x.id===id);
   const teamName=i=>`${String.fromCharCode(65+i)} 队`;
   const teamMembers=(s,i)=>s.groups[i].map(id=>person(id).name).join('、');
   const button=(id,label,style='secondary-button',disabled=false)=>`<button type="button" id="${id}" class="${style}" ${disabled?'disabled':''}>${label}</button>`;
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(night));if(!DEMO)localStorage.setItem(ROSTER,JSON.stringify(names));storageOK=true;corruptSave=false;}catch(_){storageOK=false;}if($('save-status'))$('save-status').textContent=storageOK?(DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(night));if(!REHEARSAL)localStorage.setItem(ROSTER,JSON.stringify(names));storageOK=true;corruptSave=false;}catch(_){storageOK=false;}if($('save-status'))$('save-status').textContent=storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';}
   function change(){save();render();}
   function toast(text){clearTimeout(toastHandle);$('toast').textContent=text;$('toast').hidden=false;toastHandle=setTimeout(()=>$('toast').hidden=true,4000);}
   function attempt(fn){try{fn();}catch(e){toast(e.message||'操作未完成');}}
@@ -927,8 +930,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function flipHTML(s){const d=s.data;return `<div class="action-row"><span class="badge">第 ${d.rounds.length+1} 轮 · 允许负分</span>${button('flip-rules-open','玩法速查','quiet-button')}</div><p class="private-note">线下完成整轮后，填写每个人本轮的正负得分，再统一结算。「本轮 0」只清除本轮输入；累计归零是单独的主持修正。</p><div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>玩家</th><th>累计</th><th>本轮增减</th><th>操作</th></tr></thead><tbody>${s.groups.map(([id])=>`<tr><td>${esc(person(id).name)}</td><td>${d.totals[id]}</td><td><input type="number" inputmode="text" step="1" data-flip-delta="${id}" value="${d.draft[id]}" aria-label="${esc(person(id).name)}本轮增减"></td><td><button type="button" class="quiet-button" data-flip-zero="${id}">本轮 0</button><button type="button" class="quiet-button" data-flip-clear="${id}">累计归零</button></td></tr>`).join('')}</tbody></table></div><div class="action-row">${button('flip-commit','结算整轮','primary-button')}${button('flip-undo','撤回上一轮','secondary-button',!d.rounds.length)}</div><div class="round-history">${d.rounds.slice(-4).reverse().map((r,i)=>`<p>${esc(r.label||`第 ${d.rounds.length-i} 轮`)} · ${night.roster.map(p=>`${esc(p.name)} ${r.delta[p.id]>=0?'+':''}${r.delta[p.id]}`).join(' / ')}</p>`).join('')}</div>`;}
   function render(){
     renderDemoControls();if(!night||night.phase!=='final')finale.conceal();
-    $('roster-open').textContent=night?(DEMO?'重新演示':'重新开场'):'编辑名单';$('host-tools-open').disabled=!night;
-    $('save-status').textContent=corruptSave?'旧进度无法读取，请确认后重新开场。':storageOK?(DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';
+    $('roster-open').textContent=night?(HOST_PREVIEW?'重新预览':DEMO?'重新演示':'重新开场'):'编辑名单';$('host-tools-open').disabled=!night;
+    $('save-status').textContent=corruptSave?'旧进度无法读取，请确认后重新开场。':storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';
     $('stage-nav').innerHTML=META.map((m,i)=>`<button class="stage-step ${night&&i===night.stageIndex?'is-active':''} ${night?.stages[i].status==='complete'?'is-complete':''}" data-stage="${i}" ${!night||i>night.stageIndex?'disabled':''}><span class="step-number">${i+1}</span><span class="step-name">${m.title}</span><span class="step-status">${night?.stages[i].status==='complete'?'已完成':night&&i===night.stageIndex?'当前':'待开启'}</span></button>`).join('');
     if(!night){selectViews('setup-view');$('status-title').textContent='五个大关，一场平安夜';$('status-copy').textContent='先确认七人名单，再分配秘密身份。所有关卡与密谈会自动衔接。';$('phase-badge').textContent='准备开场';$('name-fields').innerHTML=names.map((n,i)=>`<label class="field">来客 ${i+1}<input name="person-${i}" maxlength="20" value="${esc(n)}" autocomplete="off" required></label>`).join('');return;}
     const s=stage(),m=meta();
@@ -946,20 +949,26 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function beginWhisper(winners){if(night.phase!=='game'||stage().status==='whisper')return;pauseTimer();const s=stage();s.winners=[...new Set(winners)];s.status='whisper';night.witch=W.startRound(night.witch,{title:meta().title,winnerIds:s.winners,isFinal:night.stageIndex===4});night.phase='whisper';concealChild();change();}
   function endMinigame(){const s=stage(),m=meta();if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
   function candidates(){const ids=night.roster.map(x=>x.id);const entries=night.witch.rounds.flatMap(r=>r.visits);const values=ids.map(id=>entries.filter(v=>v.actor===id&&v.inspection&&[v.inspection.p1,v.inspection.p2].includes(id)).length);const limit=Math.min(...values);return ids.filter((_,i)=>values[i]===limit);}
-  function exportNight(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),mode:DEMO?'demo':'live',game:night},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=DEMO?'平安夜演示存档.json':'平安夜主持存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function exportNight(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),mode:HOST_PREVIEW?'host-preview':DEMO?'demo':'live',game:night},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=HOST_PREVIEW?'平安夜主持预览存档.json':DEMO?'平安夜演示存档.json':'平安夜主持存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${META[i].title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
   function rules(){$('flip-rules-body').innerHTML='<p>轮流选择继续翻牌或停牌；通常翻到重复数字会爆掉。有人集齐七张不同数字牌，或全员停牌／爆掉，本轮结束。</p><p>结算先合计数字，遇 ÷2 先除二向下取整，再处理减分。Brutal Mode 允许本轮负分、向已爆掉者打出修正牌；Flip 7 奖励可选自己加 15，或另一人减 15。</p><p>停牌后仍可能受行动牌影响。特殊牌与连锁效果以规则书为准。</p><p><strong>本活动：</strong>整轮结算后至少一人达到 200 才结束，取总分前三名；与第三名同分者全部算赢家。</p><p><a href="https://gamers-hq.de/media/pdf/fd/17/0a/26_FLIP_7_VENGEANCE_RULES_C.pdf" target="_blank" rel="noopener noreferrer">查看 With a Vengeance 规则书（PDF）</a></p>';show('flip-rules-dialog');}
 
   const finale=window.AfternoonFinale.create({container:$('finale-stage'),getNight:()=>night,save,candidates,toast,isDemo:()=>DEMO});
   function renderDemoControls(){
-    $('demo-toggle').textContent=DEMO?'返回正式场次':'演示模式';
-    $('demo-toolbar').hidden=!DEMO;
-    $('start-night').textContent=DEMO?'开始演示':'开始这场游戏';
+    $('demo-toggle').textContent=DEMO?'返回正式场次':'朋友演示';
+    $('host-preview-toggle').hidden=DEMO;
+    $('host-preview-toggle').textContent=HOST_PREVIEW?'返回正式场次':'主持人预览';
+    $('demo-toolbar').hidden=!REHEARSAL;
+    $('demo-toolbar').setAttribute('aria-label',HOST_PREVIEW?'主持人预览控制':'演示控制');
+    $('preview-heading').textContent=HOST_PREVIEW?'HOST · 全知可跳过':'DEMO · 流程演示';
+    $('preview-copy').textContent=HOST_PREVIEW?'可以查看真实题目与收尾规则，预览进度单独保存。':'正式谜题已封存，演示进度单独保存。';
+    $('preview-outcome-label').textContent=HOST_PREVIEW?'预览结局':'演示结局';
+    $('start-night').textContent=HOST_PREVIEW?'开始主持人预览':DEMO?'开始演示':'开始这场游戏';
     $('demo-outcome').disabled=!night||!!night.witch.prediction;
     $('demo-outcome').value=night?.demoOracleOutcome||'lose';
     $('demo-advance').disabled=!night||night.phase==='final';
     $('demo-finale').disabled=!night||night.phase==='final';
-    $('demo-advance').textContent=({briefing:'跳过身份确认',group:'跳过抽签，进入本关',game:'模拟本关结束',whisper:'跳过剩余密谈',final:'演示已到收尾'})[night?.phase]||'先开始演示';
+    $('demo-advance').textContent=({briefing:'跳过身份确认',group:'跳过抽签，进入本关',game:'模拟本关结束',whisper:'跳过剩余密谈',final:HOST_PREVIEW?'预览已到收尾':'演示已到收尾'})[night?.phase]||(HOST_PREVIEW?'先开始预览':'先开始演示');
     const s=night?stage():null,hasTeams=!!(s?.groups&&night.phase==='game'&&s.id!=='flip');
     $('demo-winner-field').hidden=!hasTeams;
     if(hasTeams){const selected=String(s.data.demoWinner??'0');$('demo-winner').innerHTML=s.groups.map((_,i)=>`<option value="${i}" ${selected===String(i)?'selected':''}>${teamName(i)}</option>`).join('')+`<option value="all" ${selected==='all'?'selected':''}>全部同分</option>`;}
@@ -990,18 +999,20 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     if(night.stageIndex===4){night.witch=W.finishGame(night.witch);night.phase='final';}else{night.stageIndex++;night.phase='group';draftGroups=null;}
   }
   function demoStep(){
-    if(!DEMO||!night)return;concealChild();clearInterval(rolling);rolling=null;$('group-slots').classList.remove('is-rolling');
+    if(!REHEARSAL||!night)return;concealChild();clearInterval(rolling);rolling=null;$('group-slots').classList.remove('is-rolling');
     if(night.phase==='briefing')night.phase='group';else if(night.phase==='group')prepareDemoGame();else if(night.phase==='game')finishDemoGame();else if(night.phase==='whisper')finishDemoVisits();
   }
-  $('demo-toggle').addEventListener('click',()=>{if(night){pauseTimer();save();}concealChild();const u=new URL(location.href);if(DEMO)u.searchParams.delete('demo');else u.searchParams.set('demo','1');location.assign(u.href);});
-  $('demo-outcome').addEventListener('change',e=>{if(DEMO&&night&&!night.witch.prediction){night.demoOracleOutcome=e.target.value;save();}});
-  $('demo-winner').addEventListener('change',e=>{if(DEMO&&night){stage().data.demoWinner=e.target.value;save();}});
+  function switchMode(target){if(night){pauseTimer();save();}concealChild();const u=new URL(location.href);u.searchParams.delete('demo');u.searchParams.delete('host');if(target)u.searchParams.set(target,'1');location.assign(u.href);}
+  $('demo-toggle').addEventListener('click',()=>switchMode(DEMO?null:'demo'));
+  $('host-preview-toggle').addEventListener('click',()=>switchMode(HOST_PREVIEW?null:'host'));
+  $('demo-outcome').addEventListener('change',e=>{if(REHEARSAL&&night&&!night.witch.prediction){night.demoOracleOutcome=e.target.value;save();}});
+  $('demo-winner').addEventListener('change',e=>{if(REHEARSAL&&night){stage().data.demoWinner=e.target.value;save();}});
   $('demo-advance').addEventListener('click',()=>attempt(()=>{demoStep();change();}));
   $('demo-number-next').addEventListener('click',()=>attempt(()=>{demoStep();change();}));
-  $('demo-finale').addEventListener('click',()=>attempt(()=>{if(!DEMO||!night)return;for(let step=0;night.phase!=='final'&&step<20;step++)demoStep();change();}));
+  $('demo-finale').addEventListener('click',()=>attempt(()=>{if(!REHEARSAL||!night)return;for(let step=0;night.phase!=='final'&&step<20;step++)demoStep();change();}));
 
   $('setup-form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);const roster=Array.from({length:7},(_,i)=>String(form.get(`person-${i}`)||'').trim());if(!validNames(roster))return toast('请填写七个不同的名字。');const fn=()=>{names=roster;night=createNight(roster);frameKey='';change();};if(corruptSave)ask('重新开场？','无法读取的旧进度会被新场次覆盖。',fn);else attempt(fn);});
-  $('roster-open').addEventListener('click',()=>{if(!night)return $('name-fields').scrollIntoView({block:'center'});ask(DEMO?'重新开始演示？':'重新开始整个下午？',DEMO?'只清空演示进度，正式场次保持原样。':'五个关卡和女巫进度会清空，七人名单保留。独立版本的试玩存档不受影响。',()=>{concealChild();clearInterval(rolling);rolling=null;draftGroups=null;night=null;frameKey='';try{localStorage.removeItem(KEY);}catch(_){}render();},'确认重新开场');});
+  $('roster-open').addEventListener('click',()=>{if(!night)return $('name-fields').scrollIntoView({block:'center'});ask(HOST_PREVIEW?'重新开始主持人预览？':DEMO?'重新开始演示？':'重新开始整个下午？',REHEARSAL?'只清空当前预览或演示的进度，正式场次保持原样。':'五个关卡和女巫进度会清空，七人名单保留。独立版本的试玩存档不受影响。',()=>{concealChild();clearInterval(rolling);rolling=null;draftGroups=null;night=null;frameKey='';try{localStorage.removeItem(KEY);}catch(_){}render();},'确认重新开场');});
   $('shuffle-start').addEventListener('click',()=>{if(rolling)return;draftGroups=groupsForStage();rolling=setInterval(()=>{draftGroups=groupsForStage();renderGroup(draftGroups);},110);render();$('group-slots').classList.add('is-rolling');});
   $('shuffle-stop').addEventListener('click',()=>{clearInterval(rolling);rolling=null;draftGroups=groupsForStage();stage().groups=draftGroups;save();$('group-slots').classList.remove('is-rolling');render();});
   $('group-confirm').addEventListener('click',()=>attempt(()=>{const s=stage();if(rolling||!s.groups)return;s.scores=s.groups.map(()=>0);s.status='playing';if(meta().id==='words')s.data.pair=G.randomInitialPair();night.phase='game';draftGroups=null;change();}));

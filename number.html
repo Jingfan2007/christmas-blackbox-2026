@@ -203,8 +203,8 @@ dialog:not([open]){display:none}
       label: "第2题",
       title: "最简分数拼接",
       points: 15,
-      description: "把第一个数作分子、第二个数作分母，约分为最简分数，再将分子和分母按此顺序直接拼接，不补前导零。两个数的输入顺序有意义；输入均为 10–99 的整数。",
-      example: "18 & 24 = 34，因为 18/24 约分为 3/4，拼接得到 34。",
+      description: "把第一个数作分子、第二个数作分母，约分为最简分数；分母为 1 时只输出整数，否则将分子和分母按此顺序直接拼接，不补前导零。两个数的输入顺序有意义；输入均为 10–99 的整数。",
+      example: "18 & 24 = 34，因为 18/24 约分为 3/4；24 & 12 = 2，因为 24/12 = 2，整数不再拼接分母 1。",
     },
     {
       id: "r3",
@@ -268,7 +268,8 @@ dialog:not([open]){display:none}
         return String(a + b) + String(Math.abs(a - b));
       case "r2": {
         const divisor = gcd(a, b);
-        return String(a / divisor) + String(b / divisor);
+        const numerator = a / divisor, denominator = b / divisor;
+        return denominator === 1 ? String(numerator) : String(numerator) + String(denominator);
       }
       case "r3": {
         const ascendingDigits = (String(a) + String(b)).split("").sort();
@@ -376,6 +377,21 @@ dialog:not([open]){display:none}
         const r = parsed.rounds[id];
         if (!r || !['A', 'B'].includes(r.turn) || !Array.isArray(r.seen) || !Array.isArray(r.history) || (r.winner !== null && !['A', 'B'].includes(r.winner))) throw new Error('Invalid round');
         if (r.challenge && (!Number.isInteger(r.challenge.a) || !Number.isInteger(r.challenge.b) || !['pending', 'correct', 'wrong'].includes(r.challenge.status))) throw new Error('Invalid challenge');
+        if (id === 'r2') {
+          if (r.latest) r.latest.answer = G.solve(id, r.latest.a, r.latest.b);
+          for (const entry of r.history) {
+            if (entry.kind === 'query') entry.answer = G.solve(id, entry.a, entry.b);
+          }
+          // Keep historical submissions and awarded scores. Only an ongoing
+          // challenge needs its numeric verdict checked against the new rule.
+          if (r.challenge && r.challenge.status !== 'pending' && !r.winner) {
+            const entry = r.history.find(item => item.id === r.challenge.historyId);
+            if (entry && entry.kind === 'verify') {
+              r.challenge.status = G.normalizeAnswer(entry.answer) === G.solve(id, r.challenge.a, r.challenge.b) ? 'correct' : 'wrong';
+              entry.outcome = r.challenge.status;
+            }
+          }
+        }
       }
       for (const t of ['A', 'B']) if (typeof parsed.teams[t] !== 'string') throw new Error('Invalid team');
       return parsed;
@@ -546,11 +562,15 @@ dialog:not([open]){display:none}
       const info = element('div', 'entry-meta');
       info.append(element('span', 'team-label-' + entry.team.toLowerCase(), name(entry.team)), element('span', '', `${entry.kind === 'query' ? '提问' : '验证'} · ${String(r.history.length - idx).padStart(2, '0')}`));
       const equation = element('div', 'entry-equation');
-      equation.append(document.createTextNode(`${entry.a} & ${entry.b} = `), element('strong', '', entry.kind === 'query' || ['correct', 'solved', 'rule-rejected'].includes(entry.outcome) ? entry.answer : '?'));
+      const accepted = ['correct', 'solved', 'rule-rejected'].includes(entry.outcome);
+      const expected = state.selected === 'r2' && entry.kind === 'verify' && accepted ? G.solve('r2', entry.a, entry.b) : null;
+      const legacy = expected !== null && G.normalizeAnswer(entry.answer) !== expected;
+      equation.append(document.createTextNode(`${entry.a} & ${entry.b} = `), element('strong', '', legacy ? expected : entry.kind === 'query' || accepted ? entry.answer : '?'));
       card.append(info, equation);
       if (entry.kind === 'verify') {
         const labels = {pending: '等待作答', correct: '数字正确 · 等待确认思路', wrong: '数字答案未通过', abandoned: '本次验证已放弃', solved: '规则通过 · 完整破解', 'rule-rejected': '数字正确 · 思路未通过'};
         card.append(element('p', 'entry-outcome', labels[entry.outcome] || '验证中'));
+        if (legacy) card.append(element('p', 'entry-outcome', `旧版记录：当时作答 ${entry.answer}，上方显示现规则结果；原得分保留。`));
       }
       return card;
     }));
