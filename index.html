@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b26">
+  <meta name="description" content="平安夜的数字推理游戏。两支队伍，五道黑箱，寻找数字背后的规则。">
+  <title>黑箱 · 平安夜数字推理</title>
+  <style>
+
+:root{color-scheme:dark;--bg:#101922;--panel:#182430;--panel-deep:#131e28;--line:#31404e;--text:#f4f6f5;--muted:#a9b9c3;--mint:#b6f4cf;--red:#ffae9c;--gold:#ebd4a2;--radius:22px;font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-width:320px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,input{outline-offset:5px}button:focus-visible,input:focus-visible{outline:2px solid var(--mint)}button{transition:background .16s,transform .16s}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}p,h1,h2,h3{margin:0}.app-shell{width:min(1320px,100%);padding:40px 48px 24px;margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:17px}.brand-symbol{font-size:58px;line-height:1;color:var(--mint)}.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.15em;color:var(--muted);margin-bottom:9px}h1{font-size:2rem;letter-spacing:.05em;font-weight:650}h1 span{font-size:1rem;font-weight:400;letter-spacing:.12em;color:var(--muted);margin-left:18px}.header-actions{display:flex;gap:8px;align-items:center}.date-tag{font-size:.9rem;letter-spacing:.12em;color:var(--gold);margin-right:14px}.quiet-button{background:transparent;color:var(--muted);border:0;padding:10px;border-radius:8px;font-size:.875rem}.quiet-button:hover{background:#22323e;color:var(--text)}.reset-button{color:#dba59a}.scoreboard{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;margin-bottom:30px}.team-card{display:flex;align-items:center;text-align:left;padding:19px 24px;border-radius:16px;border:1px solid var(--line);background:var(--panel-deep);color:var(--text);gap:18px;min-width:0}.team-card.active.team-a{border-color:var(--mint);background:#1b302c}.team-card.active.team-b{border-color:var(--red);background:#352924}.team-card .team-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:1.15rem}.team-a .team-mark{color:var(--mint)}.team-b .team-mark{color:var(--red)}.team-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}.team-name{font-size:1.05rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.turn-note{font-size:.8rem;color:var(--muted)}.team-card strong{font-size:2.5rem;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}.score-divider{text-align:center;color:var(--muted)}.score-divider>span{font-size:.9rem;letter-spacing:.1em}.score-divider small{display:block;font-size:.75rem;margin-top:10px}.match-summary{padding:16px;border-radius:12px;margin-bottom:24px;background:#233b31;color:var(--mint);text-align:center}.round-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:22px}.round-tab{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:11px;padding:14px 15px;font-size:.875rem}.round-tab small{font-size:.75rem;white-space:nowrap}.round-tab.active{color:var(--bg);background:var(--mint);border-color:var(--mint);font-weight:650}.round-tab.solved:not(.active){color:var(--mint);border-color:#49795d}.game-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px}.game-card,.history-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.game-card{padding:30px 34px;min-height:595px}.round-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}h2{font-size:1.65rem;font-weight:600;letter-spacing:.04em}.points-badge{color:var(--gold);border:1px solid #655d49;padding:9px 15px;border-radius:999px;font-size:.9rem}.play-status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;padding-top:20px;border-top:1px solid var(--line)}.status-line{font-size:.95rem;color:var(--mint)}.status-line.is-b{color:var(--red)}.phase-tag{font-size:.75rem;letter-spacing:.04em;color:var(--muted)}.section-intro{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:20px}.number-pair{display:grid;grid-template-columns:1fr 38px 1fr;align-items:end;gap:12px}.number-pair label{color:var(--muted);font-size:.875rem}.number-pair input{display:block;width:100%;margin-top:10px;text-align:center;height:93px;background:var(--panel-deep);border:1px solid #425260;border-radius:14px;color:var(--text);font-size:2.9rem;font-weight:500;font-variant-numeric:tabular-nums}.number-pair input::placeholder{color:#62727d}.operator{color:#83959f;font-size:2rem;text-align:center;align-self:center}.number-pair>.operator{padding-top:25px}.input-hint{font-size:.8rem;line-height:1.6;color:var(--muted);margin:12px 0 20px}.action-row{display:flex;gap:12px}.action-row>button{flex:1}.primary-button,.secondary-button,.danger-button{min-height:48px;border-radius:10px;padding:12px 18px;font-size:.95rem;font-weight:600;border:1px solid transparent;line-height:1.4}.primary-button{background:var(--mint);color:#173126}.primary-button:hover:not(:disabled){background:#d4ffe4}.secondary-button{background:transparent;border-color:#536675;color:var(--text)}.secondary-button:hover:not(:disabled){background:#263743}.danger-button{background:#a64036;color:white}.result-display{border-top:1px dashed #425260;margin-top:27px;padding-top:19px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:126px}.result-caption{font-size:.8rem;color:var(--muted)}.result-value{font-size:3.25rem;letter-spacing:.03em;font-weight:500;line-height:1.25;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.result-display p{font-size:.85rem;line-height:1.5;color:var(--muted);margin-top:4px}.history-card{padding:29px 25px 20px;display:flex;flex-direction:column;max-height:710px;min-height:595px}.history-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.history-heading h2{font-size:1.3rem}.history-heading>span{color:var(--muted);font-size:.8rem}.history-list{flex:1;overflow:auto;min-height:180px;padding-right:3px;scrollbar-width:thin;scrollbar-color:#435563 transparent}.empty-state{height:100%;min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:var(--muted)}.empty-shape{font-size:3.8rem;line-height:1;color:#607480;margin-bottom:22px}.empty-state p{font-size:1rem;color:#c9d5db}.empty-state small{font-size:.85rem;line-height:1.8;margin-top:8px}.history-entry{border-top:1px solid var(--line);padding:16px 0}.entry-meta{display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--muted);margin-bottom:9px}.team-label-a{color:var(--mint)}.team-label-b{color:var(--red)}.entry-equation{font-size:1.4rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.entry-equation strong{font-weight:500;color:var(--gold)}.entry-outcome{font-size:.8rem;margin-top:7px;color:var(--muted)}.history-footer{display:flex;align-items:center;gap:13px;padding-top:18px;margin-top:16px;border-top:1px solid var(--line)}.tiny-star{font-size:1.8rem;color:var(--gold)}.history-footer p{font-size:.8rem;line-height:1.7;color:var(--muted)}.page-footer{display:flex;justify-content:space-between;gap:16px;padding:24px 0 0;color:#8c9da8;font-size:.75rem;line-height:1.7}.challenge-equation{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--panel-deep);border-radius:16px;padding:26px 10px;margin:20px 0 25px;font-size:2.65rem;font-variant-numeric:tabular-nums}.unknown{color:var(--gold)}.answer-label{font-size:.875rem;color:var(--muted)}.answer-row{display:flex;gap:12px;margin-top:10px}.answer-row input{width:100%;min-width:0;font-size:1.6rem;background:var(--panel-deep);color:var(--text);padding:12px 16px;border:1px solid #536675;border-radius:10px}.answer-row button{white-space:nowrap}.challenge-feedback{padding:17px 18px;border-radius:12px;margin-top:18px;font-size:1rem;line-height:1.6}.challenge-feedback.good{background:#243e32;color:var(--mint)}.challenge-feedback.bad{background:#3a2c29;color:var(--red)}.judge-actions p{font-size:.875rem;line-height:1.7;color:var(--muted);margin:18px 0 12px}.text-button{background:none;border:none;color:var(--muted);font-size:.8rem;padding:16px 0;text-decoration:underline;text-underline-offset:4px}.wide{width:100%;margin-top:16px}.solved-view{text-align:center;padding:24px 0 38px}.solved-icon{font-size:5rem;color:var(--mint);margin-bottom:20px}.solved-view h3{font-size:1.6rem;line-height:1.6}.solved-view>p:not(.eyebrow){color:var(--muted);line-height:1.8;margin:10px 0 24px}dialog{width:min(550px,calc(100% - 32px));max-height:85vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #526575;border-radius:20px;padding:28px;box-shadow:0 30px 100px #0006}dialog::backdrop{background:#050d16cc;backdrop-filter:blur(5px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dialog-top h2{font-size:1.35rem}.dialog-close{border:none;background:transparent;color:var(--muted);font-size:1.8rem;padding:0 8px}.dialog-note{font-size:.9rem;color:var(--muted);line-height:1.85}.help-list{padding-left:22px;margin:0 0 22px}.help-list li{padding-left:8px;margin-bottom:20px;line-height:1.7}.help-list p{font-size:.95rem;color:var(--muted);margin-top:5px}.host-secret{background:var(--panel-deep);padding:20px;border-radius:12px;margin-top:18px}.host-secret h3{font-size:1.1rem;color:var(--gold);margin-bottom:12px}.host-secret p{font-size:.95rem;line-height:1.85;margin-top:10px}.team-settings{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}.team-settings h3{font-size:1rem;margin-bottom:15px}.team-settings form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-settings label{font-size:.875rem;color:var(--muted)}.team-settings input{display:block;margin-top:8px;width:100%;background:var(--panel-deep);border:1px solid #536675;border-radius:8px;color:var(--text);padding:11px}.team-settings button{grid-column:1/-1}#confirm-copy{line-height:1.85;color:var(--muted);margin-bottom:24px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #627a88;background:#253947;color:white;border-radius:12px;max-width:calc(100vw - 32px);width:max-content;z-index:20;box-shadow:0 10px 40px #0005;font-size:.9rem}
+@media(min-width:1450px){.app-shell{padding-top:52px}.game-card,.history-card{min-height:630px}.number-pair input{height:105px}.result-display{margin-top:34px}.result-value{font-size:3.7rem}}
+@media(max-width:1000px){.app-shell{padding:28px 24px 20px}.header-actions{gap:0}.date-tag{display:none}.game-layout{grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr)}.game-card{padding:26px 24px}.history-card{padding:26px 20px}.round-tab{padding:13px 10px}.team-card{padding:18px;gap:12px}}
+@media(max-width:760px){.masthead{align-items:flex-start;gap:16px;margin-bottom:24px;flex-direction:column}.brand-symbol{font-size:45px}h1{font-size:1.7rem}.eyebrow{font-size:.7rem}.header-actions{width:100%;justify-content:flex-end;border-bottom:1px solid var(--line);padding-bottom:10px}.header-actions .quiet-button:first-of-type{margin-right:auto}.scoreboard{grid-template-columns:1fr 50px 1fr;margin-bottom:22px}.team-card{padding:15px 13px;gap:10px;flex-wrap:wrap}.team-card .team-mark{width:29px;height:29px;font-size:.85rem}.team-card strong{font-size:2rem;flex-basis:100%;padding-left:39px}.team-name{font-size:.9rem}.turn-note{font-size:.7rem}.score-divider small{font-size:.65rem}.round-nav{grid-template-columns:repeat(3,1fr)}.game-layout{grid-template-columns:1fr}.game-card{min-height:0;padding:25px 23px}.history-card{min-height:270px;max-height:470px}.empty-state{min-height:180px}.page-footer{flex-direction:column;gap:6px}.challenge-equation{gap:13px;font-size:2.3rem}.number-pair input{height:90px}.result-display{margin-bottom:5px}.entry-equation{font-size:1.25rem}}
+@media(max-width:390px){.app-shell{padding:22px 15px}.game-card{padding:23px 18px}.action-row{gap:8px}.primary-button,.secondary-button{padding:12px;font-size:.875rem}.number-pair{gap:8px;grid-template-columns:1fr 24px 1fr}.challenge-equation{gap:10px;font-size:2rem}.answer-row{flex-direction:column}h1 span{margin-left:12px;font-size:.85rem}.team-card{gap:7px}.team-card strong{padding-left:0}.team-card .team-mark{display:none}}
+.team-card:disabled{opacity:1;cursor:default}
+.turn-budget{font-size:.875rem;color:var(--gold);white-space:nowrap}.round-tab.closed:not(.active){color:#b3a7a2;border-color:#61534f}
+@media(max-width:760px){.scoreboard{grid-template-columns:1fr 64px 1fr}.score-divider small{white-space:nowrap;font-size:.7rem}.round-tab{flex-direction:column;align-items:flex-start;gap:6px}.round-tab>span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep closed dialogs hidden even in viewers without native dialog styling. */
+dialog:not([open]){display:none}
+.runtime-notice{width:min(1280px,calc(100% - 32px));margin:12px auto 0;padding:10px 16px;border:1px solid #a58d55;border-radius:10px;background:#3b3423;color:#ffedba;font-size:.875rem;line-height:1.6}
+.dialog-fallback[open]{display:block;position:fixed;top:50%;left:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%);z-index:1000;box-shadow:0 0 0 100vmax #050d16cc,0 30px 100px #0006}
+
+/* A landscape tablet should show the current question and its result together. */
+@media (min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){
+  .app-shell{padding:12px 20px 14px}
+  .masthead{gap:16px;margin-bottom:10px}
+  .brand{gap:10px}
+  .brand-symbol{font-size:38px}
+  .brand .eyebrow{font-size:.625rem;line-height:1.2;margin-bottom:4px}
+  h1{font-size:1.55rem;line-height:1.15}
+  h1 span{font-size:.85rem;margin-left:12px}
+  .header-actions{gap:2px}
+  .date-tag{display:none}
+  .quiet-button{min-height:44px;padding:10px;font-size:.8125rem}
+  .scoreboard{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);margin-bottom:12px}
+  .team-card{padding:10px 16px;gap:12px}
+  .team-card .team-mark{width:34px;height:34px;flex-shrink:0;font-size:1rem}
+  .team-info{gap:3px}
+  .team-name{font-size:.9375rem;line-height:1.25}
+  .turn-note{font-size:.75rem;line-height:1.25}
+  .turn-budget{font-size:.75rem;line-height:1.25}
+  .team-card strong{font-size:2rem}
+  .score-divider small{margin-top:5px;font-size:.6875rem;white-space:nowrap}
+  .round-nav{gap:8px;margin-bottom:12px}
+  .round-tab{min-height:44px;min-width:0;padding:8px 12px}
+  .round-tab>span{white-space:nowrap}
+  .game-layout{grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;align-items:start}
+  .game-card{min-height:0;padding:18px 24px}
+  .round-top{margin-bottom:12px}
+  .round-top .eyebrow{display:none}
+  .round-top h2{font-size:1.35rem;line-height:1.25}
+  .points-badge{padding:6px 12px;font-size:.8125rem;line-height:1.2}
+  .play-status{padding-top:10px;margin-bottom:12px}
+  .status-line{font-size:.875rem;line-height:1.35}
+  .section-intro{font-size:.875rem;line-height:1.45;margin-bottom:12px}
+  .number-pair{gap:10px;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+  .number-pair label{min-width:0;font-size:.8125rem;line-height:1.4}
+  .number-pair input{height:64px;margin-top:6px;font-size:2.25rem}
+  .number-pair>.operator{padding-top:22px;font-size:1.7rem}
+  .input-hint{font-size:.75rem;line-height:1.4;margin:8px 0 12px}
+  .primary-button,.secondary-button,.danger-button{min-height:44px;padding:10px 16px;font-size:.875rem;line-height:1.4}
+  .result-display{min-height:0;margin-top:14px;padding-top:12px}
+  .result-caption{font-size:.75rem;line-height:1.4}
+  .result-value{font-size:2.55rem;line-height:1.1}
+  .result-display p{font-size:.75rem;line-height:1.45;margin-top:4px}
+  .history-card{min-height:0;max-height:calc(100vh - 222px);padding:18px 20px;overflow:hidden}
+  .history-heading{margin-bottom:12px;flex-shrink:0}
+  .history-heading .eyebrow{font-size:.625rem;margin-bottom:4px}
+  .history-heading h2{font-size:1.125rem}
+  .history-list{min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .empty-state{min-height:180px}
+  .history-entry{padding:12px 0}
+  .entry-meta{margin-bottom:6px}
+  .entry-equation{font-size:1.25rem}
+  .history-footer{padding-top:10px;margin-top:10px;flex-shrink:0}
+  .history-footer p{font-size:.75rem;line-height:1.5}
+  .challenge-equation{font-size:2.3rem;padding:16px 10px;margin:12px 0 16px}
+  .challenge-feedback{padding:12px 14px;margin-top:12px;font-size:.9375rem}
+  .judge-actions p{margin:12px 0 8px}
+  .solved-view{padding:12px 0 16px}
+  .solved-icon{font-size:3.5rem;margin-bottom:12px}
+  .page-footer{padding-top:12px;font-size:.6875rem}
+  @supports (height:100dvh){
+    .history-card{max-height:calc(100dvh - 222px)}
+  }
+}
+
+/* Portrait tablets gain readable full-width panels instead of squeezed columns. */
+@media (min-width:761px) and (max-width:1024px) and (orientation:portrait){
+  .app-shell{padding:24px}
+  .masthead{gap:16px;margin-bottom:22px}
+  .round-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .round-tab{min-height:44px}
+  .game-layout{grid-template-columns:minmax(0,1fr)}
+  .game-card{min-height:0}
+  .history-card{min-height:0;max-height:420px;overflow:hidden}
+  .history-list{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .empty-state{min-height:180px}
+}
+
+@media (pointer:coarse){
+  button{min-height:44px}
+  input{font-size:16px}
+  .dialog-close,.quiet-button{min-width:44px}
+}
+
+</style>
+</head>
+<body>
+  <div id="runtime-notice" class="runtime-notice" role="status">正在启动游戏… 如果这段提示一直保留，请用 Safari 打开游戏网页链接；当前 App 可能只在预览文件。</div>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true">✳</span><div><p class="eyebrow">CHRISTMAS GAME AFTERNOON</p><h1>黑箱<span>数字推理</span></h1></div></div>
+      <div class="header-actions"><span class="date-tag">12 / 24</span><button class="quiet-button" id="help-open">玩法</button><button class="quiet-button" id="host-open">主持手卡</button><button class="quiet-button reset-button" id="reset-open">重新开始</button></div>
+    </header>
+
+    <section class="scoreboard" aria-label="队伍与比分">
+      <button class="team-card team-a" id="team-a" aria-label="切换到 A 队"><span class="team-mark">A</span><span class="team-info"><span class="team-name" id="name-a"></span><span class="turn-note" id="turn-a"></span><span class="turn-budget" id="remaining-a"></span></span><strong id="score-a">0</strong></button>
+      <div class="score-divider"><span>VS</span><small id="match-progress">0 / 5 已结束</small></div>
+      <button class="team-card team-b" id="team-b" aria-label="切换到 B 队"><span class="team-mark">B</span><span class="team-info"><span class="team-name" id="name-b"></span><span class="turn-note" id="turn-b"></span><span class="turn-budget" id="remaining-b"></span></span><strong id="score-b">0</strong></button>
+    </section>
+    <p id="match-summary" class="match-summary" hidden></p>
+
+    <nav class="round-nav" id="round-nav" aria-label="选择关卡"></nav>
+
+    <main class="game-layout">
+      <section class="game-card" aria-labelledby="round-heading">
+        <div class="round-top"><div><p class="eyebrow" id="round-kicker">THE UNKNOWN RULE</p><h2 id="round-heading">第 1 题</h2></div><span class="points-badge" id="round-points">10 分</span></div>
+        <div class="play-status"><span class="status-line" id="play-status"></span><span class="phase-tag" id="phase-tag">自由试探</span></div>
+
+        <div id="query-view">
+          <p class="section-intro">给出两个数字，看看黑箱会告诉你什么。</p>
+          <form id="query-form" novalidate>
+            <div class="number-pair"><label>第一个数<input id="query-a" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="23" aria-describedby="input-hint"></label><span class="operator" aria-hidden="true">&</span><label>第二个数<input id="query-b" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="15" aria-describedby="input-hint"></label></div>
+            <p class="input-hint" id="input-hint">输入 10–99 的整数。提问或验证各用 1 回合，重复提问也计次。</p>
+            <div class="action-row"><button class="primary-button" type="submit">计算结果</button><button class="secondary-button" id="challenge-start" type="button">我想验证</button></div>
+          </form>
+          <div class="result-display" id="result-display" aria-live="polite"><span class="result-caption">黑箱等待输入</span><div class="result-value">?</div><p>每次试探，都离规律更近一点。</p></div>
+        </div>
+
+        <div id="challenge-view" hidden>
+          <p class="section-intro">这是一组本题还没出现过的数字，本次已使用 1 个回合。说出你的规则，再给出答案。</p>
+          <div class="challenge-equation"><span id="challenge-a"></span><span class="operator">&</span><span id="challenge-b"></span><span class="operator">=</span><span class="unknown">?</span></div>
+          <form id="answer-form" novalidate><label class="answer-label" for="answer-input">你们的答案</label><div class="answer-row"><input id="answer-input" type="text" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="输入答案"><button type="submit" class="primary-button">验证答案</button></div></form>
+          <div id="challenge-feedback" class="challenge-feedback" aria-live="polite" hidden></div>
+          <div id="judge-actions" class="judge-actions" hidden><p>主持人确认：队伍是否完整说出了规则？</p><div class="action-row"><button id="approve-rule" class="primary-button">思路正确，计分</button><button id="reject-rule" class="secondary-button">思路未通过</button></div></div>
+          <button id="challenge-continue" class="secondary-button wide" hidden>换下一队继续</button>
+          <button id="challenge-abandon" class="text-button">放弃本次验证，换下一队</button>
+        </div>
+
+        <div id="solved-view" class="solved-view" hidden><div class="solved-icon" id="round-end-icon" aria-hidden="true">✦</div><p class="eyebrow" id="round-end-kicker">MYSTERY SOLVED</p><h3 id="solved-title"></h3><p id="solved-description"></p><button id="next-round" class="primary-button">进入下一题</button></div>
+      </section>
+
+      <aside class="history-card" aria-labelledby="history-title"><div class="history-heading"><div><p class="eyebrow">FOLLOW THE CLUES</p><h2 id="history-title">线索记录</h2></div><span id="history-count">0 条</span></div><div class="history-list" id="history-list" aria-live="polite"></div><div class="history-footer"><span class="tiny-star" aria-hidden="true">✳</span><p>提问结果两队共享。<br>找到规律，才能破解黑箱。</p></div></aside>
+    </main>
+
+    <footer class="page-footer"><span>五道黑箱 · 两支队伍 · 一个好玩的下午</span><span id="save-status">进度保存在当前浏览器</span></footer>
+  </div>
+
+  <dialog id="help-dialog"><div class="dialog-top"><h2>怎么玩</h2><button class="dialog-close" data-close="help-dialog" aria-label="关闭玩法">×</button></div><ol class="help-list"><li><strong>轮流试探</strong><p>当前队给出两个 10–99 的整数，页面计算结果并留下线索，然后轮到另一队。</p></li><li><strong>每队每题 7 个回合</strong><p>提问和验证共用额度，每次各用 1 回合，重复提问也计次。一队用完后，另一队可继续；两队都用完且未破解，本题结束，双方均得 0 分。</p></li><li><strong>选择验证</strong><p>有猜想时点击「我想验证」。系统抽取本题未出现过的组合，抽题即使用 1 回合；答错、思路未通过或放弃都不返还。第 7 回合仍可正常作答与得分。</p></li><li><strong>完整破解才得分</strong><p>数字答案正确后，由主持人确认思路。全部正确才拿满分并结束该题；否则 0 分，不扣分，有剩余回合时继续游戏。</p></li></ol><p class="dialog-note">教学例题不计分、不限回合。五道正式题依次为 10、15、20、25、30 分。点队伍卡可手动调整当前队；验证期间或回合用完后会锁定。</p><button class="primary-button wide" data-close="help-dialog">开始推理</button></dialog>
+
+  <dialog id="host-dialog"><div class="dialog-top"><h2>主持手卡</h2><button class="dialog-close" data-close="host-dialog" aria-label="关闭主持手卡">×</button></div><p class="dialog-note">这里会显示规则。请先确认玩家看不到你的屏幕。</p><button class="secondary-button wide" id="reveal-rule">查看当前题规则</button><div id="host-secret" class="host-secret" hidden></div><div class="team-settings"><h3>队伍名称</h3><form id="team-form"><label>A 队<input id="edit-team-a" maxlength="12" autocomplete="off"></label><label>B 队<input id="edit-team-b" maxlength="12" autocomplete="off"></label><button class="secondary-button" type="submit">保存队名</button></form></div><button class="text-button" id="reset-round">重置当前题（清除本题得分与记录）</button></dialog>
+
+  <dialog id="confirm-dialog"><div class="dialog-top"><h2 id="confirm-title">重新开始</h2><button class="dialog-close" data-close="confirm-dialog" aria-label="取消">×</button></div><p id="confirm-copy"></p><div class="action-row"><button class="secondary-button" data-close="confirm-dialog">取消</button><button id="confirm-action" class="danger-button">确认清空</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function (root, factory) {
+  "use strict";
+
+  const api = factory();
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  } else {
+    root.NumberGame = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  "use strict";
+
+  const RULES = Object.freeze([
+    {
+      id: "demo",
+      label: "教学例题",
+      title: "数位和相乘",
+      points: 0,
+      description: "分别将两个数的十位与个位相加，再把得到的两个和相乘。输入均为 10–99 的整数。",
+      example: "12 & 29 = 33，因为 (1 + 2) × (2 + 9) = 33。",
+    },
+    {
+      id: "r1",
+      label: "第1题",
+      title: "和与绝对差拼接",
+      points: 10,
+      description: "先求两数之和，再求两数之差的绝对值，将两个结果按此顺序直接拼接；差为 0 时也保留这个 0，不补其他前导零。输入均为 10–99 的整数。",
+      example: "23 & 15 = 388，因为和是 38、绝对差是 8，拼接得到 388。",
+    },
+    {
+      id: "r2",
+      label: "第2题",
+      title: "最简分数拼接",
+      points: 15,
+      description: "把第一个数作分子、第二个数作分母，约分为最简分数，再将分子和分母按此顺序直接拼接，不补前导零。两个数的输入顺序有意义；输入均为 10–99 的整数。",
+      example: "18 & 24 = 34，因为 18/24 约分为 3/4，拼接得到 34。",
+    },
+    {
+      id: "r3",
+      label: "第3题",
+      title: "数位重排求差",
+      points: 20,
+      description: "把两个数的四个数位放在一起，重复数字全部保留，分别按从大到小、从小到大排列成两个数，用前者减去后者。升序排列的前导 0 按数值处理，只做一次重排求差。输入均为 10–99 的整数。",
+      example: "23 & 41 = 3087，因为 4321 − 1234 = 3087。",
+    },
+    {
+      id: "r4",
+      label: "第4题",
+      title: "区间内数字 1 计数",
+      points: 25,
+      description: "从较小的数到较大的数，包含两个端点，统计所有整数的通常十进制写法中数字 1 出现的总次数；例如 11 中的两个 1 分别计数。两数相等时只统计这个数一次。输入均为 10–99 的整数。",
+      example: "10 & 21 = 12，因为 10–19 共出现 11 个数字 1，21 再贡献 1 个。",
+    },
+    {
+      id: "r5",
+      label: "第5题",
+      title: "乘积中的封闭圈",
+      points: 30,
+      description: "先将两数相乘，再统计乘积各位数字中的封闭圈：0、6、9 各算 1 个，8 算 2 个，其他数字（包括 4）均算 0 个。输入均为 10–99 的整数。",
+      example: "25 & 32 = 4，因为乘积是 800，封闭圈总数为 2 + 1 + 1 = 4。",
+    },
+  ].map(function (rule) { return Object.freeze(rule); }));
+
+  const ruleIds = new Set(RULES.map(function (rule) { return rule.id; }));
+  const circles = Object.freeze([1, 0, 0, 0, 0, 0, 1, 0, 2, 1]);
+
+  function validateId(id) {
+    if (!ruleIds.has(id)) {
+      throw new RangeError("未知题目：" + String(id));
+    }
+  }
+
+  function validateInput(value) {
+    if (!Number.isInteger(value) || value < 10 || value > 99) {
+      throw new RangeError("输入必须是 10–99 的整数。");
+    }
+  }
+
+  function gcd(a, b) {
+    while (b !== 0) {
+      const remainder = a % b;
+      a = b;
+      b = remainder;
+    }
+    return a;
+  }
+
+  function solve(id, a, b) {
+    validateId(id);
+    validateInput(a);
+    validateInput(b);
+
+    switch (id) {
+      case "demo":
+        return String((Math.floor(a / 10) + a % 10) * (Math.floor(b / 10) + b % 10));
+      case "r1":
+        return String(a + b) + String(Math.abs(a - b));
+      case "r2": {
+        const divisor = gcd(a, b);
+        return String(a / divisor) + String(b / divisor);
+      }
+      case "r3": {
+        const ascendingDigits = (String(a) + String(b)).split("").sort();
+        const low = Number(ascendingDigits.join(""));
+        const high = Number(ascendingDigits.slice().reverse().join(""));
+        return String(high - low);
+      }
+      case "r4": {
+        let count = 0;
+        for (let value = Math.min(a, b); value <= Math.max(a, b); value += 1) {
+          if (Math.floor(value / 10) === 1) count += 1;
+          if (value % 10 === 1) count += 1;
+        }
+        return String(count);
+      }
+      case "r5": {
+        let count = 0;
+        for (const digit of String(a * b)) {
+          count += circles[Number(digit)];
+        }
+        return String(count);
+      }
+    }
+  }
+
+  function pairKey(id, a, b) {
+    validateId(id);
+    validateInput(a);
+    validateInput(b);
+    if (id !== "r2" && a > b) {
+      return id + ":" + b + ":" + a;
+    }
+    return id + ":" + a + ":" + b;
+  }
+
+  // Keep answers as strings so normalization never loses integer precision.
+  function normalizeAnswer(raw) {
+    if (typeof raw === "number") {
+      return Number.isSafeInteger(raw) && raw >= 0 ? String(raw) : null;
+    }
+    if (typeof raw !== "string") return null;
+    const answer = raw.trim();
+    if (!/^[0-9]+$/.test(answer)) return null;
+    return answer.replace(/^0+(?=[0-9])/, "");
+  }
+
+  // Accept a Set or another iterable of keys, without mutating the caller's data.
+  function pickUnseen(id, seenKeys = [], rng = Math.random) {
+    validateId(id);
+    if (seenKeys == null || typeof seenKeys === "string" || typeof seenKeys[Symbol.iterator] !== "function") {
+      throw new TypeError("已使用题目必须是键值数组或集合。");
+    }
+    if (typeof rng !== "function") {
+      throw new TypeError("随机数来源必须是函数。");
+    }
+
+    const seen = new Set(seenKeys);
+    const candidates = [];
+    for (let a = 10; a <= 99; a += 1) {
+      for (let b = id === "r2" ? 10 : a; b <= 99; b += 1) {
+        const key = id + ":" + a + ":" + b;
+        if (!seen.has(key)) candidates.push({ a: a, b: b, key: key });
+      }
+    }
+    if (candidates.length === 0) return null;
+
+    const random = rng();
+    if (typeof random !== "number" || !Number.isFinite(random) || random < 0 || random >= 1) {
+      throw new RangeError("随机数必须在 0（含）到 1（不含）之间。");
+    }
+    return candidates[Math.floor(random * candidates.length)];
+  }
+
+  return Object.freeze({
+    RULES: RULES,
+    solve: solve,
+    pairKey: pairKey,
+    normalizeAnswer: normalizeAnswer,
+    pickUnseen: pickUnseen,
+  });
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const G = window.NumberGame;
+  const $ = id => document.getElementById(id);
+  const KEY = 'jiajun-number-blackbox-v1';
+  const TURN_LIMIT = 7;
+  const ids = ['demo', 'r1', 'r2', 'r3', 'r4', 'r5'];
+  let storageOK = true;
+  let toastTimer;
+  let pendingConfirm = null;
+  const freshRound = id => ({turn: id === 'r2' || id === 'r4' ? 'B' : 'A', seen: [], history: [], latest: null, challenge: null, winner: null});
+  const freshState = () => ({version: 1, selected: 'r1', teams: {A: '圣诞树队', B: '姜饼人队'}, rounds: Object.fromEntries(ids.map(id => [id, freshRound(id)]))});
+  function load() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY));
+      if (!parsed) return freshState();
+      if (parsed.version !== 1 || !ids.includes(parsed.selected) || !parsed.teams || !parsed.rounds) throw new Error('Invalid state');
+      for (const id of ids) {
+        const r = parsed.rounds[id];
+        if (!r || !['A', 'B'].includes(r.turn) || !Array.isArray(r.seen) || !Array.isArray(r.history) || (r.winner !== null && !['A', 'B'].includes(r.winner))) throw new Error('Invalid round');
+        if (r.challenge && (!Number.isInteger(r.challenge.a) || !Number.isInteger(r.challenge.b) || !['pending', 'correct', 'wrong'].includes(r.challenge.status))) throw new Error('Invalid challenge');
+      }
+      for (const t of ['A', 'B']) if (typeof parsed.teams[t] !== 'string') throw new Error('Invalid team');
+      return parsed;
+    } catch (_) { return freshState(); }
+  }
+  let state = load();
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+    catch (_) { storageOK = false; }
+    $('save-status').textContent = storageOK ? '进度保存在当前浏览器' : '浏览器未能保存进度，请保持此页打开';
+  }
+  const rule = () => G.RULES.find(r => r.id === state.selected);
+  const current = () => state.rounds[state.selected];
+  const other = team => team === 'A' ? 'B' : 'A';
+  const name = team => state.teams[team];
+  const usesTouch = () => window.matchMedia('(pointer: coarse)').matches;
+  function focusForKeyboard(id) { if (!usesTouch()) $(id).focus(); }
+  function dismissKeyboard() { if (usesTouch() && document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); }
+  function showDialog(id) {
+    const dialog = $(id);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else { dialog.setAttribute('open', ''); dialog.classList.add('dialog-fallback'); }
+  }
+  function hideDialog(id) {
+    const dialog = $(id);
+    if (typeof dialog.close === 'function') dialog.close();
+    else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
+  }
+  function turnsUsed(r, team) { return r.history.filter(entry => entry.team === team && ['query', 'verify'].includes(entry.kind)).length; }
+  function remaining(id, r, team) { return id === 'demo' ? Infinity : Math.max(0, TURN_LIMIT - turnsUsed(r, team)); }
+  function isFinished(id, r) {
+    if (r.winner) return true;
+    if (id === 'demo' || (r.challenge && ['pending', 'correct'].includes(r.challenge.status))) return false;
+    return remaining(id, r, 'A') === 0 && remaining(id, r, 'B') === 0;
+  }
+  function canAct(id, r, team = r.turn) { return !isFinished(id, r) && !r.challenge && remaining(id, r, team) > 0; }
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function toast(message) {
+    clearTimeout(toastTimer); $('toast').textContent = message; $('toast').hidden = false;
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+  }
+  function nextTurn(r) {
+    if (state.selected === 'demo') return;
+    if (remaining(state.selected, r, other(r.turn)) > 0) r.turn = other(r.turn);
+  }
+  function addHistory(r, entry) {
+    r.history.push({id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...entry});
+    return r.history[r.history.length - 1];
+  }
+  function challengeEntry(r) { return r.history.find(e => e.id === r.challenge.historyId); }
+  function scores() {
+    const score = {A: 0, B: 0};
+    G.RULES.forEach(meta => { const win = state.rounds[meta.id].winner; if (win) score[win] += meta.points; });
+    return score;
+  }
+  function render() {
+    const r = current(), meta = rule(), score = scores();
+    const finished = isFinished(state.selected, r);
+    if (!finished && !r.challenge && remaining(state.selected, r, r.turn) === 0) r.turn = other(r.turn);
+    const completed = ids.slice(1).filter(id => isFinished(id, state.rounds[id])).length;
+    const solved = ids.slice(1).filter(id => state.rounds[id].winner).length;
+    for (const t of ['A', 'B']) {
+      const suffix = t.toLowerCase();
+      $('name-' + suffix).textContent = name(t);
+      $('score-' + suffix).textContent = score[t];
+      $('team-' + suffix).classList.toggle('active', !finished && r.turn === t);
+      $('team-' + suffix).setAttribute('aria-pressed', String(!finished && r.turn === t));
+      $('team-' + suffix).disabled = !canAct(state.selected, r, t);
+      $('turn-' + suffix).textContent = finished ? '本题已结束' : r.turn === t && r.challenge ? (r.challenge.status === 'wrong' ? '等待换队' : '正在验证') : remaining(state.selected, r, t) === 0 ? '回合已用完' : r.turn === t ? '当前回合' : '等待回合';
+      $('remaining-' + suffix).textContent = state.selected === 'demo' ? '教学题不限回合' : `剩余 ${remaining(state.selected, r, t)} / ${TURN_LIMIT} 回合`;
+    }
+    $('match-progress').textContent = `${completed} / 5 已结束`;
+    $('match-summary').hidden = completed !== 5;
+    if (completed === 5) {
+      const ending = solved === 5 ? '五题全部破解！' : `五题全部结束，成功破解 ${solved} 题。`;
+      $('match-summary').textContent = score.A === score.B ? `${ending}${score.A} : ${score.B}，两队平分秋色。` : `${ending}${name(score.A > score.B ? 'A' : 'B')}获胜，${score.A} : ${score.B}。`;
+    }
+    $('round-nav').replaceChildren(...G.RULES.map(meta => {
+      const round = state.rounds[meta.id], ended = isFinished(meta.id, round);
+      const btn = element('button', 'round-tab' + (meta.id === state.selected ? ' active' : '') + (round.winner ? ' solved' : ended ? ' closed' : ''));
+      btn.dataset.round = meta.id;
+      btn.setAttribute('aria-current', meta.id === state.selected ? 'step' : 'false');
+      btn.append(element('span', '', meta.label), element('small', '', round.winner ? '已破解' : ended ? '未破解' : meta.points ? `${meta.points} 分` : '不计分'));
+      return btn;
+    }));
+    $('round-heading').textContent = meta.label;
+    $('round-points').textContent = meta.points ? `${meta.points} 分` : '不计分';
+    $('round-kicker').textContent = meta.id === 'demo' ? 'A LITTLE WARM-UP' : 'THE UNKNOWN RULE';
+    $('play-status').textContent = r.winner ? `${name(r.winner)}已破解` : finished ? '回合已用完 · 双方不得分' : `${name(r.turn)}的回合`;
+    $('play-status').classList.toggle('is-b', (r.winner || r.turn) === 'B');
+    $('phase-tag').textContent = finished ? '本题结束' : r.challenge ? '验证规则' : '自由试探';
+    $('query-view').hidden = Boolean(r.challenge || finished);
+    $('challenge-view').hidden = !r.challenge || finished;
+    $('solved-view').hidden = !finished;
+    const display = $('result-display');
+    display.replaceChildren(element('span', 'result-caption', r.latest ? `${r.latest.a} & ${r.latest.b} 的结果` : '黑箱等待输入'), element('div', 'result-value', r.latest ? r.latest.answer : '?'), element('p', '', r.latest ? '试着用这些线索，解释黑箱的规律。' : '每次试探，都离规律更近一点。'));
+    if (r.challenge && !finished) {
+      const c = r.challenge;
+      $('challenge-a').textContent = c.a; $('challenge-b').textContent = c.b;
+      $('answer-form').hidden = c.status !== 'pending';
+      $('challenge-feedback').hidden = c.status === 'pending';
+      $('challenge-feedback').className = 'challenge-feedback ' + (c.status === 'correct' ? 'good' : 'bad');
+      $('challenge-feedback').textContent = c.status === 'correct' ? '数字答案正确！请主持人确认规则思路。' : '数字答案不正确。本次不计分，黑箱继续等待破解。';
+      $('judge-actions').hidden = c.status !== 'correct';
+      $('challenge-continue').hidden = c.status !== 'wrong';
+      $('challenge-abandon').hidden = c.status !== 'pending';
+    }
+    if (finished) {
+      $('round-end-icon').textContent = r.winner ? '✦' : '◇';
+      $('round-end-kicker').textContent = r.winner ? 'MYSTERY SOLVED' : 'ROUND CLOSED';
+      $('solved-title').textContent = r.winner ? `${name(r.winner)}，破解成功！` : '本题结束，无人得分';
+      $('solved-description').textContent = r.winner ? (meta.points ? `获得 ${meta.points} 分。思路和答案都通过了验证。` : '热身完成。接下来，正式挑战五道黑箱。') : '两队各自用完了 7 个回合，尚未破解。这一题双方均得 0 分。';
+      const unfinished = ids.slice(1).filter(id => !isFinished(id, state.rounds[id]));
+      $('next-round').hidden = !unfinished.length;
+    }
+    renderHistory(r);
+    persist();
+  }
+  function renderHistory(r) {
+    $('history-count').textContent = `${r.history.length} 条`;
+    if (!r.history.length) {
+      const empty = element('div', 'empty-state');
+      empty.append(element('div', 'empty-shape', '∴'), element('p', '', '第一条线索，会是什么？'), element('small', '', '从一组大胆的数字开始。'));
+      $('history-list').replaceChildren(empty); return;
+    }
+    $('history-list').replaceChildren(...r.history.slice().reverse().map((entry, idx) => {
+      const card = element('article', 'history-entry');
+      const info = element('div', 'entry-meta');
+      info.append(element('span', 'team-label-' + entry.team.toLowerCase(), name(entry.team)), element('span', '', `${entry.kind === 'query' ? '提问' : '验证'} · ${String(r.history.length - idx).padStart(2, '0')}`));
+      const equation = element('div', 'entry-equation');
+      equation.append(document.createTextNode(`${entry.a} & ${entry.b} = `), element('strong', '', entry.kind === 'query' || ['correct', 'solved', 'rule-rejected'].includes(entry.outcome) ? entry.answer : '?'));
+      card.append(info, equation);
+      if (entry.kind === 'verify') {
+        const labels = {pending: '等待作答', correct: '数字正确 · 等待确认思路', wrong: '数字答案未通过', abandoned: '本次验证已放弃', solved: '规则通过 · 完整破解', 'rule-rejected': '数字正确 · 思路未通过'};
+        card.append(element('p', 'entry-outcome', labels[entry.outcome] || '验证中'));
+      }
+      return card;
+    }));
+  }
+  $('query-form').addEventListener('submit', event => {
+    event.preventDefault(); const r = current(); if (!canAct(state.selected, r)) return;
+    const rawA = $('query-a').value.trim(), rawB = $('query-b').value.trim();
+    if (!/^\d{2}$/.test(rawA) || !/^\d{2}$/.test(rawB) || Number(rawA) < 10 || Number(rawB) < 10) { toast('请输入两个 10–99 的整数。'); return; }
+    const a = Number(rawA), b = Number(rawB), key = G.pairKey(state.selected, a, b), answer = G.solve(state.selected, a, b);
+    r.latest = {a, b, answer};
+    if (!r.seen.includes(key)) r.seen.push(key);
+    addHistory(r, {kind: 'query', a, b, answer, team: r.turn}); nextTurn(r);
+    $('query-a').value = ''; $('query-b').value = ''; dismissKeyboard(); render(); focusForKeyboard('query-a');
+  });
+  $('challenge-start').addEventListener('click', () => {
+    const r = current(); if (!canAct(state.selected, r)) return;
+    const pair = G.pickUnseen(state.selected, r.seen);
+    if (!pair) { toast('本题所有组合都已出现过。可在主持手卡中重置本题。'); return; }
+    r.seen.push(pair.key);
+    const entry = addHistory(r, {kind: 'verify', a: pair.a, b: pair.b, answer: null, team: r.turn, outcome: 'pending'});
+    r.challenge = {a: pair.a, b: pair.b, status: 'pending', team: r.turn, historyId: entry.id};
+    $('answer-input').value = ''; dismissKeyboard(); render(); focusForKeyboard('answer-input');
+  });
+  $('answer-form').addEventListener('submit', event => {
+    event.preventDefault(); const r = current(), c = r.challenge; if (!c || c.status !== 'pending' || isFinished(state.selected, r)) return;
+    const answer = G.normalizeAnswer($('answer-input').value);
+    if (answer === null) { toast('请填写非负整数答案，不使用小数、符号或空格分隔。'); return; }
+    c.status = answer === G.solve(state.selected, c.a, c.b) ? 'correct' : 'wrong';
+    const entry = challengeEntry(r); entry.answer = answer; entry.outcome = c.status; dismissKeyboard(); render();
+  });
+  function finishUnsolved(outcome) {
+    const r = current(); if (!r.challenge || isFinished(state.selected, r)) return;
+    const entry = challengeEntry(r); entry.outcome = outcome;
+    r.challenge = null; nextTurn(r); dismissKeyboard(); render(); if (!isFinished(state.selected, r)) focusForKeyboard('query-a');
+  }
+  $('approve-rule').addEventListener('click', () => {
+    const r = current(); if (isFinished(state.selected, r) || !r.challenge || r.challenge.status !== 'correct') return;
+    challengeEntry(r).outcome = 'solved'; r.winner = r.challenge.team; r.challenge = null; render();
+  });
+  $('reject-rule').addEventListener('click', () => { if (current().challenge?.status === 'correct') finishUnsolved('rule-rejected'); });
+  $('challenge-continue').addEventListener('click', () => { if (current().challenge?.status === 'wrong') finishUnsolved('wrong'); });
+  $('challenge-abandon').addEventListener('click', () => { if (current().challenge?.status === 'pending') finishUnsolved('abandoned'); });
+  function selectRound(id) {
+    if (!ids.includes(id)) return;
+    state.selected = id; $('query-a').value = ''; $('query-b').value = ''; $('answer-input').value = ''; render();
+  }
+  $('round-nav').addEventListener('click', event => { const btn = event.target.closest('[data-round]'); if (btn) selectRound(btn.dataset.round); });
+  $('next-round').addEventListener('click', () => {
+    const start = ids.indexOf(state.selected);
+    const order = [...ids.slice(start + 1), ...ids.slice(1, start + 1)];
+    const next = order.find(id => id !== 'demo' && !isFinished(id, state.rounds[id])); if (next) selectRound(next);
+  });
+  for (const t of ['A', 'B']) $('team-' + t.toLowerCase()).addEventListener('click', () => { const r = current(); if (canAct(state.selected, r, t)) { r.turn = t; render(); } });
+  $('help-open').addEventListener('click', () => showDialog('help-dialog'));
+  $('host-open').addEventListener('click', () => {
+    $('host-secret').hidden = true; $('host-secret').replaceChildren(); $('reveal-rule').hidden = false;
+    $('edit-team-a').value = name('A'); $('edit-team-b').value = name('B'); showDialog('host-dialog');
+  });
+  $('reveal-rule').addEventListener('click', () => {
+    const meta = rule(), secret = $('host-secret');
+    secret.replaceChildren(element('h3', '', `${meta.label} · ${meta.title}`), element('p', '', meta.description), element('p', '', meta.example));
+    secret.hidden = false; $('reveal-rule').hidden = true;
+  });
+  $('team-form').addEventListener('submit', event => {
+    event.preventDefault(); const a = $('edit-team-a').value.trim(), b = $('edit-team-b').value.trim();
+    if (!a || !b) { toast('请为两支队伍都填写名称。'); return; }
+    state.teams = {A: a.slice(0, 12), B: b.slice(0, 12)}; render(); toast('队伍名称已保存。');
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => hideDialog(btn.dataset.close)));
+  function confirm(title, copy, action) { $('confirm-title').textContent = title; $('confirm-copy').textContent = copy; pendingConfirm = action; showDialog('confirm-dialog'); }
+  $('reset-open').addEventListener('click', () => confirm('重新开始整局游戏？', '会清除五道题与教学例题的记录、验证题和比分。队伍名称保留。', () => { const teams = state.teams; state = freshState(); state.teams = teams; render(); }));
+  $('reset-round').addEventListener('click', () => {
+    const id = state.selected; hideDialog('host-dialog');
+    confirm(`重置${rule().label}？`, '只清除这一题的提问记录、验证状态与得分，其他题目保持不变。', () => { state.rounds[id] = freshRound(id); render(); });
+  });
+  $('confirm-action').addEventListener('click', () => { const action = pendingConfirm; pendingConfirm = null; hideDialog('confirm-dialog'); if (action) action(); });
+  $('confirm-dialog').addEventListener('close', () => { pendingConfirm = null; });
+  window.addEventListener('storage', event => {
+    if (event.key === KEY) {
+      if ($('host-dialog').hasAttribute('open')) hideDialog('host-dialog');
+      $('host-secret').hidden = true; $('host-secret').replaceChildren();
+      state = load(); render();
+    }
+  });
+  render();
+  $('runtime-notice').hidden = true;
+})();
+
+</script>
+</body>
+</html>
