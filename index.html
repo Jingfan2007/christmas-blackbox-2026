@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15121e">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="七位来客，五个大关。平安夜游戏下午的完整主持舞台。">
   <title>平安夜游戏下午</title>
   <style>
@@ -43,6 +44,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 .demo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:15px 20px;margin:0 0 17px;border:1px dashed #ba9a69;border-radius:12px;background:#342635}.demo-toolbar strong{color:var(--gold);font-size:.875rem;letter-spacing:.08em}.demo-toolbar p{font-size:.875rem;color:var(--muted);line-height:1.6;margin-top:5px}.demo-options{display:flex;gap:12px;flex:1;justify-content:center}.demo-options .field{min-width:140px}.demo-options select{min-height:42px;margin-top:4px;padding:8px 30px 8px 11px}.demo-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.demo-actions button{font-size:.875rem;padding:9px 12px}.demo-puzzle-view{text-align:center;padding:35px 30px}.demo-puzzle-view h2{font-size:1.8rem;color:var(--gold);margin:12px 0}.demo-puzzle-view>p:not(.eyebrow){line-height:1.8;color:var(--muted);margin:10px 0 24px}.demo-puzzle-view .teams-grid{text-align:left;margin:24px 0}.demo-sealed{display:flex;align-items:center;justify-content:center;gap:24px;color:var(--gold);font-size:1.7rem;margin:10px 0 25px}.demo-sealed>span{display:grid;place-items:center;width:105px;height:105px;border:1px solid #a78658;border-radius:22px;background:linear-gradient(135deg,#4d394b,#251d2d);box-shadow:0 0 45px #dfbe8620;font:500 4rem Georgia,serif}.demo-puzzle-view .team-summary div{display:block}.demo-puzzle-view .score-pill{display:none}
 @media(max-width:900px){.masthead{flex-wrap:wrap}.header-actions{margin-left:auto}.demo-toolbar{gap:12px;padding:13px}.demo-options{justify-content:flex-start}.demo-actions{width:100%;justify-content:flex-end}.demo-options .field{flex:1}}
 @media(max-width:600px){.header-actions{width:100%;justify-content:flex-start}.header-actions .date-tag{display:none}.demo-toolbar>div:first-child{width:100%}.demo-options{width:100%}.demo-options .field{min-width:0}.demo-actions button{flex:1}.demo-puzzle-view{padding:25px 18px}.demo-puzzle-view h2{font-size:1.4rem}.demo-sealed>span{width:90px;height:90px}.demo-toolbar p{font-size:.8125rem}}
+
+#edit-names-input{display:block;width:100%;min-height:210px;box-sizing:border-box;margin:8px 0 18px;padding:14px;font:inherit;font-size:1rem;line-height:1.8;color:var(--text);background:#211a2b;border:1px solid #745a7f;border-radius:10px;resize:vertical}
 
 </style>
   <style>
@@ -146,6 +149,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
 
 
+
+  <dialog id="edit-names-dialog" class="wide-dialog" aria-labelledby="edit-names-title"><div class="dialog-top"><h2 id="edit-names-title">修改七人姓名</h2><button class="dialog-close" data-close="edit-names-dialog" aria-label="收起姓名编辑">×</button></div><p class="private-note">每行一个姓名，按原来的七人顺序填写。只修改姓名，分组、身份、药瓶、得分和进度都会保留。</p><form id="edit-names-form"><label class="field" for="edit-names-input">七人名单<textarea id="edit-names-input" rows="7" maxlength="200" autocomplete="off" spellcheck="false" required></textarea></label><div class="action-row"><button type="submit" id="edit-names-save" class="primary-button">保存姓名，保留进度</button><button type="button" class="secondary-button" data-close="edit-names-dialog">取消</button></div></form></dialog>
 
   <dialog id="flip-rules-dialog" class="wide-dialog" aria-labelledby="flip-rules-title"><div class="dialog-top"><div><p class="eyebrow">THE RULES OF THIS ROUND</p><h2 id="flip-rules-title">本关规则</h2></div><button class="dialog-close" data-close="flip-rules-dialog" aria-label="收起本关规则">×</button></div><div id="flip-rules-body" class="rule-body"></div><button class="secondary-button wide dialog-bottom" data-close="flip-rules-dialog">收起规则，继续游戏</button></dialog>
 
@@ -1546,9 +1551,96 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
 </script>
 <script>
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.AfternoonRoster = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const placeholder = (name, index) => typeof name === 'string' &&
+    new RegExp('^玩家\\s*' + (index + 1) + '$').test(name.trim());
+
+  function validNames(names) {
+    return Array.isArray(names) && names.length === 7 && names.every(name =>
+      typeof name === 'string' && name.trim().length > 0 && name.trim().length <= 20 &&
+      !/[\u0000-\u001f\u007f\ufffd]/.test(name.trim())) &&
+      new Set(names.map(name => name.trim())).size === 7;
+  }
+
+  function parse(text) {
+    if (typeof text !== 'string') return null;
+    const names = text.split(/[\r\n、,，;；|]+/).map(name => name.trim()).filter(Boolean);
+    if (validNames(names)) return names;
+    // A single line of seven short names is convenient to paste on a tablet.
+    // Delimited names can still contain spaces, e.g. "Alex Chen" on one line.
+    if (names.length === 1) {
+      const spaced = names[0].split(/\s+/);
+      if (validNames(spaced)) return spaced;
+    }
+    return null;
+  }
+
+  function parseURL(input) {
+    const original = typeof input === 'string' ? input : input && typeof input.href === 'string' ? input.href : '';
+    let url;
+    try { url = new URL(original); }
+    catch (_) { return {names: null, present: false, cleanURL: original}; }
+    const fragment = new URLSearchParams(url.hash.slice(1));
+    const hasHash = fragment.has('players'), hasQuery = url.searchParams.has('players');
+    const names = (hasHash ? parse(fragment.get('players')) : null) ||
+      (hasQuery ? parse(url.searchParams.get('players')) : null);
+    if (hasQuery) url.searchParams.delete('players');
+    if (hasHash) {
+      fragment.delete('players');
+      url.hash = fragment.toString();
+    }
+    return {names, present: hasHash || hasQuery, cleanURL: url.href};
+  }
+
+  function isDefault(names) {
+    return Array.isArray(names) && names.length === 7 && names.every(placeholder);
+  }
+
+  function repair(night, names, options = {}) {
+    if (!validNames(names)) throw Error('请填写七个不同的姓名，每个不超过 20 字。');
+    if (night === null || night === undefined) return {night, changed: false};
+    if (!object(night) || !Array.isArray(night.roster) || night.roster.length !== 7 ||
+        !object(night.witch) || !Array.isArray(night.witch.players) || night.witch.players.length !== 7 ||
+        night.roster.some(player => !object(player) || typeof player.id !== 'string' || !player.id || typeof player.name !== 'string') ||
+        night.witch.players.some(player => !object(player) || typeof player.id !== 'string' || typeof player.name !== 'string')) {
+      throw Error('当前场次的名单无法读取，未修改游戏进度。');
+    }
+    const ids = night.roster.map(player => player.id), witchIds = night.witch.players.map(player => player.id);
+    if (new Set(ids).size !== 7 || new Set(witchIds).size !== 7 || witchIds.some(id => !ids.includes(id))) {
+      throw Error('当前场次的玩家编号不一致，未修改游戏进度。');
+    }
+    const incoming = names.map(name => name.trim());
+    const labels = night.roster.map((player, index) => options.force === true || placeholder(player.name, index) ? incoming[index] : player.name);
+    // A partly edited list might conflict with an incoming placeholder name.
+    // Leave it intact so the host can resolve it explicitly in the name editor.
+    if (!validNames(labels)) return {night, changed: false};
+    const byId = new Map(ids.map((id, index) => [id, labels[index]]));
+    const changed = night.roster.some((player, index) => player.name !== labels[index]) ||
+      night.witch.players.some(player => player.name !== byId.get(player.id));
+    if (!changed) return {night, changed: false};
+    const next = copy(night);
+    next.roster.forEach((player, index) => { player.name = labels[index]; });
+    next.witch.players.forEach(player => { player.name = byId.get(player.id); });
+    return {night: next, changed: true};
+  }
+
+  return Object.freeze({validNames, parse, parseURL, isDefault, repair});
+});
+
+</script>
+<script>
 (() => {
   'use strict';
-  const G=window.AfternoonGames,W=window.WitchGame,Q=window.AfternoonQuiz;
+  const G=window.AfternoonGames,W=window.WitchGame,Q=window.AfternoonQuiz,R=window.AfternoonRoster;
   const params=new URLSearchParams(location.search);
   const HOST_PREVIEW=params.get('host')==='1';
   const DEMO=!HOST_PREVIEW&&params.get('demo')==='1';
@@ -1566,7 +1658,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     {id:'words',title:'尾词造句',sub:'每组 3 分钟，用一句通顺的话留下最后的词',sizes:[2,2,3]}
   ];
   let names=Array.from({length:7},(_,i)=>`玩家${i+1}`),night=null,rolling=null,draftGroups=null,confirmAction=null,toastHandle,frameKey='',storageOK=true,corruptSave=false;
-  function validNames(a){return Array.isArray(a)&&a.length===7&&a.every(x=>typeof x==='string'&&x.trim()&&x.length<=20)&&new Set(a.map(x=>x.trim())).size===7;}
+  function validNames(a){return R.validNames(a);}
   function restore(raw){
     const n=typeof raw==='string'?JSON.parse(raw):clone(raw),bad=()=>{throw Error('无法读取本场进度');};
     const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -1591,8 +1683,22 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     if(n.extra!==null&&(!obj(n.extra)||!Array.isArray(n.extra.ids)||n.extra.ids.some(id=>!ids.includes(id))||n.extra.participants!==null&&(!Array.isArray(n.extra.participants)||n.extra.participants.some(id=>!ids.includes(id)))||!obj(n.extra.scores)||typeof n.extra.started!=='boolean'||typeof n.extra.finished!=='boolean'))bad();
     return n;
   }
-  try{const r=JSON.parse(localStorage.getItem(ROSTER));if(validNames(r))names=r;const raw=localStorage.getItem(KEY);if(raw){try{night=restore(raw);names=night.roster.map(x=>x.name);}catch(_){corruptSave=true;}}}catch(_){storageOK=false;}
-  try{const p=new URLSearchParams(location.hash.slice(1)).get('players');if(p&&!night&&validNames(p.split('|'))){names=p.split('|');if(!REHEARSAL)localStorage.setItem(ROSTER,JSON.stringify(names));}if(p)history.replaceState(null,'',location.pathname+location.search);}catch(_){}
+  let sharedNames=null;
+  function persistCurrentRoster(){if(!night)return;try{localStorage.setItem(KEY,JSON.stringify(night));}catch(_){storageOK=false;}}
+  try{const r=JSON.parse(localStorage.getItem(ROSTER));if(validNames(r)){sharedNames=r;names=r;}const raw=localStorage.getItem(KEY);if(raw){try{night=restore(raw);names=night.roster.map(x=>x.name);}catch(_){corruptSave=true;}}}catch(_){storageOK=false;}
+  if(night&&sharedNames){const repaired=R.repair(night,sharedNames);if(repaired.changed){night=repaired.night;names=night.roster.map(p=>p.name);persistCurrentRoster();}}
+  function readRosterLink(renderNow=false){
+    const incoming=R.parseURL(location.href);if(!incoming.present)return false;
+    history.replaceState(null,'',incoming.cleanURL);
+    if(!validNames(incoming.names)){if(renderNow)toast('名单链接不完整，请在主持工具里修改七人姓名。');return false;}
+    sharedNames=incoming.names;
+    try{localStorage.setItem(ROSTER,JSON.stringify(sharedNames));}catch(_){storageOK=false;}
+    if(night){const repaired=R.repair(night,sharedNames);night=repaired.night;names=night.roster.map(p=>p.name);if(repaired.changed)persistCurrentRoster();}
+    else names=sharedNames.slice();
+    if(renderNow){concealChild();frameKey='';hide('host-tools-dialog');hide('edit-names-dialog');render();toast('七人名单已读取，游戏进度保留。');}
+    return true;
+  }
+  readRosterLink();
   const stage=()=>night.stages[night.stageIndex];
   const meta=()=>META[night.stageIndex];
   const person=id=>night.roster.find(x=>x.id===id);
@@ -1607,7 +1713,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function hide(id){const d=$(id);if(!d.hasAttribute('open'))return;if(typeof d.close==='function')d.close();else{d.removeAttribute('open');d.dispatchEvent(new Event('close'));}}
   function ask(title,text,fn,label='确认'){$('confirm-title').textContent=title;$('confirm-copy').textContent=text;$('confirm-action').textContent=label;confirmAction=fn;show('confirm-dialog');}
   function concealChild(){if(night&&$('game-frame').contentWindow)$('game-frame').contentWindow.postMessage({type:'afternoon:conceal',token:night.id},location.protocol==='file:'?'*':location.origin);}
-  function curtain(){concealQuiz();concealChild();finale.conceal();['host-tools-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
+  function curtain(){concealQuiz();concealChild();finale.conceal();['host-tools-dialog','edit-names-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
   function concealQuiz(){if(night?.phase==='game'&&meta().id==='quiz'){Q.conceal(stage());save();$('game-controls').innerHTML=quizHTML(stage());hide('question-dialog');}}
   function freshGame(m){if(m.id==='flip')return{totals:Object.fromEntries(W.IDS.map(id=>[id,0])),draft:Object.fromEntries(W.IDS.map(id=>[id,0])),rounds:[]};if(m.id==='quiz'){const d={question:'',points:1,number:1,events:[]};Q.ensure(d,DEMO);return d;}if(m.id==='numbers')return{state:null,complete:false};return{teamIndex:0,timers:Array.from({length:3},()=>({remainingMs:180000,runningUntil:null})),done:[false,false,false],text:'',pair:null,locked:false};}
   function createNight(roster){const id=globalThis.crypto?.randomUUID?.()||`night-${Date.now()}-${Math.random().toString(36).slice(2)}`;return{version:1,id,roster:roster.map((name,i)=>({id:`p${i+1}`,name})),witch:W.createGame(roster),stageIndex:0,phase:'briefing',demoOracleOutcome:'lose',stages:META.map(m=>({id:m.id,groups:null,status:'pending',scores:[],winners:[],data:freshGame(m)})),extra:null};}
@@ -1647,7 +1753,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function endMinigame(){const s=stage(),m=meta();if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
   function candidates(){const ids=night.roster.map(x=>x.id);const entries=night.witch.rounds.flatMap(r=>r.visits);const values=ids.map(id=>entries.filter(v=>v.actor===id&&v.inspection&&[v.inspection.p1,v.inspection.p2].includes(id)).length);const limit=Math.min(...values);return ids.filter((_,i)=>values[i]===limit);}
   function exportNight(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),mode:HOST_PREVIEW?'host-preview':DEMO?'demo':'live',game:night},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=HOST_PREVIEW?'平安夜主持预览存档.json':DEMO?'平安夜演示存档.json':'平安夜主持存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${META[i].title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
+  function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('edit-names-open','修改七人姓名','primary-button')}${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${META[i].title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
   function rules(){$('flip-rules-body').innerHTML='<p>轮流选择继续翻牌或停牌；通常翻到重复数字会爆掉。有人集齐七张不同数字牌，或全员停牌／爆掉，本轮结束。</p><p>结算先合计数字，遇 ÷2 先除二向下取整，再处理减分。Brutal Mode 允许本轮负分、向已爆掉者打出修正牌；Flip 7 奖励可选自己加 15，或另一人减 15。</p><p>停牌后仍可能受行动牌影响。特殊牌与连锁效果以规则书为准。</p><p><strong>本活动：</strong>整轮结算后至少一人达到 200 才结束，取总分前三名；与第三名同分者全部算赢家。</p><p><a href="https://gamers-hq.de/media/pdf/fd/17/0a/26_FLIP_7_VENGEANCE_RULES_C.pdf" target="_blank" rel="noopener noreferrer">查看 With a Vengeance 规则书（PDF）</a></p>';show('flip-rules-dialog');}
 
   const finale=window.AfternoonFinale.create({container:$('finale-stage'),getNight:()=>night,save,candidates,toast,isDemo:()=>DEMO});
@@ -1746,15 +1852,17 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     if(id==='flip-rules-open')rules();
   }));
   $('host-tools-open').addEventListener('click',()=>attempt(hostTools));
-  $('host-tools-body').addEventListener('click',e=>{if(e.target.closest('#export-night'))exportNight();});
+  $('host-tools-body').addEventListener('click',e=>{if(e.target.closest('#export-night'))exportNight();if(e.target.closest('#edit-names-open')){$('edit-names-input').value=names.join('\n');hide('host-tools-dialog');show('edit-names-dialog');}});
+  $('edit-names-form').addEventListener('submit',e=>{e.preventDefault();attempt(()=>{const entered=R.parse($('edit-names-input').value);if(!validNames(entered))throw Error('请填写七个不同的姓名，每行一个，单个不超过 20 字。');if(night)night=R.repair(night,entered,{force:true}).night;names=entered.slice();hide('edit-names-dialog');concealChild();frameKey='';change();toast('姓名已更新，身份、得分和进度保留。');});});
+  window.addEventListener('hashchange',()=>attempt(()=>readRosterLink(true)));
   $('host-tools-dialog').addEventListener('close',()=>$('host-tools-body').replaceChildren());
   $('question-dialog').addEventListener('close',()=>{$('question-body').replaceChildren();$('question-dialog').classList.remove('quiz-image-dialog');});
   $('stage-nav').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b||!night||Number(b.dataset.stage)>=night.stageIndex)return;const i=Number(b.dataset.stage),s=night.stages[i];$('question-title').textContent=META[i].title+' · 本关成绩';$('question-body').innerHTML='<div class="round-history">'+s.groups.map((ids,j)=>'<p><strong>'+esc(ids.map(id=>person(id).name).join('、'))+'</strong> · '+(s.id==='flip'?s.data.totals[ids[0]]:s.scores[j])+' 分</p>').join('')+'</div><p>获胜者：'+s.winners.map(id=>esc(person(id).name)).join('、')+'</p>';show('question-dialog');});
   $('veil-button').addEventListener('click',curtain);$('curtain-close').addEventListener('click',()=>hide('curtain-dialog'));$('curtain-dialog').addEventListener('close',()=>{if(night?.phase==='final')finale.render();});
   $('confirm-action').addEventListener('click',()=>{const fn=confirmAction;confirmAction=null;hide('confirm-dialog');if(fn)attempt(fn);});$('confirm-cancel').addEventListener('click',()=>{confirmAction=null;hide('confirm-dialog');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)hide(b.dataset.close);});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){concealQuiz();concealChild();hide('host-tools-dialog');finale.conceal();}else if(night?.phase==='final')finale.render();});
-  window.addEventListener('message',e=>{if(!night||e.source!==$('game-frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='afternoon:ready'){sendInit();return;}if(d.type!=='afternoon:state'||d.token!==night.id)return;attempt(()=>{if(d.kind==='witch'&&['briefing','whisper'].includes(night.phase)){const next=W.restore(d.state);if(next.rounds.length!==night.witch.rounds.length||W.currentRound(next)?.id!==W.currentRound(night.witch)?.id)return;night.witch=next;save();render();}else if(d.kind==='numbers'&&!DEMO&&night.phase==='game'&&meta().id==='numbers'){stage().data.state=clone(d.state);stage().data.complete=d.complete===true;stage().scores=[d.scores.A,d.scores.B];save();if(d.complete===true){const indices=d.winnerTeams.map(t=>t==='A'?0:1);beginWhisper(indices.flatMap(i=>stage().groups[i]));}}});});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){concealQuiz();concealChild();hide('host-tools-dialog');hide('edit-names-dialog');finale.conceal();}else if(night?.phase==='final')finale.render();});
+  window.addEventListener('message',e=>{if(!night||e.source!==$('game-frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='afternoon:ready'){sendInit();return;}if(d.type!=='afternoon:state'||d.token!==night.id)return;attempt(()=>{if(d.kind==='witch'&&['briefing','whisper'].includes(night.phase)){const next=W.restore(d.state);if(next.rounds.length!==night.witch.rounds.length||W.currentRound(next)?.id!==W.currentRound(night.witch)?.id)return;next.players.forEach(p=>{p.name=person(p.id).name;});night.witch=next;save();render();}else if(d.kind==='numbers'&&!DEMO&&night.phase==='game'&&meta().id==='numbers'){stage().data.state=clone(d.state);stage().data.complete=d.complete===true;stage().scores=[d.scores.A,d.scores.B];save();if(d.complete===true){const indices=d.winnerTeams.map(t=>t==='A'?0:1);beginWhisper(indices.flatMap(i=>stage().groups[i]));}}});});
   setInterval(()=>{if(night?.phase==='game'&&meta().id==='quiz'){if(Q.tick(stage())){change();toast('本题时间到，请主持人确认答案后记分。');}return;}if(!night||night.phase!=='game'||!['idioms','words'].includes(meta().id))return;const d=stage().data,t=d.timers[d.teamIndex];if(t.runningUntil===null)return;const ms=G.timerRemaining(t,Date.now());const el=$('timer-value');if(el){el.textContent=clockText(ms);el.classList.toggle('is-urgent',ms<=10000);}if(ms===0){t.remainingMs=0;t.runningUntil=null;d.done[d.teamIndex]=true;change();toast('本组时间到。');}},200);
   window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{night=e.newValue?restore(e.newValue):null;clearInterval(rolling);rolling=null;draftGroups=null;frameKey='';concealChild();render();curtain();}catch(_){toast('另一窗口的进度无法读取，当前画面已保留。');}});
   render();$('runtime-notice').hidden=true;
