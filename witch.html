@@ -31,6 +31,17 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
 .round-stats>span{display:block;margin:0;padding:14px 10px;border:1px solid #44354e;border-radius:12px;background:#191521;text-align:center;font-size:.8125rem;line-height:1.6;color:var(--muted)}.round-stats>span>strong{margin-bottom:6px}
 @media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.round-stats>span{padding:11px 7px;font-size:.75rem}}
 
+/* The room now follows a visible queue; actions take effect during each visit. */
+.order-panel{grid-column:1/-1;padding:17px 19px 18px;border:1px solid #54435f;border-radius:17px;background:linear-gradient(110deg,#2a2134,#1e1928)}.order-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}.order-heading .eyebrow{font-size:.625rem;letter-spacing:.12em;margin-bottom:4px}.order-heading h2{font-size:1.05rem}.order-heading>button{font-size:.8125rem;min-height:44px;padding:10px 13px}.entry-order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.entry-order>li{min-width:0;position:relative;display:grid;grid-template-columns:23px minmax(0,1fr);column-gap:7px;row-gap:4px;align-items:center;border:1px solid #574360;border-radius:10px;padding:11px 9px;background:#201929}.order-number{display:grid;place-items:center;min-width:23px;height:23px;border:1px solid #70557d;border-radius:50%;font-size:.75rem;line-height:1;color:#cdb4d9;font-variant-numeric:tabular-nums}.order-name{display:block;min-width:0;font-size:.875rem;line-height:1.5;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.order-status{grid-column:2;display:block;color:#b8a5c5;font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}.entry-order>.is-winner{border-color:#8b7252}.entry-order>.is-winner .order-number{border-color:#9c805b;color:var(--gold)}.entry-order>.is-current{background:#413230;border-color:#d5b47f;box-shadow:inset 0 0 0 1px #d5b47f33}.entry-order>.is-current .order-name{color:#f4ddb9}.entry-order>.is-current .order-status{color:#e8cda7}.entry-order>.is-done{background:#1a1821;border-color:#3d3445}.entry-order>.is-done .order-name,.entry-order>.is-done .order-status{color:#9b8ca7}.entry-order>.is-done .order-number{background:#36313e;border-color:#584961;color:#a798b4}.entry-order button{appearance:none;display:contents;color:inherit}.order-dialog{width:min(790px,calc(100% - 32px));padding:27px 32px}.order-dialog .dialog-top{margin-bottom:12px}.order-dialog .dialog-top h2{font-size:1.5rem;font-weight:500}.public-order-note{font-size:.9rem;line-height:1.75;color:var(--muted);margin-bottom:19px}.public-order-list{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr;gap:9px}.public-order-list>li{display:grid;grid-template-columns:43px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:65px;border:1px solid #584365;border-radius:12px;padding:10px 18px;background:#221b2c}.public-order-list .order-number{height:36px;width:36px;font-size:1rem;border-color:#82648b}.public-order-list .order-name{font-size:1.4rem;line-height:1.5;letter-spacing:.03em}.public-order-list .order-status{grid-column:auto;min-width:92px;text-align:right;font-size:.875rem;line-height:1.6}.public-order-list>.is-winner{border-color:#8b7252}.public-order-list>.is-winner .order-number{border-color:#aa8c60;color:var(--gold)}.public-order-list>.is-current{border-color:#ddbd88;background:#40302e}.public-order-list>.is-current .order-name{color:#f4ddb9}.public-order-list>.is-current .order-status{color:#e8cda7}.public-order-list>.is-done{border-color:#3d3445;background:#1a1721}.public-order-list>.is-done .order-name,.public-order-list>.is-done .order-status{color:#9f90aa}.public-order-list button{appearance:none;display:contents;color:inherit}.player-card.is-current{border-color:#cbb081;background:linear-gradient(145deg,#3c2d39,#251e2c 74%)}.player-card.is-current::after{color:var(--gold)}.player-card.is-done .player-footer{color:#a699b0}
+
+/* Two people are inspected together. Empty bottles keep a neutral glass style. */
+.observed-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.observed-pair-grid>section,.observed-pair-grid>article,.observed-pair-grid>div{min-width:0;padding:16px 14px;border:1px solid #69516f;border-radius:13px;background:#241d2e}.observed-pair-grid h3,.observed-pair-grid h4{margin:0;color:#efdfef;font-size:1rem;font-weight:500;line-height:1.6}.observed-pair-grid>section>p,.observed-pair-grid>article>p,.observed-pair-grid>div>p{font-size:.8125rem;color:var(--muted);line-height:1.7}.observed-pair-grid .potion-pair{gap:9px;margin:15px 0 0}.observed-pair-grid .potion{min-height:115px;padding:14px 9px;gap:6px;border-radius:10px}.observed-pair-grid .potion strong{font-size:1rem}.observed-pair-grid .potion .muted{font-size:.75rem}.observed-pair-grid .potion .bottle{margin-top:8px;width:28px;height:38px}.observed-pair-grid .potion .bottle::before{width:11px;left:7px}.potion-e{background:linear-gradient(155deg,#34323c70,#211f2b);border-color:#77717f;color:#d6d2dc}.bottle-e,.potion-e .bottle{background:linear-gradient(100deg,#c6bdd714,#c6bdd705 60%,#c6bdd70d);border-color:#9b91a6;box-shadow:inset 3px 0 0 #d8cde218,inset -3px 0 0 #a399af0d}.bottle-e::before,.potion-e .bottle::before{background:#37313e;border-color:#9b91a6}.bottle-e::after,.potion-e .bottle::after{content:"○";color:#b5a9bf;font-size:18px;font-weight:300}.potion-e .muted{color:#bdb4c8}.visit-status{display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid #765f84;border-radius:10px;background:#30233e;color:#e0caed;font-size:.875rem;line-height:1.7;margin:17px 0}.visit-status p{margin:0}.visit-status strong{font-weight:500;color:#f1e2f7}.visit-status.is-done,.visit-status.success{background:#21352e;border-color:#4a806b;color:#b7e1ce}.visit-status.warning,.visit-status.is-blocked{background:#392a2e;border-color:#936b74;color:#e6bec4}.action-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.action-choice>button,.action-choice>label{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 15px;border:1px solid #796184;border-radius:10px;background:#30243d;color:#ead9f3;font-size:.9375rem;line-height:1.6;text-align:center}.action-choice>label{justify-content:flex-start}.action-choice>button.primary-button{background:var(--gold);color:#291f2d;border-color:#e9c98f}.action-choice>button:hover:not(:disabled){border-color:#c1a3cc;background:#43304f}.action-choice>button.primary-button:hover:not(:disabled){background:#f2d8af;border-color:#f3d8ab}.action-choice input[type=radio]{height:19px;width:19px;accent-color:var(--gold);flex-shrink:0}.action-choice>label:has(input:checked){border-color:#d5b47f;background:#40302e;color:var(--gold)}#visit-finish{width:100%;margin-top:22px}.room-section .visit-status{margin-bottom:0}.room-section .observed-pair-grid .potion-pair{margin-bottom:0}
+
+@media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.order-panel{padding:12px 15px 14px;border-radius:15px}.order-heading{margin-bottom:9px}.order-heading .eyebrow{display:none}.order-heading h2{font-size:1rem}.order-heading>button{font-size:.75rem;padding:8px 12px}.entry-order{gap:7px}.entry-order>li{padding:9px 7px;column-gap:6px;row-gap:2px}.entry-order .order-name{font-size:.8125rem}.entry-order .order-status{font-size:.6875rem}.player-card{min-height:155px}.player-card .sealed-bottles{padding:3px 0}.table-footer{margin-top:7px;padding:7px 2px}.order-dialog{max-height:95vh;max-height:95dvh;padding:22px 28px}.order-dialog .dialog-top h2{font-size:1.35rem}.public-order-note{margin-bottom:13px;font-size:.8125rem}.public-order-list{gap:7px;margin-bottom:17px}.public-order-list>li{min-height:57px;padding:8px 16px}.public-order-list .order-name{font-size:1.25rem}.public-order-list .order-status{font-size:.8125rem}.observed-pair-grid .potion{min-height:105px}.observed-pair-grid>section,.observed-pair-grid>article,.observed-pair-grid>div{padding:14px 12px}}
+@media(min-width:761px) and (max-width:1024px) and (orientation:portrait){.order-panel{order:0}.control-panel{order:1}.table-section{order:2}.journal-panel{order:3}.entry-order{gap:6px}.entry-order>li{grid-template-columns:1fr;text-align:center;padding:10px 6px;justify-items:center}.entry-order .order-name{font-size:.8125rem}.entry-order .order-status{grid-column:auto;font-size:.6875rem}.control-actions #current-visit-open{flex:1.4}.observed-pair-grid{gap:12px}}
+@media(max-width:760px){.order-panel{order:0;grid-column:auto;padding:16px}.control-panel{order:1}.table-section{order:2}.journal-panel{order:3}.order-heading{gap:9px;margin-bottom:13px}.order-heading h2{font-size:1rem}.order-heading .eyebrow{font-size:.5625rem}.order-heading>button{font-size:.75rem;padding:10px;white-space:nowrap}.entry-order{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.entry-order>li{padding:10px;column-gap:8px}.entry-order .order-name{font-size:.875rem}.entry-order .order-status{font-size:.75rem}.order-dialog{width:calc(100% - 20px);max-height:94vh;max-height:94dvh;padding:22px 18px}.order-dialog .dialog-top{align-items:flex-start}.order-dialog .dialog-top h2{font-size:1.125rem;line-height:1.6}.order-dialog .eyebrow{font-size:.5625rem;letter-spacing:.1em}.public-order-note{font-size:.8125rem;margin-bottom:16px}.public-order-list{gap:8px;margin-bottom:18px}.public-order-list>li{grid-template-columns:31px minmax(0,1fr) auto;gap:10px;min-height:63px;padding:11px 10px}.public-order-list .order-number{width:29px;height:29px;font-size:.8125rem}.public-order-list .order-name{font-size:1.125rem;letter-spacing:.02em}.public-order-list .order-status{min-width:62px;font-size:.75rem;line-height:1.6}.observed-pair-grid{grid-template-columns:1fr;gap:12px}.observed-pair-grid>section,.observed-pair-grid>article,.observed-pair-grid>div{padding:15px}.observed-pair-grid .potion{min-height:116px;padding:15px 11px}.observed-pair-grid .potion strong{font-size:1rem}.observed-pair-grid .potion .muted{font-size:.8125rem}.visit-status{padding:12px;font-size:.8125rem;align-items:flex-start}.action-choice{gap:9px}.action-choice>button,.action-choice>label{font-size:.875rem;padding:11px 10px}#visit-finish{margin-top:18px}.table-total{margin-left:22px}}
+@media(max-width:370px){.entry-order>li{column-gap:6px;padding:9px 8px}.entry-order .order-name{font-size:.8125rem}.order-heading>button{font-size:.6875rem;padding:9px 8px}.public-order-list>li{grid-template-columns:27px minmax(0,1fr) auto;gap:8px;padding:10px 8px}.public-order-list .order-number{width:27px;height:27px}.public-order-list .order-name{font-size:1rem}.public-order-list .order-status{min-width:54px;font-size:.6875rem}.action-choice{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -47,16 +58,20 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     </section>
 
     <main class="main-layout">
+      <section class="order-panel" id="order-panel" aria-labelledby="order-title" hidden>
+        <div class="order-heading"><div><p class="eyebrow">ONE GUEST AT A TIME</p><h2 id="order-title">本关进房顺序</h2></div><button class="secondary-button" id="order-open">大字公布顺序</button></div>
+        <ol class="entry-order" id="entry-order" aria-label="本关进房顺序"></ol>
+      </section>
       <section class="table-section" aria-labelledby="table-title">
-        <div class="section-heading"><div><p class="eyebrow">THE SEVEN GUESTS</p><h2 id="table-title">今晚的席位</h2></div><span class="section-note">点选来客，开始私下密谈</span></div>
+        <div class="section-heading"><div><p class="eyebrow">THE SEVEN GUESTS</p><h2 id="table-title">今晚的席位</h2></div><span class="section-note">私下查看身份 · 按顺序进行本关行动</span></div>
         <div class="players-grid" id="players-grid"></div>
-        <div class="table-footer"><span class="seal-star" aria-hidden="true">✧</span><p>每人两瓶药 · 身份独立分配 · 全员参与到最后</p><span class="table-total">7 解药 / 7 毒药</span></div>
+        <div class="table-footer"><span class="seal-star" aria-hidden="true">✧</span><p>每人两瓶 · 秘密保留到最后</p><span class="table-total">6 解药 / 6 毒药 / 2 空瓶</span></div>
       </section>
 
       <aside class="control-panel" aria-label="主持人控制台">
         <div class="panel-heading"><span class="eyebrow">THE HOST’S DESK</span><span class="host-tag">DM 主控</span></div>
         <div id="setup-view">
-          <h2>准备这场夜宴</h2><p class="section-description">确认七位来客的名字，然后随机分配身份与药瓶。</p>
+          <h2>准备这场夜宴</h2><p class="section-description">确认七位来客。随机分配身份，六位普通玩家分到药剂，占卜师拿到两只空瓶。</p>
           <form id="setup-form">
             <div id="name-fields" class="name-fields"></div>
             <button class="primary-button wide" id="deal-button" type="submit">随机分配，开始游戏</button>
@@ -64,11 +79,11 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
           <p class="panel-footnote">三位调和派 · 三位纯化派 · 一位占卜师</p>
         </div>
         <div id="session-view" hidden>
-          <div class="round-heading"><h2 id="round-title-display">等待第一关</h2><span class="badge" id="round-phase">尚未发放权限</span></div>
-          <p class="section-description" id="round-description">小游戏结束后，给所有人发放查看机会，并为获胜者增加一次换药机会。</p>
+          <div class="round-heading"><h2 id="round-title-display">等待第一关</h2><span class="badge" id="round-phase">尚未公布顺序</span></div>
+          <p class="section-description" id="round-description">小游戏结束后，选择本关赢家并公布顺序。每个人依次进入，完成查看与自己的行动。</p>
           <div id="round-stats" class="round-stats"></div>
-          <div class="control-actions"><button class="primary-button wide" id="new-round-open">发放本关权限</button><button class="secondary-button wide" id="resolve-open">统一执行换药</button><button class="quiet-button" id="mark-final" hidden>将本关设为收官关</button><button class="quiet-button finish-button" id="finish-open">揭晓最终结局</button></div>
-          <div class="host-note"><span aria-hidden="true">✦</span><p>先逐个密谈、收集指令，<br>再一次性执行换药。</p></div>
+          <div class="control-actions"><button class="primary-button wide" id="current-visit-open">请当前玩家进入</button><button class="secondary-button wide" id="new-round-open">开启本关密谈</button><button class="quiet-button finish-button" id="finish-open">揭晓最终结局</button></div>
+          <div class="host-note"><span aria-hidden="true">✦</span><p>赢家先来，输家随后。<br>换药立即生效，完成后请下一位。</p></div>
         </div>
       </aside>
 
@@ -78,32 +93,35 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
   </div>
 
   <dialog id="room-dialog" class="room-dialog" aria-labelledby="room-title">
-    <div class="room-top"><div class="room-person"><span class="room-seat" id="room-seat">01</span><div><p class="eyebrow">A MOMENT IN PRIVATE</p><h2 id="room-title">来客密谈</h2></div></div><button class="secondary-button" id="room-close" data-close="room-dialog">结束密谈</button></div>
-    <div class="private-note"><span aria-hidden="true">✦</span><p>这一页只给当前来客看。离开前，记得点「结束密谈」。</p></div>
+    <div class="room-top"><div class="room-person"><span class="room-seat" id="room-seat">01</span><div><p class="eyebrow">A MOMENT IN PRIVATE</p><h2 id="room-title">来客密谈</h2></div></div><button class="secondary-button" id="room-close" data-close="room-dialog">暂时收起</button></div>
+    <div class="private-note"><span aria-hidden="true">✦</span><p>这一页只给当前来客看。「暂时收起」会隐藏秘密，不会结束本次行动或轮到下一位。</p></div>
     <div id="room-body"></div>
-    <button class="secondary-button wide room-close-bottom" data-close="room-dialog">结束密谈，收起秘密</button>
+    <button class="secondary-button wide room-close-bottom" data-close="room-dialog">暂时收起，保留当前进度</button>
   </dialog>
 
   <dialog id="host-dialog" class="room-dialog" aria-labelledby="host-title"><div class="dialog-top"><div><p class="eyebrow">FOR THE HOST ONLY</p><h2 id="host-title">主持人总览</h2></div><button class="secondary-button" id="host-close" data-close="host-dialog">收起总览</button></div><p class="private-note">此页展示所有秘密，仅供主持人查看。</p><div id="host-body"></div><button class="secondary-button wide room-close-bottom" data-close="host-dialog">收起总览</button></dialog>
 
   <dialog id="round-dialog" aria-labelledby="round-dialog-title">
-    <div class="dialog-top"><div><p class="eyebrow">THE NEXT CHAPTER</p><h2 id="round-dialog-title">发放本关权限</h2></div><button class="dialog-close" data-close="round-dialog" aria-label="关闭权限设置">×</button></div>
+    <div class="dialog-top"><div><p class="eyebrow">THE NEXT CHAPTER</p><h2 id="round-dialog-title">开启本关密谈</h2></div><button class="dialog-close" data-close="round-dialog" aria-label="关闭关卡设置">×</button></div>
     <form id="round-form">
       <label class="field">关卡名称<input id="round-title" maxlength="24" autocomplete="off" placeholder="例如：数字黑箱" required></label>
-      <fieldset class="winner-fieldset"><legend>这一关谁赢了？</legend><p class="muted">每个人获得 1 次查看；选中的玩家额外获得 1 次换药。</p><div id="winner-fields" class="winner-fields"></div></fieldset>
-      <label class="checkbox-line final-round-option"><input id="final-round" type="checkbox"><span><strong>这是最后一关</strong><small>请占卜师在执行换药前封存预言。</small></span></label>
-      <button class="primary-button wide" type="submit">发放权限，开始密谈</button>
+      <fieldset class="winner-fieldset"><legend>这一关谁赢了？</legend><p class="muted">赢家先进入、输家后进入，各组内部随机排序。赢家可以查看后换药；输家只查看。</p><div id="winner-fields" class="winner-fields"></div></fieldset>
+      <label class="checkbox-line final-round-option"><input id="final-round" type="checkbox"><span><strong>这是最后一关</strong><small>请在公布顺序前确认。占卜师会在本关自己的行动完成后封存预言。</small></span></label>
+      <button class="primary-button wide" type="submit">生成顺序，开始密谈</button>
     </form>
   </dialog>
+
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="public-order-title"><div class="dialog-top"><div><p class="eyebrow">PLEASE ENTER IN THIS ORDER</p><h2 id="public-order-title">请按顺序进入密谈室</h2></div><button class="dialog-close" data-close="order-dialog" aria-label="收起进房顺序">×</button></div><p class="public-order-note">每次一位来客。请等主持人邀请，再进入房间。</p><ol class="public-order-list" id="public-order-list" aria-label="公开进房顺序"></ol><button class="secondary-button wide" data-close="order-dialog">收起顺序，回到主控台</button></dialog>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-top"><h2 id="confirm-title">确认操作</h2><button class="dialog-close" data-close="confirm-dialog" aria-label="取消操作">×</button></div><p id="confirm-copy" class="confirm-copy"></p><div class="action-row"><button id="confirm-cancel" class="secondary-button" data-close="confirm-dialog">取消</button><button id="confirm-action" class="primary-button">确认</button></div></dialog>
 
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><div><p class="eyebrow">THE RULES OF THE NIGHT</p><h2 id="help-title">今晚怎么玩</h2></div><button class="dialog-close" data-close="help-dialog" aria-label="关闭玩法">×</button></div><div class="help-content">
-    <div class="help-step"><span>01</span><div><h3>各自带着一个愿望</h3><p>七人各拿两瓶药，合计 7 瓶解药与 7 瓶毒药。三位调和派希望最后有 5 或 7 人一解一毒；三位纯化派希望是 1 或 3 人。</p></div></div>
-    <div class="help-step"><span>02</span><div><h3>小游戏，争取改变局面的机会</h3><p>每个大关结束，每人有 1 次查看他人一瓶药的机会，赢家额外有 1 次换药。小游戏的队友，不一定和你拥有相同目标。</p></div></div>
-    <div class="help-step"><span>03</span><div><h3>来密谈，留下你的指令</h3><p>单独找主持人，查看自己的身份和药瓶，使用权限。换药指定两位不同玩家的各一瓶；指令先收集，再由主持人统一随机排序执行。</p></div></div>
-    <div class="help-step"><span>04</span><div><h3>预言封存，结局揭晓</h3><p>占卜师预测最终有 1、3、5、7 中的多少人一解一毒，在最后一关换药前封存。猜中便独立获胜，获胜阵营照常结算。</p></div></div>
-    <p class="dialog-note">可以口头交流、试探或保留秘密。每关的权限不累积，已看到的线索只代表当时的药瓶状态。所有人都参与到最后。</p>
+    <div class="help-step"><span>01</span><div><h3>六份药剂，与一对空瓶</h3><p>全场有 6 瓶解药、6 瓶毒药与 2 只空瓶，每人两瓶。占卜师初始拿两只空瓶。三位调和派希望最终有 4 或 6 人一解一毒；三位纯化派希望是 0 或 2 人。</p></div></div>
+    <div class="help-step"><span>02</span><div><h3>按顺序来，选两个人查看</h3><p>每关赢家先进入、输家后进入，各组内随机排序。每人选定两位不同玩家，查看他们全部四瓶；确认后本关不能重选。看到的是这一刻的药瓶。</p></div></div>
+    <div class="help-step"><span>03</span><div><h3>赢家换药，输家留下线索</h3><p>普通身份的赢家查看后，可以让选中的两人各交换一瓶，立即生效；也可以放弃。若查看到一对空瓶，本关失去换药机会。输家只查看，不换药。</p></div></div>
+    <div class="help-step"><span>04</span><div><h3>占卜师拥有另一种交换</h3><p>占卜师赢得小游戏时，可以将两位玩家的两瓶药整组互换，或选择放弃。身份跟随玩家，药瓶随交换移动。</p></div></div>
+    <div class="help-step"><span>05</span><div><h3>自己的行动之后，封存预言</h3><p>主持人须在公布顺序前选定最后一关。占卜师在最后一关完成自己的行动后，预测最终有 0、2、4、6 中的多少人一解一毒。猜中独立获胜，获胜阵营照常结算。</p></div></div>
+    <p class="dialog-note">可以口头交流、试探或保留秘密。自己的身份和药瓶可私下查看；本关行动须依次进行。关闭密谈页不会推进顺序，完成本次行动后再请下一位。</p>
   </div><button class="primary-button wide" data-close="help-dialog">明白了，开始夜宴</button></dialog>
 
   <dialog id="curtain-dialog" class="curtain-dialog" aria-labelledby="curtain-title"><div class="curtain-content"><div class="curtain-moon" aria-hidden="true"><span></span><i>✦</i></div><p class="eyebrow">THE ROOM IS KEEPING A SECRET</p><h2 id="curtain-title">请下一位来客入席</h2><p>上一段密谈，已经留在月光里。</p><button class="secondary-button" id="curtain-close">回到主控台</button><span class="curtain-date">CHRISTMAS EVE · 12 / 24</span></div></dialog>
@@ -117,16 +135,20 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const VERSION = 1;
+  const VERSION = 2;
   const IDS = Object.freeze(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']);
   const ROLES = Object.freeze({ harmony: '调和派', purity: '纯化派', oracle: '占卜师' });
-  const POTIONS = Object.freeze({ A: '解药', P: '毒药' });
-  const CHOICES = Object.freeze([1, 3, 5, 7]);
+  const POTIONS = Object.freeze({ A: '解药', P: '毒药', E: '空瓶' });
+  const CHOICES = Object.freeze([0, 2, 4, 6]);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const idOK = id => IDS.includes(id);
   const slotOK = slot => slot === 0 || slot === 1;
-  const potionOK = potion => potion === 'A' || potion === 'P';
+  const potionOK = potion => potion === 'A' || potion === 'P' || potion === 'E';
+  const handOK = hand => Array.isArray(hand) && hand.length === 2 && hand.every(potionOK) &&
+    (hand.includes('E') ? hand[0] === 'E' && hand[1] === 'E' : true);
+  const pairOK = pair => Array.isArray(pair) && pair.length === 2 && pair.every(handOK);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const clone = value => JSON.parse(JSON.stringify(value));
   const last = state => state.rounds[state.rounds.length - 1] || null;
   const fail = message => { throw new Error(message); };
@@ -137,9 +159,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     if (typeof random !== 'function') fail('随机函数无效。');
     for (let i = result.length - 1; i > 0; i -= 1) {
       const value = random();
-      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value >= 1) {
-        fail('随机函数必须返回 0 到 1 之间的数。');
-      }
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value >= 1) fail('随机函数必须返回 0 到 1 之间的数。');
       const j = Math.floor(value * (i + 1));
       [result[i], result[j]] = [result[j], result[i]];
     }
@@ -147,100 +167,129 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
   }
 
   function countMixed(state) {
-    return state.players.filter(player => player.potions[0] !== player.potions[1]).length;
+    return state.players.filter(player => player.potions.includes('A') && player.potions.includes('P')).length;
   }
 
   function resultFor(state) {
     const mixed = countMixed(state);
-    const winningFaction = mixed >= 5 ? 'harmony' : 'purity';
+    const winningFaction = mixed >= 4 ? 'harmony' : 'purity';
     const oracle = state.players.find(player => player.role === 'oracle');
     const prediction = state.prediction ? state.prediction.value : null;
     const correct = prediction !== null && prediction === mixed;
     return {
-      mixedCount: mixed,
-      winningFaction,
+      mixedCount: mixed, winningFaction,
       winners: state.players.filter(player => player.role === winningFaction ||
         (player.id === oracle.id && correct)).map(player => player.id),
       oracle: { playerId: oracle.id, prediction, correct },
     };
   }
 
-  function commandOK(command, actor) {
-    return object(command) && command.actor === actor && idOK(command.p1) &&
-      idOK(command.p2) && command.p1 !== command.p2 && slotOK(command.s1) && slotOK(command.s2);
-  }
-
-  function sameCommand(a, b) {
-    return ['actor', 'p1', 's1', 'p2', 's2'].every(key => a[key] === b[key]);
-  }
-
-  function quotaMapOK(map) {
-    return object(map) && Object.keys(map).length === IDS.length &&
-      IDS.every(id => own(map, id) && (map[id] === 0 || map[id] === 1));
+  function visitDefaults(actor, winner, oracleFinal) {
+    return { actor, inspection: null, inspectionSkipped: false,
+      swapStatus: winner ? 'pending' : 'unavailable', swap: null,
+      predictionStatus: oracleFinal ? 'pending' : 'not-required', completed: false };
   }
 
   function validateState(state) {
     try {
-      if (!object(state) || state.version !== VERSION || !['active', 'finished'].includes(state.status)) return false;
-      if (!Array.isArray(state.players) || state.players.length !== 7 || !Array.isArray(state.rounds)) return false;
-      const counts = { A: 0, P: 0, harmony: 0, purity: 0, oracle: 0 };
+      if (!object(state) || state.version !== VERSION || !['active', 'finished'].includes(state.status) ||
+        !Array.isArray(state.players) || state.players.length !== 7 || !Array.isArray(state.rounds)) return false;
+      const counts = { A: 0, P: 0, E: 0, harmony: 0, purity: 0, oracle: 0 };
       for (let i = 0; i < 7; i += 1) {
         const player = state.players[i];
         if (!object(player) || player.id !== IDS[i] || typeof player.name !== 'string' ||
-          !player.name.trim() || player.name.length > 40 || !own(ROLES, player.role) ||
-          !Array.isArray(player.potions) || player.potions.length !== 2 || !player.potions.every(potionOK)) return false;
+          !player.name.trim() || player.name.length > 40 || !own(ROLES, player.role) || !handOK(player.potions)) return false;
         counts[player.role] += 1;
         player.potions.forEach(potion => { counts[potion] += 1; });
       }
-      if (counts.A !== 7 || counts.P !== 7 || counts.harmony !== 3 || counts.purity !== 3 || counts.oracle !== 1) return false;
-      if (!CHOICES.includes(countMixed(state))) return false;
-
+      if (counts.A !== 6 || counts.P !== 6 || counts.E !== 2 || counts.harmony !== 3 || counts.purity !== 3 || counts.oracle !== 1 || !CHOICES.includes(countMixed(state))) return false;
+      const oracleId = state.players.find(player => player.role === 'oracle').id;
+      let lockedVisit = null;
+      let lockedRound = null;
       for (let index = 0; index < state.rounds.length; index += 1) {
         const round = state.rounds[index];
         if (!object(round) || round.id !== 'r' + (index + 1) || round.number !== index + 1 ||
           typeof round.title !== 'string' || !round.title.trim() || round.title.length > 80 ||
-          !['open', 'resolved'].includes(round.status) || typeof round.isFinal !== 'boolean' ||
-          !Array.isArray(round.winnerIds) || !round.winnerIds.every(idOK) ||
-          new Set(round.winnerIds).size !== round.winnerIds.length ||
-          !quotaMapOK(round.lookRemaining) || !quotaMapOK(round.swapRemaining) ||
-          !Array.isArray(round.lookLog) || !object(round.swaps) || !Array.isArray(round.resolution)) return false;
+          !['open', 'completed'].includes(round.status) || typeof round.isFinal !== 'boolean' ||
+          !Array.isArray(round.winnerIds) || !round.winnerIds.every(idOK) || new Set(round.winnerIds).size !== round.winnerIds.length ||
+          !Array.isArray(round.order) || round.order.length !== 7 || !round.order.every(idOK) || new Set(round.order).size !== 7 ||
+          !Number.isInteger(round.cursor) || round.cursor < 0 || round.cursor > 7 ||
+          !Array.isArray(round.visits) || round.visits.length !== 7) return false;
         if ((round.status === 'open' || round.isFinal) && index !== state.rounds.length - 1) return false;
-        const seen = new Set();
-        for (const observation of round.lookLog) {
-          if (!object(observation) || !idOK(observation.actor) || !idOK(observation.target) ||
-            observation.actor === observation.target || !slotOK(observation.slot) ||
-            !potionOK(observation.potion) || seen.has(observation.actor)) return false;
-          seen.add(observation.actor);
-        }
-        if (IDS.some(id => round.lookRemaining[id] !== (round.status === 'open' && !seen.has(id) ? 1 : 0))) return false;
-        if (IDS.some(id => round.swapRemaining[id] !== (round.status === 'open' && round.winnerIds.includes(id) ? 1 : 0))) return false;
-        const submitted = Object.keys(round.swaps);
-        if (submitted.some(actor => !round.winnerIds.includes(actor) || !commandOK(round.swaps[actor], actor))) return false;
-        if (round.status === 'open' && round.resolution.length !== 0) return false;
-        if (round.status === 'resolved') {
-          if (round.resolution.length !== submitted.length || new Set(round.resolution.map(item => item.actor)).size !== submitted.length) return false;
-          if (round.resolution.some(item => !object(item) || !own(round.swaps, item.actor) ||
-            !sameCommand(item, round.swaps[item.actor]))) return false;
+        if ((round.cursor === 7) !== (round.status === 'completed')) return false;
+        if (round.order.some((id, position) => round.winnerIds.includes(id) !== (position < round.winnerIds.length))) return false;
+        if (round.isFinal && round.winnerIds.includes(oracleId) && round.order[round.winnerIds.length - 1] !== oracleId) return false;
+        for (let position = 0; position < 7; position += 1) {
+          const visit = round.visits[position];
+          const actor = round.order[position];
+          const winner = round.winnerIds.includes(actor);
+          const oracle = actor === oracleId;
+          const needsPrediction = oracle && round.isFinal;
+          if (!object(visit) || visit.actor !== actor || typeof visit.inspectionSkipped !== 'boolean' ||
+            visit.completed !== (position < round.cursor) || !['pending', 'unavailable', 'blocked', 'swapped', 'passed'].includes(visit.swapStatus) ||
+            !['not-required', 'pending', 'locked', 'skipped'].includes(visit.predictionStatus)) return false;
+          if (position > round.cursor && !same(visit, visitDefaults(actor, winner, needsPrediction))) return false;
+          if (needsPrediction !== (visit.predictionStatus !== 'not-required')) return false;
+          if (!winner && visit.swapStatus !== 'unavailable') return false;
+          if (winner && visit.swapStatus === 'unavailable') return false;
+          if (visit.inspection !== null) {
+            const inspection = visit.inspection;
+            if (!object(inspection) || !idOK(inspection.p1) || !idOK(inspection.p2) || inspection.p1 === inspection.p2 ||
+              !pairOK(inspection.hands) || visit.inspectionSkipped) return false;
+          } else if (visit.swapStatus === 'blocked' || visit.swapStatus === 'swapped') return false;
+          const hitEmpty = visit.inspection && visit.inspection.hands.some(hand => hand[0] === 'E');
+          if ((visit.swapStatus === 'blocked') !== Boolean(winner && !oracle && hitEmpty)) return false;
+          if (visit.inspectionSkipped && winner && visit.swapStatus !== 'passed') return false;
+          if (visit.swapStatus === 'passed' && !visit.inspection && !visit.inspectionSkipped) return false;
+          if (visit.swapStatus === 'swapped') {
+            const swap = visit.swap;
+            if (!object(swap) || !visit.inspection || swap.p1 !== visit.inspection.p1 || swap.p2 !== visit.inspection.p2 ||
+              !pairOK(swap.before) || !pairOK(swap.after) || !same(swap.before, visit.inspection.hands)) return false;
+            let expected;
+            if (oracle) {
+              if (swap.kind !== 'whole') return false;
+              expected = [swap.before[1], swap.before[0]];
+            } else {
+              if (swap.kind !== 'single' || !slotOK(swap.s1) || !slotOK(swap.s2) || hitEmpty) return false;
+              expected = clone(swap.before);
+              [expected[0][swap.s1], expected[1][swap.s2]] = [expected[1][swap.s2], expected[0][swap.s1]];
+            }
+            if (!same(swap.after, expected)) return false;
+          } else if (visit.swap !== null) return false;
+          if (['locked', 'skipped'].includes(visit.predictionStatus) &&
+            ((!visit.inspection && !visit.inspectionSkipped) || visit.swapStatus === 'pending')) return false;
+          if (visit.predictionStatus === 'locked') {
+            if (lockedVisit) return false;
+            lockedVisit = visit; lockedRound = round;
+          }
+          if (visit.completed && ((!visit.inspection && !visit.inspectionSkipped) || visit.swapStatus === 'pending' || visit.predictionStatus === 'pending')) return false;
         }
       }
-      if (state.prediction !== null) {
-        if (!object(state.prediction) || !CHOICES.includes(state.prediction.value)) return false;
-        const round = last(state);
-        if (!round || !round.isFinal || state.prediction.roundId !== round.id) return false;
+
+      // Reverse private history to verify current hands and past observations.
+      const hands = Object.fromEntries(state.players.map(player => [player.id, player.potions.slice()]));
+      for (let ri = state.rounds.length - 1; ri >= 0; ri -= 1) {
+        const visits = state.rounds[ri].visits;
+        for (let vi = 6; vi >= 0; vi -= 1) {
+          const visit = visits[vi];
+          if (visit.swap) {
+            const swap = visit.swap;
+            if (!same([hands[swap.p1], hands[swap.p2]], swap.after)) return false;
+            hands[swap.p1] = swap.before[0].slice();
+            hands[swap.p2] = swap.before[1].slice();
+          }
+          if (visit.inspection && !same([hands[visit.inspection.p1], hands[visit.inspection.p2]], visit.inspection.hands)) return false;
+        }
       }
+      if (!same(hands[oracleId], ['E', 'E'])) return false;
+      if (state.prediction === null) { if (lockedVisit) return false; }
+      else if (!object(state.prediction) || !CHOICES.includes(state.prediction.value) || !lockedVisit ||
+        state.prediction.roundId !== lockedRound.id) return false;
       if (state.status === 'finished') {
-        if (!last(state) || state.rounds.some(round => round.status !== 'resolved')) return false;
-        const expected = resultFor(state);
-        if (!object(state.result) || state.result.mixedCount !== expected.mixedCount ||
-          state.result.winningFaction !== expected.winningFaction ||
-          !Array.isArray(state.result.winners) || JSON.stringify(state.result.winners) !== JSON.stringify(expected.winners) ||
-          !object(state.result.oracle) || state.result.oracle.playerId !== expected.oracle.playerId ||
-          state.result.oracle.prediction !== expected.oracle.prediction || state.result.oracle.correct !== expected.oracle.correct) return false;
+        if (!last(state) || !last(state).isFinal || last(state).status !== 'completed' || !same(state.result, resultFor(state))) return false;
       } else if (state.result !== null) return false;
       return true;
-    } catch (_) {
-      return false;
-    }
+    } catch (_) { return false; }
   }
 
   function checked(state) {
@@ -252,6 +301,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     let state;
     try { state = typeof raw === 'string' ? JSON.parse(raw) : clone(raw); }
     catch (_) { fail('无法读取游戏存档。'); }
+    if (state && state.version === 1) fail('旧版规则存档不能用于新版游戏，请重新开局。');
     return checked(state);
   }
 
@@ -261,15 +311,16 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     return clone(state);
   }
 
-  function openRound(state) {
-    const round = last(state);
-    if (!round || round.status !== 'open') fail('请先开启一个大关的行动阶段。');
-    return round;
-  }
-
   function playerFor(state, id) {
     if (!idOK(id)) fail('请选择有效的玩家。');
     return state.players[IDS.indexOf(id)];
+  }
+
+  function turnFor(state, actor) {
+    const round = last(state);
+    if (!round || round.status !== 'open') fail('请先开启一个大关的行动阶段。');
+    if (!idOK(actor) || round.order[round.cursor] !== actor) fail('请按已排好的顺序，让当前玩家完成密谈。');
+    return { round, visit: round.visits[round.cursor], player: playerFor(state, actor) };
   }
 
   function createGame(names, rng) {
@@ -277,109 +328,130 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     if (!Array.isArray(labels) || labels.length !== 7 || labels.some(name =>
       typeof name !== 'string' || !name.trim() || name.trim().length > 40)) fail('请填写七位玩家的名字，每个名字不超过 40 字。');
     const roles = shuffled(['harmony', 'harmony', 'harmony', 'purity', 'purity', 'purity', 'oracle'], rng);
-    const potions = shuffled(['A', 'A', 'A', 'A', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P', 'P'], rng);
-    return checked({
-      version: VERSION,
-      status: 'active',
-      players: labels.map((name, index) => ({ id: IDS[index], name: name.trim(), role: roles[index], potions: potions.slice(index * 2, index * 2 + 2) })),
-      rounds: [],
-      prediction: null,
-      result: null,
+    const deck = shuffled(['A', 'A', 'A', 'A', 'A', 'A', 'P', 'P', 'P', 'P', 'P', 'P'], rng);
+    let offset = 0;
+    const players = labels.map((name, index) => {
+      const potions = roles[index] === 'oracle' ? ['E', 'E'] : deck.slice(offset, offset += 2);
+      return { id: IDS[index], name: name.trim(), role: roles[index], potions };
     });
+    return checked({ version: VERSION, status: 'active', players, rounds: [], prediction: null, result: null });
   }
 
   function currentRound(state) { checked(state); return last(state); }
+  function currentVisit(state) { checked(state); const round = last(state); return round && round.status === 'open' ? round.visits[round.cursor] : null; }
   function mixedCount(state) { checked(state); return countMixed(state); }
 
-  function startRound(state, title, winnerIds, options) {
+  function startRound(state, options, rng) {
     const next = activeCopy(state);
     const previous = last(next);
-    if (previous && previous.status === 'open') fail('请先执行本关的换药指令。');
+    if (previous && previous.status !== 'completed') fail('请先让本关七位玩家全部完成密谈。');
     if (previous && previous.isFinal) fail('收官回合之后不能再开启新关。');
-    if (typeof title !== 'string' || !title.trim() || title.trim().length > 80) fail('请填写大关名称，不超过 80 字。');
-    if (!Array.isArray(winnerIds) || !winnerIds.every(idOK) || new Set(winnerIds).size !== winnerIds.length) fail('获胜者名单无效。');
+    if (!object(options) || typeof options.title !== 'string' || !options.title.trim() || options.title.trim().length > 80) fail('请填写大关名称，不超过 80 字。');
+    const winners = options.winnerIds;
+    if (!Array.isArray(winners) || !winners.every(idOK) || new Set(winners).size !== winners.length) fail('获胜者名单无效。');
+    const isFinal = Boolean(options.isFinal);
+    const oracle = next.players.find(player => player.role === 'oracle').id;
+    const oracleLastWinner = isFinal && winners.includes(oracle);
+    const orderedWinners = shuffled(winners.filter(id => !(oracleLastWinner && id === oracle)), rng);
+    if (oracleLastWinner) orderedWinners.push(oracle);
+    const order = [...orderedWinners, ...shuffled(IDS.filter(id => !winners.includes(id)), rng)];
     const number = next.rounds.length + 1;
-    next.rounds.push({
-      id: 'r' + number, number, title: title.trim(), winnerIds: winnerIds.slice(), status: 'open',
-      isFinal: Boolean(options && options.final),
-      lookRemaining: Object.fromEntries(IDS.map(id => [id, 1])),
-      swapRemaining: Object.fromEntries(IDS.map(id => [id, winnerIds.includes(id) ? 1 : 0])),
-      lookLog: [], swaps: {}, resolution: [],
-    });
+    next.rounds.push({ id: 'r' + number, number, title: options.title.trim(), winnerIds: winners.slice(), isFinal,
+      status: 'open', order, cursor: 0, visits: order.map(actor => visitDefaults(actor, winners.includes(actor), isFinal && actor === oracle)) });
     return checked(next);
   }
 
-  function look(state, actor, target, slot) {
+  function inspectPair(state, actor, p1, p2) {
     const next = activeCopy(state);
-    const round = openRound(next);
-    playerFor(next, actor);
-    const player = playerFor(next, target);
-    if (actor === target) fail('自己的药瓶可以随时看，查看权限请选择其他玩家。');
-    if (!slotOK(slot)) fail('请选择左瓶或右瓶。');
-    if (round.lookRemaining[actor] !== 1) fail('这位玩家本关的查看机会已用完。');
-    const potion = player.potions[slot];
-    round.lookRemaining[actor] = 0;
-    // This log is private. Public screens must omit the observed potion.
-    round.lookLog.push({ actor, target, slot, potion });
-    return { state: checked(next), potion };
+    const { visit, player } = turnFor(next, actor);
+    const first = playerFor(next, p1), second = playerFor(next, p2);
+    if (p1 === p2) fail('请选择两位不同的玩家。');
+    if (visit.inspection || visit.inspectionSkipped) fail('本回合查看对象已经锁定，不能重新选择。');
+    if (['locked', 'skipped'].includes(visit.predictionStatus)) fail('预言已经处理，不能再查看或换药。');
+    visit.inspection = { p1, p2, hands: [first.potions.slice(), second.potions.slice()] };
+    if (visit.swapStatus === 'pending' && player.role !== 'oracle' && visit.inspection.hands.some(hand => hand[0] === 'E')) visit.swapStatus = 'blocked';
+    return checked(next);
   }
 
-  function submitSwap(state, actor, p1, s1, p2, s2) {
+  function swapReady(state, actor, oracleOnly) {
+    const turn = turnFor(state, actor);
+    if ((turn.player.role === 'oracle') !== oracleOnly) fail(oracleOnly ? '只有占卜师可以整组交换。' : '占卜师只能整组交换两人的药瓶。');
+    if (!turn.visit.inspection) fail('请先选定并查看两位玩家。');
+    if (turn.visit.swapStatus !== 'pending') fail(turn.visit.swapStatus === 'blocked' ? '查看到空瓶，本回合已失去换药机会。' : '本回合没有可用的换药机会。');
+    if (['locked', 'skipped'].includes(turn.visit.predictionStatus)) fail('预言已经处理，不能再换药。');
+    return turn;
+  }
+
+  function exchange(next, visit, kind, s1, s2) {
+    const { p1, p2 } = visit.inspection;
+    const first = playerFor(next, p1), second = playerFor(next, p2);
+    const before = [first.potions.slice(), second.potions.slice()];
+    if (kind === 'whole') [first.potions, second.potions] = [second.potions, first.potions];
+    else [first.potions[s1], second.potions[s2]] = [second.potions[s2], first.potions[s1]];
+    visit.swap = { kind, p1, p2, before, after: [first.potions.slice(), second.potions.slice()] };
+    if (kind === 'single') { visit.swap.s1 = s1; visit.swap.s2 = s2; }
+    visit.swapStatus = 'swapped';
+    return checked(next);
+  }
+
+  function swapSingle(state, actor, s1, s2) {
     const next = activeCopy(state);
-    const round = openRound(next);
-    playerFor(next, actor);
-    playerFor(next, p1);
-    playerFor(next, p2);
-    if (round.swapRemaining[actor] !== 1) fail('这位玩家本关没有换药权限。');
-    if (p1 === p2) fail('请选择两位不同的玩家，各交换一瓶。');
+    const { visit } = swapReady(next, actor, false);
     if (!slotOK(s1) || !slotOK(s2)) fail('请选择双方的左瓶或右瓶。');
-    round.swaps[actor] = { actor, p1, s1, p2, s2 };
+    return exchange(next, visit, 'single', s1, s2);
+  }
+
+  function swapWhole(state, actor) {
+    const next = activeCopy(state);
+    const { visit } = swapReady(next, actor, true);
+    return exchange(next, visit, 'whole');
+  }
+
+  function passSwap(state, actor) {
+    const next = activeCopy(state);
+    const { visit } = turnFor(next, actor);
+    if (['locked', 'skipped'].includes(visit.predictionStatus)) fail('预言已经处理，不能再修改本回合行动。');
+    if (['swapped', 'passed', 'blocked'].includes(visit.swapStatus)) fail('本回合的换药行动已经处理。');
+    if (!visit.inspection) visit.inspectionSkipped = true;
+    if (visit.swapStatus === 'pending') visit.swapStatus = 'passed';
     return checked(next);
   }
 
-  function cancelSwap(state, actor) {
+  function lockPrediction(state, actor, value) {
     const next = activeCopy(state);
-    const round = openRound(next);
-    playerFor(next, actor);
-    if (round.swapRemaining[actor] !== 1) fail('这位玩家本关没有换药权限。');
-    delete round.swaps[actor];
-    return checked(next);
-  }
-
-  function resolveSwaps(state, rng) {
-    const next = activeCopy(state);
-    const round = openRound(next);
-    const order = shuffled(Object.values(round.swaps), rng);
-    for (const command of order) {
-      const first = playerFor(next, command.p1);
-      const second = playerFor(next, command.p2);
-      [first.potions[command.s1], second.potions[command.s2]] = [second.potions[command.s2], first.potions[command.s1]];
-    }
-    round.resolution = order;
-    round.status = 'resolved';
-    IDS.forEach(id => { round.lookRemaining[id] = 0; round.swapRemaining[id] = 0; });
-    return checked(next);
-  }
-
-  function markFinalRound(state) {
-    const next = activeCopy(state);
-    openRound(next).isFinal = true;
-    return checked(next);
-  }
-
-  function lockPrediction(state, value) {
-    const next = activeCopy(state);
-    const round = openRound(next);
-    if (next.prediction !== null) fail('预言已经封存，不能再次修改。');
-    if (!CHOICES.includes(value)) fail('预言只能选择 1、3、5 或 7 人。');
-    round.isFinal = true;
+    const { round, visit, player } = turnFor(next, actor);
+    if (player.role !== 'oracle' || !round.isFinal) fail('只有收官回合的占卜师可以封存预言。');
+    if (next.prediction !== null || visit.predictionStatus !== 'pending') fail('预言已经处理，不能再次修改。');
+    if (!CHOICES.includes(value)) fail('预言只能选择 0、2、4 或 6 人。');
+    if ((!visit.inspection && !visit.inspectionSkipped) || visit.swapStatus === 'pending') fail('请先完成查看与换药，或放弃本回合行动，再封存预言。');
     next.prediction = { value, roundId: round.id };
+    visit.predictionStatus = 'locked';
+    return checked(next);
+  }
+
+  function completeVisit(state, actor, options) {
+    const next = activeCopy(state);
+    const { round, visit } = turnFor(next, actor);
+    const settings = options || {};
+    if ((!visit.inspection && !visit.inspectionSkipped) || visit.swapStatus === 'pending') {
+      if (!settings.skipRemaining) fail('请先完成查看和换药，或明确放弃本回合剩余行动。');
+      if (!visit.inspection) visit.inspectionSkipped = true;
+      if (visit.swapStatus === 'pending') visit.swapStatus = 'passed';
+    }
+    if (visit.predictionStatus === 'pending') {
+      if (!settings.skipPrediction) fail('占卜师尚未封存收官预言，请先完成预测。');
+      visit.predictionStatus = 'skipped';
+    } else if (settings.skipPrediction) fail('这位玩家当前没有可放弃的预言。');
+    visit.completed = true;
+    round.cursor += 1;
+    if (round.cursor === 7) round.status = 'completed';
     return checked(next);
   }
 
   function settle(state) {
     checked(state);
-    if (!last(state) || state.rounds.some(round => round.status !== 'resolved')) fail('请先结束所有大关的换药阶段，再揭晓结局。');
+    const round = last(state);
+    if (!round || !round.isFinal || round.status !== 'completed') fail('请先完成收官回合的全部七次密谈，再揭晓结局。');
     return resultFor(state);
   }
 
@@ -391,8 +463,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
   }
 
   return Object.freeze({ VERSION, IDS, ROLES, POTIONS, CHOICES, createGame, validateState, restore,
-    currentRound, mixedCount, startRound, look, submitSwap, cancelSwap, resolveSwaps,
-    markFinalRound, lockPrediction, settle, finishGame });
+    currentRound, currentVisit, mixedCount, startRound, inspectPair, swapSingle, swapWhole,
+    passSwap, lockPrediction, completeVisit, settle, finishGame });
 });
 
 </script>
@@ -400,35 +472,44 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
 (() => {
   'use strict';
   const G = window.WitchGame;
-  const KEY = 'christmas-witch-dm-v1';
+  const KEY = 'christmas-witch-dm-v2';
+  const OLD_KEY = 'christmas-witch-dm-v1';
   const NAMES_KEY = 'christmas-witch-roster-v1';
   const $ = id => document.getElementById(id);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const roleNames = {harmony:'调和派', purity:'纯化派', oracle:'占卜师'};
+  const roleNames = {harmony:'调和派',purity:'纯化派',oracle:'占卜师'};
   const roleGoals = {
-    harmony:'最终有 5 或 7 人拿着一瓶解药、一瓶毒药，你就获胜。',
-    purity:'最终有 1 或 3 人拿着一瓶解药、一瓶毒药，你就获胜。',
-    oracle:'收官换药前，秘密预测最终混合人数。猜中即可独立获胜。'
+    harmony:'最终有 4 或 6 人各持一瓶解药、一瓶毒药，你就获胜。',
+    purity:'最终有 0 或 2 人各持一瓶解药、一瓶毒药，你就获胜。',
+    oracle:'开局持有两瓶空瓶。赢下关卡时，你只能交换所查两人的整组药瓶。收官密谈结束前预测最终混合人数，猜中独立获胜。'
   };
-  const potionNames = {A:'解药', P:'毒药'};
-  let names = Array.from({length:7}, (_, i) => `玩家${i+1}`);
+  const potionNames = {A:'解药',P:'毒药',E:'空瓶'};
+  let names = Array.from({length:7},(_,i) => `玩家${i+1}`);
   let state = null;
   let activePlayer = null;
   let pendingConfirm = null;
-  let toastTimer;
   let storageOK = true;
   let corruptSave = false;
+  let legacyFound = false;
+  let toastTimer;
 
   function validNames(value) {
     return Array.isArray(value) && value.length === 7 && value.every(n => typeof n === 'string' && n.trim().length > 0 && n.trim().length <= 20) && new Set(value.map(n => n.trim())).size === 7;
   }
   try {
-    const storedNames = JSON.parse(localStorage.getItem(NAMES_KEY));
-    if (validNames(storedNames)) names = storedNames;
+    const roster = JSON.parse(localStorage.getItem(NAMES_KEY));
+    if (validNames(roster)) names = roster;
     const saved = localStorage.getItem(KEY);
     if (saved) {
       try { state = G.restore(saved); names = state.players.map(p => p.name); }
       catch (_) { corruptSave = true; }
+    } else {
+      const old = JSON.parse(localStorage.getItem(OLD_KEY));
+      if (old) {
+        legacyFound = true;
+        const oldNames = old.players?.map(p => p.name);
+        if (validNames(oldNames)) names = oldNames;
+      }
     }
   } catch (_) { storageOK = false; }
   try {
@@ -437,18 +518,18 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
       const roster = incoming.split('|').map(n => n.trim());
       if (validNames(roster)) {
         names = roster;
-        try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)); } catch (_) { storageOK = false; }
+        try { localStorage.setItem(NAMES_KEY,JSON.stringify(names)); } catch (_) { storageOK = false; }
       }
     }
-    if (incoming) history.replaceState(null, '', location.pathname + location.search);
-  } catch (_) { /* The file viewer may not support changing its URL. */ }
+    if (incoming) history.replaceState(null,'',location.pathname + location.search);
+  } catch (_) { /* Some local file viewers cannot replace their URL. */ }
 
   function isOpen(id) { return $(id).hasAttribute('open'); }
   function showDialog(id) {
     const dialog = $(id);
     if (dialog.hasAttribute('open')) return;
     if (typeof dialog.showModal === 'function') dialog.showModal();
-    else { dialog.setAttribute('open', ''); dialog.classList.add('dialog-fallback'); }
+    else { dialog.setAttribute('open',''); dialog.classList.add('dialog-fallback'); }
   }
   function hideDialog(id) {
     const dialog = $(id);
@@ -460,17 +541,18 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     clearTimeout(toastTimer);
     $('toast').textContent = message;
     $('toast').hidden = false;
-    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4200);
+    toastTimer = setTimeout(() => { $('toast').hidden = true; },4200);
   }
   function blurInput() {
     if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) document.activeElement.blur();
   }
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      localStorage.setItem(NAMES_KEY, JSON.stringify(names));
+      localStorage.setItem(KEY,JSON.stringify(state));
+      localStorage.setItem(NAMES_KEY,JSON.stringify(names));
       storageOK = true;
       corruptSave = false;
+      legacyFound = false;
     } catch (_) { storageOK = false; }
   }
   function commit(next) {
@@ -484,7 +566,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
   function attempt(fn) {
     try { fn(); } catch (error) { toast(error.message || '操作未完成，请再试一次。'); }
   }
-  function ask(title, copy, action, button='确认') {
+  function ask(title,copy,action,button='确认') {
     $('confirm-title').textContent = title;
     $('confirm-copy').textContent = copy;
     $('confirm-action').textContent = button;
@@ -503,249 +585,256 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
   }
   function curtain() {
     pendingConfirm = null;
-    hideDialog('confirm-dialog');
-    hideDialog('round-dialog');
-    hideDialog('help-dialog');
+    ['confirm-dialog','round-dialog','help-dialog','order-dialog'].forEach(hideDialog);
     closeSecrets();
+    const v = state && G.currentVisit(state);
+    $('curtain-title').textContent = v ? `下一位：${player(v.actor).name}` : '密谈暂时告一段落';
     showDialog('curtain-dialog');
   }
   function player(id) { return state.players.find(p => p.id === id); }
   function round() { return state ? G.currentRound(state) : null; }
-  function optionPlayers(selected, excluded=null) {
-    return state.players.filter(p => p.id !== excluded).map(p => `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
-  }
-  function optionSlots(selected=0) {
-    return [0,1].map(n => `<option value="${n}" ${n === selected ? 'selected' : ''}>${n === 0 ? '左瓶' : '右瓶'}</option>`).join('');
-  }
-  function locationLabel(id, slot) { return `${player(id).name}的${slot === 0 ? '左瓶' : '右瓶'}`; }
-  function bottle(potion, label) {
+  function optionPlayers() { return '<option value="">请选择一位来客</option>' + state.players.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); }
+  function optionSlots() { return '<option value="0">左瓶</option><option value="1">右瓶</option>'; }
+  function locationLabel(id,slot) { return `${player(id).name}的${slot === 0 ? '左瓶' : '右瓶'}`; }
+  function bottle(potion,label) {
     return `<div class="potion potion-${potion.toLowerCase()}"><span class="bottle bottle-${potion.toLowerCase()}" aria-hidden="true"><i></i></span><span class="muted">${label}</span><strong>${potionNames[potion]}</strong></div>`;
   }
-
+  function orderHTML(r) {
+    return r.order.map((id,i) => {
+      const done = r.visits[i].completed;
+      const current = r.status === 'open' && i === r.cursor;
+      const won = r.winnerIds.includes(id);
+      return `<li data-order-player="${id}" class="${done ? 'is-done' : current ? 'is-current' : ''} ${won ? 'is-winner' : 'is-loser'}"><span class="order-number">${i+1}</span><span class="order-name">${esc(player(id).name)}</span><span class="order-status">${won ? '赢家' : '输家'} · ${done ? '已完成' : current ? '当前入场' : '等待'}</span></li>`;
+    }).join('');
+  }
   function render() {
     const r = round();
+    const v = state ? G.currentVisit(state) : null;
     const ended = state?.status === 'finished';
     const open = !!r && r.status === 'open' && !ended;
     $('setup-view').hidden = !!state;
     $('session-view').hidden = !state;
     $('host-open').disabled = !state;
     $('setup-open').textContent = state ? '重新开局' : '编辑名单';
-    $('save-status').textContent = corruptSave ? '旧进度无法读取；确认重新开局后才会覆盖。' : storageOK ? '进度保存在这台设备的当前浏览器' : '浏览器未能保存进度，请保持此页打开';
+    $('save-status').textContent = corruptSave ? '当前进度无法读取；确认重新开局后才会覆盖。' : legacyFound ? '玩法已更新，请保留名单重新开局；旧版进度仍保留。' : storageOK ? '进度保存在这台设备的当前浏览器' : '浏览器未能保存进度，请保持此页打开';
     if (!state) {
-      $('status-title').textContent = '七位来客，十四瓶秘密';
-      $('status-copy').textContent = '先确认名单，再随机分配身份和药瓶。之后请玩家逐一进入密谈室。';
+      $('status-title').textContent = '六解，六毒，两瓶空白';
+      $('status-copy').textContent = legacyFound ? '新版已保留七人名单。请重新分配身份与药瓶，开始这一版夜宴。' : '占卜师开局持有双空瓶，其余六人随机分配六解六毒。';
       $('round-badge').textContent = '开局准备';
       $('name-fields').innerHTML = names.map((name,i) => `<label class="field"><span>${i+1} 号来客</span><input name="player-${i}" value="${esc(name)}" maxlength="20" autocomplete="off" required></label>`).join('');
     } else if (ended) {
       const result = state.result;
       $('status-title').textContent = `${result.mixedCount} 人各持一解一毒 · ${roleNames[result.winningFaction]}获胜`;
-      const oracle = result.oracle;
-      $('status-copy').textContent = oracle.prediction == null ? '占卜师未封存预言。本局所有身份与药瓶已经揭晓。' : `占卜师预测 ${oracle.prediction} 人，${oracle.correct ? '预测正确，一同获胜' : '未能命中'}。本局所有身份与药瓶已经揭晓。`;
+      $('status-copy').textContent = result.oracle.prediction == null ? '占卜师未留下预言。本局身份和药瓶已全部揭晓。' : `占卜师预测 ${result.oracle.prediction} 人，${result.oracle.correct ? '预测正确，一同获胜' : '未能命中'}。本局身份和药瓶已全部揭晓。`;
       $('round-badge').textContent = '平安夜揭晓';
     } else {
-      $('status-title').textContent = open ? `第 ${r.number} 关 · ${r.title}` : r ? '换药已完成，秘密重新流动' : '身份已分配，邀请第一位来客';
-      $('status-copy').textContent = open ? '点名字进入私人密谈；所有换药指令会在本关结束时统一执行。' : r ? '玩家可以重新查看自己的药瓶。准备好后继续下一关，或收官揭晓。' : '每个人先看自己的身份与药瓶。小游戏结束后，再为这一关发放权限。';
-      $('round-badge').textContent = open ? (r.isFinal ? '收官密谈' : '密谈进行中') : r ? '本关已执行' : '初次密谈';
+      $('status-title').textContent = open ? `请 ${player(v.actor).name} 进入密谈室` : r ? '七位来客，本关密谈已完成' : '身份已分配，邀请来客确认';
+      $('status-copy').textContent = open ? `第 ${r.number} 关 · ${r.title}。按公布顺序进房，换药当场生效。` : r?.isFinal ? '所有人已完成收官密谈，可以一起揭晓最终结果。' : r ? '下一关结束后，选出赢家并生成新的入场顺序。' : '先逐一确认自己的身份与药瓶。小游戏结束后，选择赢家并生成入场顺序。';
+      $('round-badge').textContent = open ? `${r.isFinal ? '收官 · ' : ''}第 ${r.cursor+1} / 7 位` : r ? '本关完成' : '初次密谈';
     }
     const people = state ? state.players : names.map((name,i) => ({id:`p${i+1}`,name}));
     $('players-grid').innerHTML = people.map((p,i) => {
-      const winner = ended && state.result.winners.includes(p.id);
-      const footer = ended ? `${roleNames[p.role]}${winner ? ' · 获胜' : ''}` : open ? `查看 ${r.lookRemaining[p.id]} 次 · ${r.swaps[p.id] ? '换药已提交' : `换药 ${r.swapRemaining[p.id]} 次`}` : state ? '进入私人密谈' : '等待分配身份';
-      return `<button type="button" class="player-card ${winner ? 'is-winner' : ''}" data-player="${p.id}" ${state ? '' : 'disabled'} aria-label="${esc(p.name)}，${ended ? '查看揭晓结果' : '进入密谈'}"><span class="seat-label">${String(i+1).padStart(2,'0')} 号来客</span><h3>${esc(p.name)}</h3>${ended ? `<div class="revealed-pair"><span class="badge potion-${p.potions[0].toLowerCase()}">左 · ${potionNames[p.potions[0]]}</span><span class="badge potion-${p.potions[1].toLowerCase()}">右 · ${potionNames[p.potions[1]]}</span></div>` : '<div class="sealed-bottles" aria-hidden="true"><span class="bottle sealed"><i></i></span><span class="bottle sealed"><i></i></span></div>'}<span class="player-footer">${footer}</span></button>`;
+      const won = ended && state.result.winners.includes(p.id);
+      const visit = r?.visits.find(item => item.actor === p.id);
+      const canEnter = state && (!open || v.actor === p.id);
+      const footer = ended ? `${roleNames[p.role]}${won ? ' · 获胜' : ''}` : open ? visit.completed ? '本关密谈已完成' : v.actor === p.id ? '当前入场 · 开始密谈' : `第 ${r.order.indexOf(p.id)+1} 位 · 等待入场` : state ? '查看自己的身份与药瓶' : '等待分配身份';
+      return `<button type="button" class="player-card ${won ? 'is-winner' : ''}" data-player="${p.id}" ${canEnter ? '' : 'disabled'} aria-label="${esc(p.name)}，${ended ? '查看揭晓结果' : '进入密谈'}"><span class="seat-label">${String(i+1).padStart(2,'0')} 号来客</span><h3>${esc(p.name)}</h3>${ended ? `<div class="revealed-pair"><span class="badge potion-${p.potions[0].toLowerCase()}">左 · ${potionNames[p.potions[0]]}</span><span class="badge potion-${p.potions[1].toLowerCase()}">右 · ${potionNames[p.potions[1]]}</span></div>` : '<div class="sealed-bottles" aria-hidden="true"><span class="bottle sealed"><i></i></span><span class="bottle sealed"><i></i></span></div>'}<span class="player-footer">${footer}</span></button>`;
     }).join('');
+    $('order-panel').hidden = !r;
+    $('order-open').disabled = !r;
+    $('entry-order').innerHTML = r ? orderHTML(r) : '';
+    $('public-order-list').innerHTML = r ? orderHTML(r) : '';
     if (state) {
       $('round-title-display').textContent = ended ? '本场已结束' : r ? r.title : '等待第一关';
-      $('round-phase').textContent = ended ? '结算完成' : open ? '收集指令' : r ? '换药完成' : '尚未发放权限';
-      $('round-description').textContent = ended ? '可以查看每位玩家的最终身份、药瓶与线索记录。' : open ? '每人查看一次；勾选的关卡赢家额外获得一次换药。未提交换药即视为放弃。' : r?.isFinal ? '收官换药已经执行。所有人到齐后，点击揭晓结算。' : '小游戏结束后填写关卡名和赢家，发放本关权限。';
-      const submitted = open ? Object.keys(r.swaps).length : r ? r.resolution.length : 0;
-      $('round-stats').innerHTML = open ? `<span><strong>${7 - Object.values(r.lookRemaining).reduce((a,b) => a+b,0)} / 7</strong>已查看</span><span><strong>${submitted} / ${r.winnerIds.length}</strong>换药指令</span>` : `<span><strong>${state.rounds.length}</strong>已开启关卡</span><span><strong>${submitted}</strong>本关换药</span>`;
+      $('round-phase').textContent = ended ? '结算完成' : open ? (r.isFinal ? '收官密谈' : '按顺序入场') : r ? '七人已完成' : '尚未生成顺序';
+      $('round-description').textContent = ended ? '所有身份、药瓶与胜负已公开。' : open ? '本局赢家先入场，输家随后入场。每次密谈完成后，才轮到下一位。' : r?.isFinal ? '最后一位也已完成密谈。请所有人到齐后揭晓。' : '勾选本关赢家，一次生成并锁定七人的入场顺序。';
+      $('round-stats').innerHTML = `<span><strong>${r ? r.cursor : 0} / 7</strong>本关已完成</span><span><strong>${r ? r.winnerIds.length : 0}</strong>本关赢家</span>`;
       $('new-round-open').hidden = ended || open || !!r?.isFinal;
-      $('new-round-open').textContent = r ? '开启下一关权限' : '发放第一关权限';
-      $('resolve-open').hidden = !open;
-      $('resolve-open').textContent = '统一执行本关换药';
-      $('finish-open').hidden = ended || !r || open;
-      const mark = $('mark-final');
-      if (mark) mark.hidden = !open || r.isFinal;
+      $('new-round-open').textContent = r ? '设置下一关与顺序' : '设置第一关与顺序';
+      $('current-visit-open').hidden = !open;
+      $('current-visit-open').textContent = v ? `请 ${player(v.actor).name} 进入` : '请当前玩家进入';
+      $('finish-open').hidden = ended || !r?.isFinal || open;
     }
-    const logs = state ? [...state.rounds].reverse() : [];
-    $('log-list').innerHTML = logs.length ? logs.map(r => `<div class="history-entry"><span class="badge">第 ${r.number} 关</span><div><strong>${esc(r.title)}${r.isFinal ? ' · 收官' : ''}</strong><p class="muted">${r.status === 'resolved' ? `已统一执行 ${r.resolution.length} 次换药` : `密谈中 · 已提交 ${Object.keys(r.swaps).length} 条换药指令`}</p></div></div>`).join('') : '<div class="empty-state">夜宴还没有留下行动记录。</div>';
+    $('log-list').innerHTML = state?.rounds.length ? [...state.rounds].reverse().map(r => `<div class="history-entry"><span class="badge">第 ${r.number} 关</span><div><strong>${esc(r.title)}${r.isFinal ? ' · 收官' : ''}</strong><p class="muted">${r.status === 'completed' ? '七位来客已完成密谈' : `密谈中 · 已完成 ${r.cursor} / 7 位`}</p></div></div>`).join('') : '<div class="empty-state">夜宴还没有留下行动记录。</div>';
   }
 
   function renderRoom() {
     const p = player(activePlayer);
     if (!p) return closeSecrets();
     const r = round();
-    const open = r?.status === 'open' && state.status !== 'finished';
-    const slot = Number(p.id.slice(1));
+    const current = G.currentVisit(state);
+    const acting = state.status === 'active' && current?.actor === p.id;
+    const v = acting ? current : r?.visits.find(item => item.actor === p.id);
     $('room-title').textContent = `${p.name}的密谈`;
-    $('room-seat').textContent = String(slot).padStart(2,'0');
+    $('room-seat').textContent = p.id.slice(1).padStart(2,'0');
     let html = `<section class="identity-card role-${p.role}"><span class="eyebrow">你的秘密身份</span><h3>${roleNames[p.role]}</h3><p>${roleGoals[p.role]}</p></section><section class="room-section"><h3>你现在的两瓶药</h3><div class="potion-pair">${bottle(p.potions[0],'左瓶')}${bottle(p.potions[1],'右瓶')}</div></section>`;
-    if (open) {
-      html += `<section class="room-section"><h3>秘密查看 <span class="badge">剩余 ${r.lookRemaining[p.id]} 次</span></h3>`;
-      if (r.lookRemaining[p.id]) html += `<form id="look-form"><div class="form-grid"><label class="field">查看谁<select id="look-target">${optionPlayers(null,p.id)}</select></label><label class="field">哪一瓶<select id="look-slot">${optionSlots()}</select></label></div><button type="submit" class="secondary-button">查看这瓶药</button></form>`;
-      else {
-        const seen = r.lookLog.find(clue => clue.actor === p.id);
-        html += seen ? `<div class="secret-clue look-result">本关看到：${esc(locationLabel(seen.target,seen.slot))}是<strong>${potionNames[seen.potion]}</strong>。<p class="muted">这条线索已保存，本关查看次数已用完。</p></div>` : '<p class="muted">本关查看次数已用完。</p>';
-      }
+    if (acting) {
+      const won = r.winnerIds.includes(p.id);
+      html += `<section class="room-section"><div class="visit-status">本关${won ? '获胜 · 可以查看并决定交换' : '未获胜 · 可以查看'} · 第 ${r.cursor+1} 位入场</div><h3>查看任意两个人的全部药瓶</h3>`;
+      if (!v.inspection && !v.inspectionSkipped) {
+        html += `<p class="muted">可以包含自己，也可以都选别人。确定后本回合不能改选。${won && p.role !== 'oracle' ? '若选中双空瓶持有人，本回合将失去交换机会。' : ''}</p><form id="inspect-form"><div class="form-grid"><label class="field">第一位<select id="inspect-p1" required>${optionPlayers()}</select></label><label class="field">第二位<select id="inspect-p2" required>${optionPlayers()}</select></label></div><button class="primary-button" type="submit">确定两人并查看</button></form>`;
+      } else if (v.inspection) {
+        const seen = v.inspection;
+        html += `<p class="muted">以下是本次查看时的药瓶。查看对象已锁定。</p><div class="observed-pair-grid">${[seen.p1,seen.p2].map((id,i) => `<div class="observed-hand"><h4>${esc(player(id).name)}</h4><div class="potion-pair">${bottle(seen.hands[i][0],'左瓶')}${bottle(seen.hands[i][1],'右瓶')}</div></div>`).join('')}</div>`;
+      } else html += '<p class="muted">你已放弃本回合的查看机会。</p>';
+      html += '</section><section class="room-section"><h3>本次行动</h3>';
+      if (v.swapStatus === 'pending' && v.inspection) {
+        if (p.role === 'oracle') html += '<p class="muted">你可以将已查看两人的两瓶药整组互换；空瓶也会整组移动，身份不会改变。</p><div class="action-choice"><button id="whole-swap" class="primary-button" type="button">交换两人的整组药瓶</button><button id="pass-actions" class="secondary-button" type="button">不交换</button></div>';
+        else html += `<form id="single-swap-form"><div class="form-grid"><label class="field">${esc(player(v.inspection.p1).name)}的哪一瓶<select id="single-s1">${optionSlots()}</select></label><label class="field">${esc(player(v.inspection.p2).name)}的哪一瓶<select id="single-s2">${optionSlots()}</select></label></div><div class="action-choice"><button class="primary-button" type="submit">立即交换这两瓶</button><button id="pass-actions" class="secondary-button" type="button">不交换</button></div></form>`;
+      } else if (!v.inspection && !v.inspectionSkipped) {
+        html += `<p class="muted">${won ? '先选择并查看两个人，再决定怎么换药。' : '本关没有交换权，查看之后即可完成密谈。'}</p><button id="pass-actions" class="quiet-button" type="button">放弃本次${won ? '查看与交换' : '查看'}</button>`;
+      } else if (v.swapStatus === 'blocked') html += '<p class="secret-clue">你选中的人里有人持有两瓶空瓶，本回合交换资格已失去，不能重新选人。</p>';
+      else if (v.swapStatus === 'swapped') html += `<p class="secret-clue">${v.swap.kind === 'whole' ? '整组交换' : '单瓶交换'}已经当场生效。本回合不能再次交换；上面的四瓶是你查看时的记录。</p>`;
+      else if (v.swapStatus === 'passed') html += '<p class="muted">你已选择不交换，本回合行动结束。</p>';
+      else html += '<p class="muted">本关只有查看权限，没有交换权。</p>';
       html += '</section>';
-      const command = r.swaps[p.id];
-      html += `<section class="room-section"><h3>提交换药 <span class="badge">${command ? '已提交，可修改' : `剩余 ${r.swapRemaining[p.id]} 次`}</span></h3>`;
-      if (r.swapRemaining[p.id] || command) {
-        const other = state.players.find(person => person.id !== p.id).id;
-        html += `<p class="muted">选两位不同玩家，各交换一瓶。现在只提交，主持人稍后统一执行。</p><form id="swap-form"><div class="form-grid"><label class="field">第一位<select id="swap-p1">${optionPlayers(command?.p1 || p.id)}</select></label><label class="field">第一瓶<select id="swap-s1">${optionSlots(command?.s1 || 0)}</select></label><label class="field">第二位<select id="swap-p2">${optionPlayers(command?.p2 || other)}</select></label><label class="field">第二瓶<select id="swap-s2">${optionSlots(command?.s2 || 0)}</select></label></div><div class="action-row"><button type="submit" class="primary-button">${command ? '更新换药指令' : '提交换药指令'}</button>${command ? '<button id="swap-cancel" type="button" class="quiet-button">撤回指令</button>' : ''}</div></form>`;
-        if (command) html += `<p class="secret-clue">已提交：${esc(locationLabel(command.p1,command.s1))}，与${esc(locationLabel(command.p2,command.s2))}互换。</p>`;
-      } else html += '<p class="muted">本关没有换药权限。赢得下一关，就能改变药瓶的位置。</p>';
-      html += '</section>';
-    } else html += `<section class="room-section"><p class="muted">${state.status === 'finished' ? '本场已结算，下面保留你的私人线索。' : r ? '本关换药已执行；上方显示的是现在的药瓶。' : '身份和药瓶已分配。玩完第一关后，再来领取查看与换药权限。'}</p></section>`;
+    } else html += `<section class="room-section"><p class="muted">${state.status === 'finished' ? '本场已结算。' : r ? '本关密谈已经完成，上方显示你现在持有的药瓶。' : '先记住自己的身份与药瓶。第一关结束后，按公布的顺序入场。'}</p></section>`;
     if (p.role === 'oracle') {
       html += '<section class="room-section oracle-section"><h3>你的收官预言</h3>';
-      if (state.prediction) html += `<p class="secret-clue">你已封存预言：最终有 <strong>${state.prediction.value} 人</strong>各持一解一毒。预言不能再修改。</p>`;
-      else if (open && r.isFinal) html += '<p class="muted">预测本关换药执行后的最终人数。封存后不能修改。</p><form id="prediction-form"><label class="field">最终混合人数<select id="prediction-value" required><option value="">请选择</option><option value="1">1 人</option><option value="3">3 人</option><option value="5">5 人</option><option value="7">7 人</option></select></label><button class="primary-button" type="submit">封存我的预言</button></form>';
-      else html += `<p class="muted">${state.status === 'finished' || (r?.isFinal && r.status === 'resolved') ? '本局未封存预言，占卜师不会获胜。' : '主持人开启收官关后，在最后一次换药执行前回来封存预言。'}</p>`;
+      if (state.prediction) html += `<p class="secret-clue">已封存：最终 <strong>${state.prediction.value} 人</strong>各持一解一毒。不能再修改。</p>`;
+      else if (acting && r.isFinal) {
+        if ((v.inspection || v.inspectionSkipped) && v.swapStatus !== 'pending') html += '<p class="muted">你之后的来客只能查看，不能再改变药瓶。请选择最终混合人数。</p><form id="prediction-form"><label class="field">最终混合人数<select id="prediction-value" required><option value="">请选择</option><option value="0">0 人</option><option value="2">2 人</option><option value="4">4 人</option><option value="6">6 人</option></select></label><button class="primary-button" type="submit">封存我的预言</button></form>';
+        else html += '<p class="muted">先完成本次查看和交换，或选择放弃，再封存预言。</p>';
+      } else html += `<p class="muted">${state.status === 'finished' ? '本局没有留下预言。' : '最后一关轮到你密谈时，在结束前预测 0、2、4、6 中的一个人数。'}</p>`;
       html += '</section>';
     }
-    const clues = state.rounds.flatMap(r => r.lookLog.filter(c => c.actor === p.id).map(c => ({...c,title:r.title,number:r.number}))).reverse();
-    html += `<section class="room-section"><h3>我的私人线索 <span class="badge">${clues.length} 条</span></h3><p class="muted">记录的是查看当时的药，之后可能已经被换走。</p>${clues.length ? clues.map(c => `<div class="secret-clue"><span class="muted">第 ${c.number} 关 · ${esc(c.title)}</span><p>${esc(locationLabel(c.target,c.slot))}：<strong>${potionNames[c.potion]}</strong></p></div>`).join('') : '<p class="empty-state">还没有使用过查看权限。</p>'}</section>`;
+    if (acting) html += '<section class="room-section"><button id="visit-finish" class="primary-button wide" type="button">完成密谈，轮到下一位</button><p class="muted">完成后不能再使用本关权限。暂时离开请点顶部「暂时收起」。</p></section>';
+    const clues = state.rounds.flatMap(r => r.visits.filter(item => item.actor === p.id && item.inspection && !(acting && r.id === round().id)).map(item => ({...item.inspection,title:r.title,number:r.number}))).reverse();
+    html += `<section class="room-section"><h3>我的历史线索 <span class="badge">${clues.length} 次</span></h3><p class="muted">只记录你查看当时的药瓶，之后可能已经改变。</p>${clues.length ? clues.map(c => `<div class="secret-clue"><span class="muted">第 ${c.number} 关 · ${esc(c.title)}</span>${[c.p1,c.p2].map((id,i) => `<p>${esc(player(id).name)}：左瓶 ${potionNames[c.hands[i][0]]}，右瓶 ${potionNames[c.hands[i][1]]}</p>`).join('')}</div>`).join('') : '<p class="empty-state">还没有过往的查看记录。</p>'}</section>`;
     $('room-body').innerHTML = html;
   }
-
-  $('players-grid').addEventListener('click', event => {
-    const card = event.target.closest('[data-player]');
-    if (!card || !state) return;
+  function enterRoom(id) {
+    if (!state) return;
+    const current = G.currentVisit(state);
+    if (current && current.actor !== id) return toast('请按已公布的顺序入场。');
     closeSecrets();
-    activePlayer = card.dataset.player;
+    activePlayer = id;
     renderRoom();
     showDialog('room-dialog');
+  }
+  function completeCurrent(skipRemaining=false) {
+    const next = G.completeVisit(state,activePlayer,{skipRemaining});
+    closeSecrets();
+    commit(next);
+    curtain();
+  }
+
+  $('players-grid').addEventListener('click',event => {
+    const card = event.target.closest('[data-player]');
+    if (card && !card.disabled) attempt(() => enterRoom(card.dataset.player));
   });
-  $('room-close').addEventListener('click', closeSecrets);
-  $('room-dialog').addEventListener('close', () => {
+  $('current-visit-open').addEventListener('click',() => attempt(() => enterRoom(G.currentVisit(state).actor)));
+  $('room-close').addEventListener('click',closeSecrets);
+  $('room-dialog').addEventListener('close',() => {
     activePlayer = null;
     $('room-body').replaceChildren();
     $('room-title').textContent = '密谈室';
     $('room-seat').textContent = '';
     $('toast').hidden = true;
   });
-  $('room-body').addEventListener('submit', event => {
+  $('room-body').addEventListener('submit',event => {
     event.preventDefault();
     if (!activePlayer) return;
     attempt(() => {
-      if (event.target.id === 'look-form') {
-        const outcome = G.look(state, activePlayer, $('look-target').value, Number($('look-slot').value));
-        commit(outcome.state);
-        toast('查看完成，结果已保存到你的私人线索。');
-      } else if (event.target.id === 'swap-form') {
-        commit(G.submitSwap(state, activePlayer, $('swap-p1').value, Number($('swap-s1').value), $('swap-p2').value, Number($('swap-s2').value)));
-        toast('指令已保存，等待主持人统一执行。');
+      if (event.target.id === 'inspect-form') {
+        commit(G.inspectPair(state,activePlayer,$('inspect-p1').value,$('inspect-p2').value));
+      } else if (event.target.id === 'single-swap-form') {
+        const first = Number($('single-s1').value), second = Number($('single-s2').value);
+        ask('立即交换这两瓶？','交换会当场生效，不能撤销；本回合不能再换一次。',() => commit(G.swapSingle(state,activePlayer,first,second)),'确认立即交换');
       } else if (event.target.id === 'prediction-form') {
         const value = Number($('prediction-value').value);
-        if (![1,3,5,7].includes(value)) throw new Error('请选择 1、3、5 或 7 人。');
-        ask('封存这份预言？', '封存后不能修改，预言会在全场揭晓时公布。', () => {
-          commit(G.lockPrediction(state,value));
-          toast('预言已封存。');
-        }, '确认封存');
+        if ($('prediction-value').value === '' || ![0,2,4,6].includes(value)) throw new Error('请选择 0、2、4 或 6 人。');
+        ask('封存这份预言？','封存后不能修改，也不能再查看或交换。',() => commit(G.lockPrediction(state,activePlayer,value)),'确认封存');
       }
     });
   });
-  $('room-body').addEventListener('click', event => {
-    if (event.target.closest('#swap-cancel')) attempt(() => { commit(G.cancelSwap(state,activePlayer)); toast('指令已撤回，可以重新选择。'); });
+  $('room-body').addEventListener('click',event => {
+    if (event.target.closest('#whole-swap')) ask('立即交换两人的整组药瓶？','双方各两瓶会整组互换，空瓶可以移动，身份不变。交换会当场生效，不能撤销。',() => commit(G.swapWhole(state,activePlayer)),'确认整组交换');
+    if (event.target.closest('#pass-actions')) ask('放弃本回合剩余行动？','未使用的查看与交换机会不会保留。之后仍需完成密谈；占卜师收官时仍要封存预言。',() => commit(G.passSwap(state,activePlayer)),'确认放弃');
+    if (event.target.closest('#visit-finish')) attempt(() => {
+      const v = G.currentVisit(state);
+      if (v.predictionStatus === 'pending') return toast('请先完成或放弃行动，再封存收官预言，之后才能结束密谈。');
+      if ((!v.inspection && !v.inspectionSkipped) || v.swapStatus === 'pending') ask('放弃未用机会并结束密谈？','本关剩余的查看或交换机会将作废，然后轮到下一位。',() => completeCurrent(true),'放弃剩余机会，完成密谈');
+      else completeCurrent();
+    });
   });
-
-  $('setup-form').addEventListener('submit', event => {
+  $('setup-form').addEventListener('submit',event => {
     event.preventDefault();
     const form = new FormData(event.target);
     const roster = Array.from({length:7},(_,i) => String(form.get(`player-${i}`) || '').trim());
     if (!validNames(roster)) return toast('请填写七个不同的名字，每个名字不超过 20 字。');
-    const deal = () => { closeSecrets(); commit(G.createGame(roster)); toast('身份与药瓶已随机分配，可以邀请第一位玩家。'); };
-    if (corruptSave) ask('重新建立本局？', '旧进度无法读取。确认后会用这份新开局覆盖旧进度。', deal, '确认重新开局');
+    const deal = () => { closeSecrets(); commit(G.createGame(roster)); toast('六解六毒与双空瓶已分配，可以逐一确认身份。'); };
+    if (corruptSave) ask('重新建立本局？','确认后会用新开局覆盖无法读取的当前进度。',deal,'确认重新开局');
     else attempt(deal);
   });
-  $('setup-open').addEventListener('click', () => {
-    if (!state) { $('name-fields').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-    ask('重新开一场夜宴？', '当前身份、药瓶、预言和行动记录将清空。七人名单会保留；数字推理游戏的进度不受影响。', () => {
+  $('setup-open').addEventListener('click',() => {
+    if (!state) return $('name-fields').scrollIntoView({behavior:'smooth',block:'center'});
+    ask('重新开一场夜宴？','本局身份、药瓶、顺序和线索将清空，七人名单会保留。数字黑箱进度不受影响。',() => {
       closeSecrets();
       state = null;
       try { localStorage.removeItem(KEY); } catch (_) { storageOK = false; }
       render();
-    }, '清空本局，重新开局');
+    },'清空本局，重新开局');
   });
-  $('new-round-open').addEventListener('click', () => {
-    const nextNumber = state.rounds.length + 1;
-    $('round-title').value = nextNumber === 1 ? '数字黑箱' : `第 ${nextNumber} 大关`;
+  $('new-round-open').addEventListener('click',() => {
+    const number = state.rounds.length + 1;
+    $('round-title').value = number === 1 ? '数字黑箱' : `第 ${number} 大关`;
     $('final-round').checked = false;
     $('winner-fields').innerHTML = state.players.map(p => `<label class="winner-chip"><input type="checkbox" name="winner" value="${p.id}"><span>${esc(p.name)}</span></label>`).join('');
     showDialog('round-dialog');
   });
-  $('round-form').addEventListener('submit', event => {
+  $('round-form').addEventListener('submit',event => {
     event.preventDefault();
     attempt(() => {
       const title = $('round-title').value.trim();
-      if (!title) throw new Error('先给这一关起个名字。');
-      const winners = [...$('winner-fields').querySelectorAll('input:checked')].map(input => input.value);
-      const next = G.startRound(state,title,winners,{final:$('final-round').checked});
+      if (!title) throw new Error('请先给这一关起个名字。');
+      const winnerIds = [...$('winner-fields').querySelectorAll('input:checked')].map(input => input.value);
+      const next = G.startRound(state,{title,winnerIds,isFinal:$('final-round').checked});
       hideDialog('round-dialog');
       commit(next);
-      toast('本关权限已发放，请玩家逐一进入密谈。');
+      showDialog('order-dialog');
     });
   });
-  $('resolve-open').addEventListener('click', () => {
-    const r = round();
-    if (!r || r.status !== 'open') return;
-    const remaining = Object.values(r.lookRemaining).reduce((a,b) => a+b,0);
-    const count = Object.keys(r.swaps).length;
-    const missingPrediction = r.isFinal && !state.prediction;
-    ask('所有密谈都结束了吗？', `本关有 ${count} 条换药指令，将随机排序后一次执行。${remaining ? `还有 ${remaining} 次查看未使用，执行后不再补用。` : ''}${missingPrediction ? '占卜师尚未封存预言；现在执行会放弃本局预测机会。' : ''}未提交的换药视为放弃，执行后不能撤销。`, () => {
-      closeSecrets();
-      commit(G.resolveSwaps(state));
-      toast('换药完成。玩家现在可以查看自己的新药瓶。');
-    }, missingPrediction ? '确认放弃预言并执行' : '随机排序，执行换药');
-  });
-  $('finish-open').addEventListener('click', () => {
-    ask('向所有人揭晓本局？', `将公开七人的身份、当前药瓶和胜负，揭晓后不能继续操作。${state.prediction ? '封存的预言也会一起公布。' : '本局未封存预言，占卜师不会获胜。'}`, () => {
-      closeSecrets();
-      commit(G.finishGame(state));
-    }, '揭晓全场结果');
-  });
-  if ($('mark-final')) $('mark-final').addEventListener('click', () => {
-    ask('将本关设为收官关？', '本关统一换药后，不再开启下一关。请占卜师在执行换药前完成预言。', () => commit(G.markFinalRound(state)), '设为收官关');
-  });
-  $('host-open').addEventListener('click', () => {
+  $('order-open').addEventListener('click',() => showDialog('order-dialog'));
+  $('finish-open').addEventListener('click',() => ask('向所有人揭晓本局？','将公开七人的身份、当前药瓶、占卜师预言与胜负。揭晓后本场结束。',() => {
+    closeSecrets();
+    commit(G.finishGame(state));
+  },'揭晓全场结果'));
+  $('host-open').addEventListener('click',() => {
     closeSecrets();
     const r = round();
-    $('host-body').innerHTML = `<div class="secret-clue"><strong>当前混合人数：${G.mixedCount(state)} 人</strong><p>这个数字只供主持人查看，尚未代表最终胜负。</p></div><div class="host-table-wrap"><table class="host-table"><thead><tr><th>玩家</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${state.players.map(p => `<tr><td>${esc(p.name)}</td><td>${roleNames[p.role]}</td><td>${potionNames[p.potions[0]]}</td><td>${potionNames[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><section class="room-section"><h3>收官预言</h3><p>${state.prediction ? `已封存：${state.prediction.value} 人` : '尚未封存'}</p></section>${r ? `<section class="room-section"><h3>${r.status === 'open' ? '本关待执行指令' : '本关执行顺序'}</h3>${(r.status === 'open' ? Object.values(r.swaps) : r.resolution).map((c,i) => `<p class="secret-clue">${i+1}. ${esc(player(c.actor).name)}：${esc(locationLabel(c.p1,c.s1))}，与${esc(locationLabel(c.p2,c.s2))}互换。</p>`).join('') || '<p class="muted">没有换药指令。</p>'}</section>` : ''}`;
+    $('host-body').innerHTML = `<div class="secret-clue"><strong>当前混合人数：${G.mixedCount(state)} 人</strong><p>统计所有七位来客，只计算一解一毒；双空瓶不计入。</p></div><div class="host-table-wrap"><table class="host-table"><thead><tr><th>玩家</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${state.players.map(p => `<tr><td>${esc(p.name)}</td><td>${roleNames[p.role]}</td><td>${potionNames[p.potions[0]]}</td><td>${potionNames[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><section class="room-section"><h3>收官预言</h3><p>${state.prediction ? `已封存：${state.prediction.value} 人` : '尚未封存'}</p></section>${r ? `<section class="room-section"><h3>本关私人行动记录</h3>${r.visits.map((v,i) => `<div class="secret-clue"><strong>${i+1}. ${esc(player(v.actor).name)} · ${v.completed ? '已完成' : '未完成'}</strong><p>${v.inspection ? `查看：${esc(player(v.inspection.p1).name)}、${esc(player(v.inspection.p2).name)}` : v.inspectionSkipped ? '已放弃查看' : '尚未查看'}</p><p>${{pending:'尚未决定交换',unavailable:'本关无交换权',blocked:'选中双空瓶，失去交换资格',swapped:v.swap?.kind === 'whole' ? '整组交换已生效' : v.swap ? `${esc(locationLabel(v.swap.p1,v.swap.s1))}与${esc(locationLabel(v.swap.p2,v.swap.s2))}已交换` : '已交换',passed:'已放弃交换'}[v.swapStatus]}</p></div>`).join('')}</section>` : ''}`;
     showDialog('host-dialog');
   });
-  $('host-close').addEventListener('click', closeSecrets);
-  $('host-dialog').addEventListener('close', () => { $('host-body').replaceChildren(); });
-  $('help-open').addEventListener('click', () => showDialog('help-dialog'));
-  $('veil-button').addEventListener('click', curtain);
-  $('curtain-close').addEventListener('click', () => hideDialog('curtain-dialog'));
-  $('confirm-action').addEventListener('click', () => {
+  $('host-close').addEventListener('click',closeSecrets);
+  $('host-dialog').addEventListener('close',() => $('host-body').replaceChildren());
+  $('help-open').addEventListener('click',() => showDialog('help-dialog'));
+  $('veil-button').addEventListener('click',curtain);
+  $('curtain-close').addEventListener('click',() => hideDialog('curtain-dialog'));
+  $('confirm-action').addEventListener('click',() => {
     const action = pendingConfirm;
     pendingConfirm = null;
     hideDialog('confirm-dialog');
     if (action) attempt(action);
   });
-  $('confirm-cancel').addEventListener('click', () => { pendingConfirm = null; hideDialog('confirm-dialog'); });
-  document.addEventListener('click', event => {
+  $('confirm-cancel').addEventListener('click',() => { pendingConfirm = null; hideDialog('confirm-dialog'); });
+  document.addEventListener('click',event => {
     const button = event.target.closest('[data-close]');
     if (button) hideDialog(button.dataset.close);
   });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { pendingConfirm = null; closeSecrets(); }
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && state) curtain(); });
-  window.addEventListener('pagehide', closeSecrets);
-  window.addEventListener('storage', event => {
+  document.addEventListener('keydown',event => { if (event.key === 'Escape') { pendingConfirm = null; closeSecrets(); } });
+  document.addEventListener('visibilitychange',() => { if (document.hidden && state) curtain(); });
+  window.addEventListener('pagehide',closeSecrets);
+  window.addEventListener('storage',event => {
     if (event.key !== KEY) return;
     closeSecrets();
     pendingConfirm = null;
-    hideDialog('confirm-dialog');
-    hideDialog('round-dialog');
+    ['confirm-dialog','round-dialog','order-dialog'].forEach(hideDialog);
     attempt(() => {
       state = event.newValue ? G.restore(event.newValue) : null;
       if (state) names = state.players.map(p => p.name);
       render();
-      showDialog('curtain-dialog');
+      curtain();
     });
   });
   render();
