@@ -47,6 +47,10 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
 #edit-names-input{display:block;width:100%;min-height:210px;box-sizing:border-box;margin:8px 0 18px;padding:14px;font:inherit;font-size:1rem;line-height:1.8;color:var(--text);background:#211a2b;border:1px solid #745a7f;border-radius:10px;resize:vertical}
 
+.teams-grid.flip-teams>.team-summary{border-top-color:#71647d;background:#292231}.teams-grid.flip-teams>.team-summary>div>strong{color:#eadbef}.teams-grid.flip-teams>.team-summary .score-pill{color:var(--gold)}
+.practice-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:15px 20px;margin:0 0 17px;border:1px solid #ba9a69;border-radius:12px;background:#342b25}.practice-toolbar strong{color:var(--gold)}.practice-toolbar p{font-size:.875rem;color:var(--muted);margin-top:7px;line-height:1.8}.practice-toolbar[hidden]{display:none}
+.postgame-actions{border-top:1px solid #65516e;margin-top:32px;padding:25px 0 0;text-align:center}.postgame-actions h3{font-size:1.5rem;color:var(--gold);margin:12px 0}.postgame-actions>p{color:var(--muted);line-height:1.8}.postgame-stage-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+
 </style>
   <style>
 .final-view:has(#finale-stage){padding:0}
@@ -81,6 +85,19 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 .quiz-crop{position:relative;display:block;overflow:hidden;width:100%;max-width:min(100%,calc(66vh * var(--crop-ratio)));margin:0 auto;padding:0!important;line-height:0}.quiz-crop>img{position:absolute!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;object-fit:fill!important}.quiz-crop.quiz-zoom-image{max-width:none}.quiz-image-button>.quiz-crop{padding:0;color:inherit}.quiz-answer-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.quiz-answer-gallery .quiz-image-button{margin:0;padding:6px}.quiz-answer-gallery .quiz-answer-tile{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:contain}.quiz-answer-gallery.quiz-single-illustration{display:block;max-width:500px;margin-left:auto;margin-right:auto}.quiz-answer-gallery.quiz-single-illustration .quiz-answer-tile{aspect-ratio:auto;max-height:420px;object-fit:contain}
 @media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.quiz-crop{max-width:min(100%,calc(50vh * var(--crop-ratio)))}}
 @media(max-width:760px){.quiz-turn-banner{gap:7px 12px;padding:12px;margin-bottom:15px}.quiz-turn-banner>strong{font-size:1.2rem}.quiz-turn-banner>span:last-child{flex-basis:100%;margin-left:0;font-size:.75rem}.quiz-crop{max-width:min(100%,calc(70vh * var(--crop-ratio)))}.quiz-answer-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quiz-answer-gallery .quiz-image-button>span{font-size:.6875rem}}
+/* Question navigation, direct option reveal and exact host scoring. */
+.quiz-history-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:16px}.quiz-history-nav>.field{min-width:0;margin:0;font-size:.8125rem}.quiz-history-nav select{display:block;width:100%;min-width:0;max-width:100%;margin-top:5px;font-size:.875rem}.quiz-history-nav>button{white-space:nowrap;padding-left:12px;padding-right:12px;font-size:.8125rem}.quiz-history-nav>#quiz-latest{grid-column:1/-1;justify-self:end;min-height:36px;padding:5px 10px}.quiz-options li{display:block;padding:0;overflow:hidden}.quiz-options .quiz-option{width:100%;min-height:66px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:13px 15px;border:0;border-radius:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.quiz-option-letter{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border:1px solid #8b6c7d;border-radius:50%;color:var(--gold);font-size:1rem}.quiz-option-text{flex:1;min-width:0;font-size:1.2rem;line-height:1.6;overflow-wrap:anywhere}.quiz-option-result{flex-basis:100%;padding-left:40px;font-size:.8125rem;font-weight:500;line-height:1.6}.quiz-options .quiz-option.is-selected{background:#45374a}.quiz-options .quiz-option.is-correct{background:#29483b;color:#e1f3df}.quiz-option.is-correct .quiz-option-letter{border-color:#9fc7a7;color:#d3f3d3}.quiz-options .quiz-option.is-wrong{background:#54333e;color:#f6d7de}.quiz-option.is-wrong .quiz-option-letter{border-color:#d6a1aa;color:#f6d7de}.quiz-option-help{margin:11px 0 0;font-size:.8125rem;line-height:1.75}.quiz-hard-rules{margin:18px 0 0;padding:13px 17px;border:1px solid #715e4c;border-radius:11px;background:#2c2530}.quiz-hard-rules>strong{display:block;color:var(--gold);font-size:.9375rem;font-weight:500;margin-bottom:6px}.quiz-hard-rules>p{font-size:.9375rem;line-height:1.85;color:#d6c6d9}.quiz-score-row .quiz-team-score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 10px}.quiz-score-row .quiz-team-score>strong{font-size:.875rem;white-space:normal;line-height:1.6;margin:0}.quiz-question-net{white-space:nowrap;font-size:.8125rem;color:var(--muted)}.quiz-question-net>b{font-size:1.05rem;font-weight:500;color:var(--gold)}.quiz-adjust-buttons{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quiz-adjust-buttons>button{min-height:44px;min-width:0;padding:9px 5px;font-size:1.05rem;line-height:1.3}.quiz-adjust-buttons>.quiet-button{border:1px solid #67516f}.quiz-recorded-scores{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.quiz-recorded-scores>span{border:1px solid #6e526e;border-radius:8px;padding:10px 14px;font-size:.9375rem;color:var(--gold)}
+@media(min-width:761px) and (max-width:1366px) and (max-height:900px) and (orientation:landscape){.quiz-options .quiz-option{min-height:57px;padding:10px 12px}.quiz-option-text{font-size:1.1rem}.quiz-history-nav{margin-bottom:13px}.quiz-hard-rules{padding:11px 14px}.quiz-hard-rules>p{font-size:.875rem}}
+@media(max-width:760px){.quiz-history-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quiz-history-nav>.field{grid-column:1/-1;grid-row:1}.quiz-history-nav>#quiz-latest{justify-self:stretch}.quiz-history-nav>button{white-space:normal;min-height:44px;padding:8px}.quiz-options .quiz-option{padding:11px 9px;gap:8px;min-height:60px}.quiz-option-letter{width:25px;height:25px;font-size:.875rem}.quiz-option-text{font-size:1rem}.quiz-option-result{padding-left:33px;font-size:.75rem}.quiz-score-row{grid-template-columns:1fr;gap:9px}.quiz-score-row .quiz-team-score{grid-template-columns:minmax(0,1fr) auto minmax(145px,1.2fr);align-items:center;padding:10px}.quiz-score-row .quiz-team-score>strong{text-align:left}.quiz-adjust-buttons{grid-column:auto;gap:5px}.quiz-adjust-buttons>button{font-size:1rem}.quiz-hard-rules>p{font-size:.8125rem}.quiz-hard-rules{padding:12px}.quiz-option-help{font-size:.75rem}.quiz-recorded-scores{gap:7px}.quiz-recorded-scores>span{font-size:.8125rem;padding:8px 10px}}
+@media(max-width:400px){.quiz-score-row .quiz-team-score{grid-template-columns:minmax(0,1fr) auto}.quiz-adjust-buttons{grid-column:1/-1}}
+
+</style>
+  <style>
+/* Final review uses recorded observations, with no mutation of game state. */
+.afternoon-recap{color:var(--text,#eee2ee);font-size:1rem;line-height:1.8;letter-spacing:normal}.recap-intro{margin-bottom:24px}.recap-intro h3{font-size:1.65rem;font-weight:500;line-height:1.5;color:var(--gold,#e6c693);margin:7px 0 9px}.recap-intro>p:last-child{font-size:.9375rem;color:var(--muted,#b6a2c3)}.afternoon-recap h4{font-size:1.12rem;font-weight:500;line-height:1.6;margin:0 0 11px}.recap-final{padding:19px;border:1px solid #6c556e;border-radius:13px;background:#231c2e;margin-bottom:23px}.recap-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.afternoon-recap table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.6;letter-spacing:normal}.afternoon-recap th,.afternoon-recap td{padding:11px 12px;text-align:left;border-bottom:1px solid #4b3d52;vertical-align:middle}.afternoon-recap thead th{font-size:.8125rem;color:var(--muted,#b6a2c3);font-weight:500}.afternoon-recap tbody th{font-weight:500}.afternoon-recap tbody tr:last-child td,.afternoon-recap tbody tr:last-child th{border-bottom:0}#recap-final-potions{min-width:420px}.recap-potion{display:inline-block;border-radius:6px;padding:3px 9px;border:1px solid #685971;font-size:.875rem;white-space:nowrap}.recap-potion-a{color:#c9e9d1;background:#20362e;border-color:#42644e}.recap-potion-p{color:#edc2dd;background:#382338;border-color:#72506c}.recap-potion-e{color:#ddd8cf;background:#302e32;border-color:#68646b}.recap-potion-unknown{color:var(--muted,#b6a2c3)}.recap-hand{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:.8125rem}.recap-hand>span{white-space:nowrap}.recap-hand .recap-potion{margin-left:4px}#recap-oracle-summary{margin:16px 0 0;font-size:.9375rem!important;line-height:1.8;color:var(--gold,#e6c693)}.recap-round{border:1px solid #62506d;border-radius:12px;overflow:hidden;background:#1d1728;margin:13px 0}.recap-round>summary{cursor:pointer;padding:17px 19px;min-height:49px;font-size:1.08rem;color:var(--gold,#e6c693);line-height:1.6}.recap-round>summary>small{display:block;color:var(--muted,#b6a2c3);font-size:.8125rem;margin:3px 0 0 19px}.recap-round-body{padding:0 19px 19px}.afternoon-recap .recap-round-winners,.afternoon-recap .recap-round-order{font-size:.875rem;line-height:1.8;color:var(--muted,#b6a2c3);margin:8px 0;overflow-wrap:anywhere}.recap-visit{padding:17px 16px;border:1px solid #49394f;border-radius:10px;margin-top:15px;background:#251c30}.recap-visit>header{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:13px}.recap-visit>header>h4{margin:0;font-size:1.05rem}.recap-visit>header>.badge{margin-left:auto;font-size:.6875rem}.recap-entry-number{font-size:.8125rem;line-height:1.6;color:var(--gold,#e6c693);min-width:26px}.recap-visit h5{font-size:.875rem;font-weight:500;color:var(--muted,#b6a2c3);margin:0 0 8px;line-height:1.75}.afternoon-recap .recap-visit p{font-size:.875rem;line-height:1.85;margin:11px 0 0}.recap-observed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.recap-observation{padding:11px 12px;background:#1b1725;border-radius:8px;min-width:0}.recap-observation>strong{display:block;font-size:.875rem;color:var(--text,#eee2ee);font-weight:500;margin-bottom:7px;overflow-wrap:anywhere}.recap-swap{margin-top:16px}.recap-swap-table{min-width:480px}.recap-swap-table th,.recap-swap-table td{padding:9px;font-size:.8125rem}.recap-prediction{color:var(--gold,#e6c693)}
+@media(max-width:760px){.recap-intro h3{font-size:1.35rem}.recap-intro>p:last-child{font-size:.8125rem}.recap-final{padding:15px 11px}.afternoon-recap h4{font-size:1rem}.afternoon-recap th,.afternoon-recap td{padding:10px 8px}.recap-round>summary{padding:14px 13px;font-size:.9375rem}.recap-round>summary>small{font-size:.75rem}.recap-round-body{padding:0 11px 13px}.recap-visit{padding:13px 11px}.recap-visit>header>.badge{margin-left:35px}.recap-observed{grid-template-columns:1fr;gap:8px}.recap-hand{gap:7px 12px}.recap-potion{padding:3px 7px}.recap-swap-table th,.recap-swap-table td{padding:8px}.afternoon-recap .recap-round-winners,.afternoon-recap .recap-round-order{font-size:.8125rem}.afternoon-recap .recap-visit p{font-size:.8125rem}}
+#review-dialog,#recap-dialog,#review-image-dialog{width:min(1100px,calc(100% - 24px));max-width:1100px}.postgame-review{font-size:1rem;line-height:1.8;letter-spacing:normal}.postgame-review h3{font-size:1.15rem;color:var(--gold,#e6c693);font-weight:500;line-height:1.6;margin:8px 0 13px}.postgame-frozen{font-size:.875rem!important;color:var(--muted,#b6a2c3);margin:0 0 18px!important}.postgame-scoreboard{border:1px solid #5c4968;border-radius:12px;background:#211a2b;padding:17px;margin-bottom:23px}.postgame-teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.postgame-teams>article{padding:12px;border:1px solid #4b3c56;border-radius:9px;min-width:0}.postgame-teams strong{font-size:.9375rem;font-weight:500;color:var(--text,#eee2ee);overflow-wrap:anywhere}.postgame-teams b{display:block;font-size:1.3rem;line-height:1.6;font-weight:500;color:var(--gold,#e6c693)}.postgame-teams p{font-size:.8125rem!important;line-height:1.8;margin:5px 0 0!important;color:var(--muted,#b6a2c3)}.postgame-winners{font-size:.875rem!important;line-height:1.85!important;margin:13px 0 0!important}.postgame-number-rule,.postgame-flip-round{border:1px solid #5c4968;border-radius:11px;margin:12px 0;padding:0 15px;overflow:hidden}.postgame-number-rule>summary,.postgame-flip-round>summary{font-size:1rem;line-height:1.7;padding:15px 0;cursor:pointer;color:var(--gold,#e6c693)}.postgame-number-rule>summary>small{display:block;margin:4px 0 0 18px;font-size:.8125rem;color:var(--muted,#b6a2c3)}.postgame-rule-body{padding-bottom:15px}.postgame-rule-body>p{font-size:1rem;line-height:1.85;margin:9px 0}.postgame-number-history{list-style:none;padding:0;margin:16px 0 0}.postgame-number-history li{padding:12px 0;border-top:1px solid #48394f}.postgame-number-history li>strong{font-size:.875rem;font-weight:500}.postgame-number-history li>p{font-size:1.1rem;line-height:1.75;margin:5px 0}.postgame-number-history li>.muted{font-size:.8125rem}.postgame-table{width:100%;min-width:480px;border-collapse:collapse;margin:2px 0 15px;font-size:.9375rem}.postgame-table th,.postgame-table td{text-align:left;padding:11px 9px;border-bottom:1px solid #48394f;font-weight:400}.postgame-table thead th{color:var(--muted,#b6a2c3);font-size:.8125rem}.postgame-last-prompt{padding:17px;border:1px solid #5c4968;border-radius:11px}.postgame-last-prompt>p{font-size:1.35rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.postgame-last-prompt>small{font-size:.8125rem;color:var(--muted,#b6a2c3)}.postgame-image-title{font-size:1rem;line-height:1.8;margin:0 0 13px;color:var(--gold,#e6c693)}
+@media(max-width:760px){#review-dialog,#recap-dialog,#review-image-dialog{width:calc(100% - 16px);padding-left:14px;padding-right:14px}.postgame-teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.postgame-teams>article{padding:10px}.postgame-scoreboard{padding:13px}.postgame-review h3{font-size:1.05rem}.postgame-number-rule,.postgame-flip-round{padding:0 11px}.postgame-number-rule>summary,.postgame-flip-round>summary{font-size:.9375rem}.postgame-rule-body>p{font-size:.875rem}.postgame-number-history li>p{font-size:1rem}.postgame-last-prompt>p{font-size:1.15rem}}
 
 </style>
 </head>
@@ -98,6 +115,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
       <div class="demo-options"><label class="field"><span id="preview-outcome-label">演示结局</span><select id="demo-outcome"><option value="lose">占卜师未猜中</option><option value="win">占卜师猜中</option></select></label><label class="field" id="demo-winner-field">示例赢家<select id="demo-winner"></select></label></div>
       <div class="demo-actions"><button id="demo-advance" class="secondary-button">跳过当前环节</button><button id="demo-finale" class="quiet-button">直接看收尾</button></div>
     </section>
+    <section id="practice-toolbar" class="practice-toolbar" hidden><div><strong id="practice-title">关卡试玩</strong><p>试玩单独进行，本场成绩、药瓶和转盘结果保留。刷新会回到本场结局。</p></div><button id="practice-exit" class="primary-button">退出试玩，返回结局</button></section>
     <nav class="stage-nav" id="stage-nav" aria-label="五个大关的进度"></nav>
 
     <main class="stage-shell">
@@ -139,6 +157,10 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     </main>
     <footer class="page-footer"><span>七位来客 · 五个大关 · 一个平安夜</span><span id="save-status">进度保存在这台设备的当前浏览器</span></footer>
   </div>
+
+  <dialog id="recap-dialog" class="wide-dialog postgame-dialog" aria-labelledby="recap-title"><div class="dialog-top"><h2 id="recap-title">全场复盘</h2><button class="dialog-close" data-close="recap-dialog" aria-label="返回结局">×</button></div><div id="recap-body"></div><button class="secondary-button wide dialog-bottom" data-close="recap-dialog">返回结局</button></dialog>
+  <dialog id="review-dialog" class="wide-dialog postgame-dialog" aria-labelledby="review-title"><div class="dialog-top"><h2 id="review-title">关卡回看</h2><button class="dialog-close" data-close="review-dialog" aria-label="返回结局">×</button></div><div id="review-body"></div><div class="action-row dialog-bottom"><button id="review-back-final" class="secondary-button" data-close="review-dialog">返回结局</button><button id="review-start-practice" class="primary-button">重新试玩这一关</button></div></dialog>
+  <dialog id="review-image-dialog" class="wide-dialog postgame-dialog" aria-label="放大配图"><div class="dialog-top"><h2>题目配图</h2><button class="dialog-close" data-close="review-image-dialog" aria-label="收起配图">×</button></div><div id="review-image-body"></div><button class="secondary-button wide dialog-bottom" data-close="review-image-dialog">收起配图</button></dialog>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-top"><h2 id="confirm-title">确认操作</h2><button class="dialog-close" data-close="confirm-dialog" aria-label="取消操作">×</button></div><p id="confirm-copy" class="confirm-copy"></p><div class="action-row"><button class="secondary-button" id="confirm-cancel" data-close="confirm-dialog">取消</button><button class="primary-button" id="confirm-action">确认</button></div></dialog>
 
@@ -787,9 +809,10 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
       return heading('A LITTLE LUCK, EQUALLY SHARED','最后的惊喜，交给幸运。',`${n} 位参加者 · 每人相同大小的一份`)+
         `<div class="fin-wheel-layout"><div class="fin-wheel" style="background:conic-gradient(from 0deg,${gradient})"><svg class="fin-wheel-lines" viewBox="0 0 500 500" aria-hidden="true">${lines}</svg>${labels}<div id="finale-pointer" class="fin-pointer" aria-hidden="true"><span></span></div><div class="fin-wheel-center" aria-hidden="true">✦</div></div><div class="fin-wheel-side">${image('miffy','米菲盲盒')}<p class="fin-card-label">本轮喊停的人</p><h3 id="finale-caller">${w.callerId?esc(name(w.callerId)):'主持人'}</h3><p>${w.callerId?'听到这位玩家喊「停」，主持人就按按钮。':'所有玩家都在加赛圈，由主持人喊停并按按钮。'}</p><div id="finale-wheel-status" class="fin-wheel-status" role="status">${done?`恭喜 ${esc(name(w.winnerId))}！`:w.status==='idle'?'准备好就让指针转起来。':w.status==='running'?'指针转动中，等候喊停…':'正在慢慢停下…'}</div><div class="fin-actions">${done?action('finale-show-celebration','再看获奖庆祝'):w.status==='idle'?action('finale-spin-start','开始转动'):action('finale-spin-stop',w.status==='running'?'停！':'正在减速…',false,w.status!=='running')}</div></div></div>`;
     }
+    function postgameHTML(){return `<section class="postgame-actions"><p class="eyebrow">AFTER THE CELEBRATION</p><h3>回头看看，这个下午。</h3><div class="fin-actions">${action('recap-open','全场复盘')}</div><p>查看各关记录，也可以单独重新试玩。</p><div class="postgame-stage-links">${['数字黑箱','打字猜成语','问答挑战','Flip 7','尾词造句'].map((title,i)=>`<button type="button" class="secondary-button" data-review-stage="${i}">${i+1}. ${title}</button>`).join('')}</div></section>`;}
     function celebrationHTML(f){
       const a=C.awards(night().witch),id=a.oracleCorrect?a.oracleId:f.wheel?.winnerId;
-      return sparkles()+`<div class="fin-celebration"><p class="eyebrow">MERRY CHRISTMAS · A GIFT FOR YOU</p><div class="fin-celebration-stars" aria-hidden="true">✧ ✦ ✧</div><h2>${a.oracleCorrect?'预言成真，双份惊喜！':'今晚的幸运儿，就是你！'}</h2><div id="finale-winner-name" class="fin-winner-name">${esc(name(id))}</div><div class="fin-celebration-gifts">${a.oracleCorrect?image('cream','护手霜'):''}${image('miffy','米菲盲盒')}</div><p class="fin-celebration-prize">${a.oracleCorrect?'护手霜 + 米菲盲盒':'米菲盲盒'}</p><p>愿拆开礼物的这一刻，和今天一样开心。</p>${a.oracleCorrect?'':`<div class="fin-actions">${action('finale-show-wheel','查看转盘结果',true)}</div>`}</div>`;
+      return sparkles()+`<div class="fin-celebration"><p class="eyebrow">MERRY CHRISTMAS · A GIFT FOR YOU</p><div class="fin-celebration-stars" aria-hidden="true">✧ ✦ ✧</div><h2>${a.oracleCorrect?'预言成真，双份惊喜！':'今晚的幸运儿，就是你！'}</h2><div id="finale-winner-name" class="fin-winner-name">${esc(name(id))}</div><div class="fin-celebration-gifts">${a.oracleCorrect?image('cream','护手霜'):''}${image('miffy','米菲盲盒')}</div><p class="fin-celebration-prize">${a.oracleCorrect?'护手霜 + 米菲盲盒':'米菲盲盒'}</p><p>愿拆开礼物的这一刻，和今天一样开心。</p>${a.oracleCorrect?'':`<div class="fin-actions">${action('finale-show-wheel','查看转盘结果',true)}</div>`}</div>${postgameHTML()}`;
     }
     function finishSpin(f){if(f.wheel.status!=='slowing')return;f.wheel.status='finished';f.step='celebration';save();render();}
     function animate(){
@@ -1271,20 +1294,17 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   else root.AfternoonQuizCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-  const fail = () => { throw Error('问答进度无法读取，请保留存档并重新开始预览。'); };
   const copy = value => JSON.parse(JSON.stringify(value));
+  const fail = () => { throw Error('问答进度无法读取，请保留存档并重新开始预览。'); };
+  const emptyTimer = () => ({remainingMs: 0, runningUntil: null});
 
   function bankIds(bank) {
-    if (!Array.isArray(bank) || !bank.length || bank.some(q => !object(q) || typeof q.id !== 'string' || !q.id || ![60, 120].includes(q.duration) || ![1, 2].includes(q.points))) {
-      throw Error('问答题库格式不正确。');
-    }
+    if (!Array.isArray(bank) || !bank.length || bank.some(q => !object(q) || typeof q.id !== 'string' || !q.id || ![60, 120].includes(q.duration) || ![1, 2].includes(q.points))) throw Error('问答题库格式不正确。');
     const ids = bank.map(q => q.id);
     if (new Set(ids).size !== ids.length) throw Error('问答题目 ID 不能重复。');
     return ids;
   }
-
   function shuffle(values, rng) {
     const result = values.slice();
     if (typeof rng !== 'function') throw Error('随机数来源不正确。');
@@ -1296,156 +1316,223 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     }
     return result;
   }
-
   function create(bank, demo = false, rng = Math.random, options = {}) {
     const ids = bankIds(bank);
     const balanced = options.balanced !== false && [1, 2].every(points => bank.filter(q => q.points === points).length % 3 === 0);
     let deck;
     if (balanced) {
       const teams = [[], [], []];
-      for (const points of [1, 2]) {
-        const pool = shuffle(bank.filter(q => q.points === points).map(q => q.id), rng);
-        pool.forEach((id, i) => teams[i % 3].push(id));
-      }
+      for (const points of [1, 2]) shuffle(bank.filter(q => q.points === points).map(q => q.id), rng).forEach((id, i) => teams[i % 3].push(id));
       const shuffled = teams.map(cards => shuffle(cards, rng));
       deck = Array.from({length: ids.length}, (_, i) => shuffled[i % 3][Math.floor(i / 3)]);
     } else deck = shuffle(ids, rng);
-    return {version: 2, demo: !!demo, distribution: balanced ? 'balanced' : 'random', deck,
-      cursor: 0, answerVisible: false, timer: {remainingMs: 0, runningUntil: null},
-      awards: {}, legacyAwards: {}};
+    return {version: 3, demo: !!demo, distribution: balanced ? 'balanced' : 'random', deck,
+      cursor: 0, viewIndex: -1, answerVisible: false, selectedOption: null,
+      timer: emptyTimer(), history: {}, questionScores: {}, legacyScores: {}};
   }
-
-  function turn(state) {return state.cursor > 0 ? (state.cursor - 1) % 3 : 0;}
-
-  function current(state, bank) {
-    return state.cursor > 0 ? bank.find(q => q.id === state.deck[state.cursor - 1]) || null : null;
+  function viewedIndex(state) {return state.version >= 3 ? state.viewIndex : state.cursor - 1;}
+  function turn(state) {return Math.max(0, viewedIndex(state)) % 3;}
+  function current(state, bank) {return state.cursor > 0 ? bank.find(q => q.id === state.deck[viewedIndex(state)]) || null : null;}
+  function questionScore(state, id) {return (state.questionScores[id] || [0, 0, 0]).slice();}
+  function correctOption(question) {
+    if (!question || !Array.isArray(question.options) || typeof question.answer !== 'string') return null;
+    const match = /^([A-Z])(?:\s|[.、·:：]|$)/i.exec(question.answer.trim());
+    if (!match) return null;
+    const index = match[1].toUpperCase().charCodeAt(0) - 65;
+    return index >= 0 && index < question.options.length ? index : null;
   }
-
+  function timerOK(timer, limit) {
+    return object(timer) && Number.isFinite(timer.remainingMs) && timer.remainingMs >= 0 && timer.remainingMs <= limit &&
+      (timer.runningUntil === null || Number.isFinite(timer.runningUntil) && timer.runningUntil >= 0);
+  }
   function validate(state, bank, demo = false) {
-    const ids = bankIds(bank);
-    if (!object(state) || ![1, 2].includes(state.version) || state.demo !== !!demo ||
-        !Array.isArray(state.deck) || state.deck.length !== ids.length ||
-        new Set(state.deck).size !== ids.length || state.deck.some(id => !ids.includes(id)) ||
-        !Number.isInteger(state.cursor) || state.cursor < 0 || state.cursor > ids.length ||
-        typeof state.answerVisible !== 'boolean' || !object(state.timer) || !object(state.awards)) fail();
-    const q = current(state, bank), limit = q ? q.duration * 1000 : 0;
-    const {remainingMs, runningUntil} = state.timer;
-    if (!Number.isFinite(remainingMs) || remainingMs < 0 || remainingMs > limit ||
-        runningUntil !== null && (!Number.isFinite(runningUntil) || runningUntil < 0) ||
-        !q && (state.answerVisible || runningUntil !== null)) fail();
-    const checkAwards = awards => {
+    const ids = bankIds(bank), byId = new Map(bank.map(q => [q.id, q]));
+    if (!object(state) || ![1, 2, 3].includes(state.version) || state.demo !== !!demo ||
+        !Array.isArray(state.deck) || state.deck.length !== ids.length || new Set(state.deck).size !== ids.length || state.deck.some(id => !ids.includes(id)) ||
+        !Number.isInteger(state.cursor) || state.cursor < 0 || state.cursor > ids.length || typeof state.answerVisible !== 'boolean') fail();
+    if (state.version === 3 && (!Number.isInteger(state.viewIndex) || (state.cursor === 0 ? state.viewIndex !== -1 : state.viewIndex < 0 || state.viewIndex >= state.cursor))) fail();
+    const q = current(state, bank), drawn = state.deck.slice(0, state.cursor);
+    if (!timerOK(state.timer, q ? q.duration * 1000 : 0) || !q && (state.answerVisible || state.timer.runningUntil !== null)) fail();
+    const checkOldAwards = awards => {
       if (!object(awards)) fail();
-      for (const [id, teams] of Object.entries(awards)) {
-        if (!state.deck.slice(0, state.cursor).includes(id) || !Array.isArray(teams) ||
-            new Set(teams).size !== teams.length || teams.some(team => !Number.isInteger(team) || team < 0 || team > 2)) fail();
-      }
+      for (const [id, teams] of Object.entries(awards)) if (!drawn.includes(id) || !Array.isArray(teams) || new Set(teams).size !== teams.length || teams.some(team => !Number.isInteger(team) || team < 0 || team > 2)) fail();
     };
-    checkAwards(state.awards);
-    if (state.version === 2) {
-      if (!['balanced', 'random', 'legacy'].includes(state.distribution)) fail();
-      checkAwards(state.legacyAwards);
-      for (const [id, teams] of Object.entries(state.awards)) {
-        const owner = state.deck.indexOf(id) % 3;
-        if (teams.some(team => team !== owner && !(state.legacyAwards[id] || []).includes(team))) fail();
+    if (state.version < 3) {
+      checkOldAwards(state.awards);
+      if (state.version === 2) {
+        checkOldAwards(state.legacyAwards);
+        for (const [id, teams] of Object.entries(state.awards)) if (teams.some(team => team !== state.deck.indexOf(id) % 3 && !(state.legacyAwards[id] || []).includes(team))) fail();
       }
+    }
+    if (state.version >= 2) {
+      if (!['balanced', 'random', 'legacy'].includes(state.distribution)) fail();
       if (state.distribution === 'balanced') {
         for (const points of [1, 2]) {
-          const total = bank.filter(q => q.points === points).length;
+          const total = bank.filter(item => item.points === points).length;
           if (total % 3 !== 0) fail();
-          for (let team = 0; team < 3; team++) {
-            if (state.deck.filter((id, i) => i % 3 === team && bank.find(q => q.id === id).points === points).length !== total / 3) fail();
-          }
+          for (let team = 0; team < 3; team++) if (state.deck.filter((id, i) => i % 3 === team && byId.get(id).points === points).length !== total / 3) fail();
         }
+      }
+    }
+    if (state.version === 3) {
+      const selectionOK = (selected, question) => selected === null || Array.isArray(question?.options) && Number.isInteger(selected) && selected >= 0 && selected < question.options.length;
+      if (!selectionOK(state.selectedOption, q) || !object(state.history) || !object(state.questionScores) || !object(state.legacyScores)) fail();
+      const historyIds = Object.keys(state.history), otherIds = drawn.filter(id => id !== q?.id);
+      if (historyIds.length !== otherIds.length || historyIds.some(id => !otherIds.includes(id))) fail();
+      for (const [id, item] of Object.entries(state.history)) {
+        const question = byId.get(id);
+        if (!object(item) || !timerOK(item.timer, question.duration * 1000) || item.timer.runningUntil !== null || typeof item.answerVisible !== 'boolean' || !selectionOK(item.selectedOption, question)) fail();
+      }
+      const scoreOK = value => Array.isArray(value) && value.length === 3 && value.every(points => Number.isSafeInteger(points) && points >= 0);
+      for (const [id, values] of Object.entries(state.legacyScores)) if (!drawn.includes(id) || !scoreOK(values) || values.some(points => points > byId.get(id).points)) fail();
+      if (Object.keys(state.questionScores).length !== drawn.length) fail();
+      for (const [id, values] of Object.entries(state.questionScores)) {
+        if (!drawn.includes(id) || !scoreOK(values)) fail();
+        const question = byId.get(id), owner = state.deck.indexOf(id) % 3, legacy = state.legacyScores[id] || [0, 0, 0];
+        if (values.some((points, team) => points > Math.max(legacy[team], team === owner ? question.points : question.points === 2 ? 1 : 0))) fail();
+        if (values[owner] > 0 && values.some((points, team) => team !== owner && points > 0) && values.some((points, team) => points > legacy[team])) fail();
       }
     }
     return state;
   }
-
   function upgrade(state, bank, demo = false, rng = Math.random) {
     validate(state, bank, demo);
-    if (state.version === 1) {
-      if (state.cursor === 0) {
-        Object.assign(state, create(bank, demo, rng));
-      } else {
-        state.version = 2;
-        state.distribution = 'legacy';
-        state.legacyAwards = copy(state.awards);
-      }
+    if (state.version === 1 && state.cursor === 0) Object.assign(state, create(bank, demo, rng));
+    else if (state.version < 3) {
+      const oldVersion = state.version, byId = new Map(bank.map(q => [q.id, q]));
+      state.version = 3;
+      if (oldVersion === 1) state.distribution = 'legacy';
+      state.viewIndex = state.cursor - 1;
+      state.selectedOption = null;
+      state.history = {};
+      state.questionScores = {};
+      state.legacyScores = {};
+      state.deck.slice(0, state.cursor).forEach((id, index) => {
+        const values = [0, 0, 0];
+        for (const team of state.awards[id] || []) values[team] = byId.get(id).points;
+        state.questionScores[id] = values;
+        if (values.some(Boolean)) state.legacyScores[id] = values.slice();
+        if (index !== state.viewIndex) state.history[id] = {timer: emptyTimer(), answerVisible: false, selectedOption: null};
+      });
     }
+    delete state.awards;
+    delete state.legacyAwards;
     return validate(state, bank, demo);
   }
-
   function remaining(state, now = Date.now()) {
     if (!Number.isFinite(now)) throw Error('计时时间不正确。');
     const timer = state.timer;
     return timer.runningUntil === null ? timer.remainingMs : Math.max(0, Math.min(timer.remainingMs, timer.runningUntil - now));
   }
-
-  function draw(data, bank) {
-    const state = data.quiz;
-    if (state.cursor >= state.deck.length) return null;
-    state.cursor++;
-    state.answerVisible = false;
-    const q = current(state, bank);
-    state.timer = {remainingMs: q.duration * 1000, runningUntil: null};
-    data.question = q.prompt;
-    data.points = q.points;
-    data.number = state.cursor;
-    return q;
-  }
-
   function pause(state, now = Date.now()) {
     if (state.timer.runningUntil === null) return false;
     state.timer.remainingMs = remaining(state, now);
     state.timer.runningUntil = null;
     return true;
   }
-
   function toggle(state, now = Date.now()) {
     if (state.timer.runningUntil !== null) return pause(state, now);
     if (state.timer.remainingMs <= 0 || state.answerVisible) return false;
     state.timer.runningUntil = now + state.timer.remainingMs;
     return true;
   }
-
   function expire(state, now = Date.now()) {
     if (state.timer.runningUntil === null || remaining(state, now) > 0) return false;
     state.timer.remainingMs = 0;
     state.timer.runningUntil = null;
     return true;
   }
-
+  function stash(state) {
+    if (state.viewIndex < 0) return;
+    state.history[state.deck[state.viewIndex]] = {timer: copy(state.timer), answerVisible: state.answerVisible, selectedOption: state.selectedOption};
+  }
+  function syncQuestion(data, bank) {
+    const q = current(data.quiz, bank);
+    data.question = q ? q.prompt : '';
+    data.points = q ? q.points : 1;
+    data.number = q ? data.quiz.viewIndex + 1 : 1;
+    return q;
+  }
+  function navigate(data, bank, index, now = Date.now()) {
+    const state = data.quiz;
+    if (!Number.isInteger(index) || index < 0 || index >= state.cursor) throw Error('只能回看已经抽到的题目。');
+    if (index === state.viewIndex) return false;
+    pause(state, now); stash(state);
+    const saved = state.history[state.deck[index]];
+    if (!saved) fail();
+    state.viewIndex = index;
+    state.timer = copy(saved.timer);
+    state.answerVisible = saved.answerVisible;
+    state.selectedOption = saved.selectedOption;
+    delete state.history[state.deck[index]];
+    syncQuestion(data, bank);
+    return true;
+  }
+  function draw(data, bank, now = Date.now()) {
+    const state = data.quiz;
+    if (state.cursor > 0 && state.viewIndex !== state.cursor - 1) throw Error('请先回到最新题，再抽取下一题。');
+    if (state.cursor >= state.deck.length) return null;
+    pause(state, now); stash(state);
+    state.cursor++;
+    state.viewIndex = state.cursor - 1;
+    const q = current(state, bank);
+    state.answerVisible = false;
+    state.selectedOption = null;
+    state.timer = {remainingMs: q.duration * 1000, runningUntil: null};
+    state.questionScores[q.id] = [0, 0, 0];
+    syncQuestion(data, bank);
+    return q;
+  }
   function reveal(state, now = Date.now()) {
     if (state.cursor === 0) return false;
     pause(state, now);
     state.answerVisible = true;
     return true;
   }
-
   function conceal(state) {
     const changed = state.answerVisible;
     state.answerVisible = false;
     return changed;
   }
-
-  function award(data, scores, bank, team, undo = false) {
-    const state = data.quiz, q = current(state, bank);
-    if (!q) throw Error('请先抽取一道题。');
-    if (!Array.isArray(scores) || !Number.isInteger(team) || team < 0 || team >= scores.length || team > 2 || !scores.every(Number.isFinite)) throw Error('队伍分数不正确。');
-    if (!undo && team !== turn(state)) throw Error(`本题由 ${String.fromCharCode(65 + turn(state))} 队作答。`);
-    const awarded = state.awards[q.id] || [];
-    const hasScore = awarded.includes(team);
-    if (undo ? !hasScore : hasScore) return false;
-    const delta = (undo ? -1 : 1) * q.points;
-    const next = scores[team] + delta;
-    if (!Number.isFinite(next)) throw Error('分数超出范围。');
-    scores[team] = next;
-    state.awards[q.id] = undo ? awarded.filter(value => value !== team) : [...awarded, team];
-    data.events.push({question: data.number, questionId: q.id, team, delta});
+  function selectOption(state, bank, index, now = Date.now()) {
+    const q = current(state, bank);
+    if (!Array.isArray(q?.options) || !Number.isInteger(index) || index < 0 || index >= q.options.length) throw Error('请选择一个有效选项。');
+    state.selectedOption = index;
+    pause(state, now);
+    if (correctOption(q) !== null) reveal(state, now);
     return true;
   }
-
-  return Object.freeze({create, validate, upgrade, turn, current, remaining, draw, pause, toggle, expire, reveal, conceal, award, copy});
+  function scoreError(state, bank, team, delta) {
+    const q = current(state, bank);
+    if (!q) return '请先抽取一道题。';
+    if (!Number.isInteger(team) || team < 0 || team > 2 || ![-1, 1, 2].includes(delta)) return '记分操作不正确。';
+    const values = questionScore(state, q.id), owner = turn(state);
+    if (delta < 0) return values[team] > 0 ? null : '本队这道题还没有得分。';
+    const cap = team === owner ? q.points : q.points === 2 ? 1 : 0;
+    if (!cap) return `这道一分题只由 ${String.fromCharCode(65 + owner)} 队得分。`;
+    if (values[team] + delta > cap) return team === owner ? `本队这道题最多得 ${cap} 分。` : '其余队伍答对时，各得 1 分。';
+    if (team === owner && values.some((value, other) => other !== owner && value > 0)) return '请先用 -1 撤回其他队伍的本题得分，再给答题队记分。';
+    if (team !== owner && values[owner] > 0) return '答题队已得分。请先用 -1 撤回答题队的本题得分，再给其余答对队伍记分。';
+    return null;
+  }
+  function adjust(data, scores, bank, team, delta) {
+    if (!Array.isArray(scores) || scores.length !== 3 || !scores.every(Number.isFinite)) throw Error('队伍分数不正确。');
+    const message = scoreError(data.quiz, bank, team, delta);
+    if (message) throw Error(message);
+    const q = current(data.quiz, bank), next = scores[team] + delta;
+    if (!Number.isFinite(next)) throw Error('分数超出范围。');
+    scores[team] = next;
+    data.quiz.questionScores[q.id][team] += delta;
+    data.events.push({question: data.quiz.viewIndex + 1, questionId: q.id, team, delta});
+    return true;
+  }
+  // Older callers may still use award; current buttons always use exact deltas.
+  function award(data, scores, bank, team, undo = false) {
+    const q = current(data.quiz, bank);
+    if (!q) throw Error('请先抽取一道题。');
+    return adjust(data, scores, bank, team, undo ? -1 : team === turn(data.quiz) ? q.points : 1);
+  }
+  return Object.freeze({create, validate, upgrade, turn, current, questionScore, correctOption, remaining, draw, navigate, pause, toggle, expire, reveal, conceal, selectOption, scoreError, adjust, award, copy});
 });
 
 </script>
@@ -1458,7 +1545,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     id: `demo-${i + 1}`, category: '流程演示', title: `演示题 ${i + 1}`,
     prompt: i < 12 ? '这是一道演示选择题。正式题目会在活动当天抽取。' : '这是一道演示解谜题。正式图片与谜面已封存。',
     options: i < 12 ? ['选项一', '选项二', '选项三', '选项四'] : undefined,
-    answer: '演示答案', explanation: '主持人揭晓后，为答对的队伍加分，再抽取下一题。',
+    answer: i < 12 ? 'A · 选项一' : '演示答案', explanation: '主持人揭晓后，按照本题规则记分，再抽取下一题。',
     duration: i < 12 ? 60 : 120, points: i < 12 ? 1 : 2
   }));
   const bank = isDemo => isDemo ? demoBank : root.AfternoonQuizBank;
@@ -1471,83 +1558,91 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     else C.upgrade(data.quiz, bank(isDemo), isDemo);
     return data.quiz;
   }
-
   function validate(data, isDemo = false) {
-    // Saves created before the question bank keep their scores and history.
-    if (data.quiz === undefined) return true;
-    C.upgrade(data.quiz, bank(isDemo), isDemo);
+    if (data.quiz !== undefined) C.upgrade(data.quiz, bank(isDemo), isDemo);
     return true;
   }
-
-  function currentQuestion(data, isDemo = false) {
-    return C.current(ensure(data, isDemo), bank(isDemo));
-  }
-
+  function currentQuestion(data, isDemo = false) {return C.current(ensure(data, isDemo), bank(isDemo));}
   function imageHTML(src, alt, crop, className = '') {
     if (!crop) return `<img class="${esc(className)}" src="${esc(src)}" alt="${esc(alt)}">`;
     const {x, y, width, height, sourceWidth, sourceHeight} = crop;
-    if (![x, y, width, height, sourceWidth, sourceHeight].every(Number.isFinite) ||
-        x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > sourceWidth || y + height > sourceHeight) {
-      return `<img class="${esc(className)}" src="${esc(src)}" alt="${esc(alt)}">`;
-    }
+    if (![x, y, width, height, sourceWidth, sourceHeight].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > sourceWidth || y + height > sourceHeight) return `<img class="${esc(className)}" src="${esc(src)}" alt="${esc(alt)}">`;
     return `<span class="quiz-crop ${esc(className)}" style="--crop-ratio:${width / height};aspect-ratio:${width}/${height}"><img src="${esc(src)}" alt="${esc(alt)}" style="width:${sourceWidth / width * 100}%;left:${-x / width * 100}%;top:${-y / height * 100}%"></span>`;
   }
-
   function turn(stage) {return C.turn(stage.data.quiz);}
-
-  function html(stage, isDemo = false) {
-    const d = stage.data, state = ensure(d, isDemo), q = C.current(state, bank(isDemo));
-    const exhausted = state.cursor === state.deck.length, activeTeam = C.turn(state);
+  function navigate(stage, index, isDemo = false) {
+    ensure(stage.data, isDemo);
+    return C.navigate(stage.data, bank(isDemo), index);
+  }
+  function navigation(state, questions) {
+    if (!state.cursor) return '';
+    return `<nav class="quiz-history-nav" aria-label="回看已抽题目">${btn('quiz-prev','上一题','secondary-button',state.viewIndex<=0)}<label class="field">回看题目<select id="quiz-history-select">${state.deck.slice(0,state.cursor).map((id,index)=>`<option value="${index}"${index===state.viewIndex?' selected':''}>第 ${index+1} 题 · ${label(index%3)} · ${esc(questions.find(q=>q.id===id).title)}</option>`).join('')}</select></label>${btn('quiz-next','下一道已抽题','secondary-button',state.viewIndex>=state.cursor-1)}${state.viewIndex<state.cursor-1?btn('quiz-latest','回到最新题','quiet-button'):''}</nav>`;
+  }
+  function optionsHTML(q, state) {
+    if (!Array.isArray(q.options)) return '';
+    const answer = C.correctOption(q);
+    return `<ol class="quiz-options">${q.options.map((option,i)=>{
+      const selected=state.selectedOption===i,correct=state.answerVisible&&answer===i,wrong=state.answerVisible&&answer!==null&&selected&&answer!==i;
+      return `<li><button type="button" class="quiz-option${selected?' is-selected':''}${correct?' is-correct':''}${wrong?' is-wrong':''}" data-quiz-option="${i}" aria-pressed="${selected}"><span class="quiz-option-letter">${String.fromCharCode(65+i)}</span><span class="quiz-option-text">${esc(option)}</span>${correct?'<strong class="quiz-option-result">✓ 正确答案</strong>':wrong?'<strong class="quiz-option-result">所选答案</strong>':''}</button></li>`;
+    }).join('')}</ol><p class="muted quiz-option-help">${answer===null?'本题答案由主持人现场统计，点击选项仅记录本队选择。':'点击本队选择的选项，立即揭晓正确答案；分数由主持人另行记录。'}</p>`;
+  }
+  function answerHTML(q,state) {
+    if (!state.answerVisible) return '';
+    return `<section id="quiz-answer" class="quiz-answer"><p class="eyebrow">答案揭晓</p><h4>${esc(q.answer||'现场统计后由主持人确认')}</h4>${q.explanation?`<p>${esc(q.explanation)}</p>`:''}${q.answerImage?`<button type="button" id="quiz-answer-image" class="quiz-image-button" aria-label="放大答案图片">${imageHTML(q.answerImage,q.title+'答案说明',q.answerImageCrop)}<span>点击放大答案图</span></button>`:''}${Array.isArray(q.answerImages)?`<div class="quiz-answer-gallery${q.answerImages.length===1?' quiz-single-illustration':''}">${q.answerImages.map((image,i)=>`<button type="button" class="quiz-image-button" data-quiz-answer-index="${i}" aria-label="放大${esc(image.alt||'答案配图')}">${imageHTML(image.src,image.alt||'答案配图',image.crop,'quiz-answer-tile')}<span>${esc(image.alt||'答案配图')}</span></button>`).join('')}</div>`:''}</section>`;
+  }
+  function scoresHTML(stage,state,q,questions,readOnly) {
+    const values=C.questionScore(state,q.id),owner=C.turn(state);
+    if (readOnly) return `<div class="quiz-recorded-scores">${values.map((points,i)=>`<span>${label(i)} · 本题 ${points} 分</span>`).join('')}</div>`;
+    return `<div class="quiz-score-row">${stage.groups.map((_,i)=>`<div class="quiz-team-score ${i===owner?'is-active':'is-waiting'}"><strong>${label(i)}${i===owner?' · 答题队':''}</strong><span class="quiz-question-net">本题 <b>${values[i]}</b> 分</span><div class="quiz-adjust-buttons">${[1,2,-1].map(delta=>{const reason=C.scoreError(state,questions,i,delta);return `<button type="button" class="${delta<0?'quiet-button':'primary-button'}" data-quiz-adjust="${i}" data-delta="${delta}"${reason?' disabled':''}${reason?` title="${esc(reason)}"`:''}>${delta>0?'+':''}${delta}</button>`;}).join('')}</div></div>`).join('')}</div><p class="muted quiz-score-note">按钮修改当前查看题目的分数；-1 每次减回 1 分。回看不会重新抽题，也不会自动重复加分。同分最高的组均获胜。</p>`;
+  }
+  function html(stage, isDemo = false, options = {}) {
+    const readOnly=options.readOnly===true,d=stage.data,state=ensure(d,isDemo),questions=bank(isDemo),q=C.current(state,questions);
+    const exhausted=state.cursor===state.deck.length,owner=C.turn(state),atLatest=state.viewIndex===state.cursor-1;
     let content;
     if (!q) {
-      content = `<div class="quiz-welcome"><div class="quiz-card-mark" aria-hidden="true">?</div><h3>下一道，会是什么？</h3><p>${isDemo ? '这里使用演示题，不展示正式谜面。' : 'A、B、C 队轮流抽题，每次只由当轮队伍作答。'}</p><p class="muted">每队 4 道普通题、2 道解谜题，共 8 分机会。<br>普通题 1 分 / 1 分钟 · 解谜题 2 分 / 2 分钟</p>${btn('quiz-draw', 'A 队随机抽取第一题', 'primary-button')}</div>`;
+      content=`<div class="quiz-welcome"><div class="quiz-card-mark" aria-hidden="true">?</div><h3>${readOnly?'本关还没有抽题记录':'下一道，会是什么？'}</h3><p>${isDemo?'这里使用演示题，不展示正式谜面。':'A、B、C 队轮流抽题，两分题三队都一起思考。'}</p><p class="muted">每队主答 4 道普通题、2 道解谜题。<br>普通题 1 分 / 1 分钟 · 解谜题 2 分 / 2 分钟</p>${readOnly?'':btn('quiz-draw','A 队随机抽取第一题','primary-button')}</div>`;
     } else {
-      const left = C.remaining(state), running = state.timer.runningUntil !== null && left > 0;
-      const awards = state.awards[q.id] || [];
-      const codeClues = q.id === 'puzzle-1' && Array.isArray(q.clues);
-      content = `<div class="quiz-turn-banner"><span class="eyebrow">本题作答队伍</span><strong id="quiz-active-team">${label(activeTeam)}</strong><span>只有本队可以作答、得分</span></div><div class="quiz-meta-row"><div class="quiz-meta"><span class="badge">${esc(q.category)}</span><span class="quiz-value">${q.points} 分 · ${q.duration / 60} 分钟</span></div><span class="muted" id="quiz-progress">已抽 ${state.cursor} / ${state.deck.length}</span></div>
-        <div class="quiz-layout${q.image ? ' quiz-with-image' : ''}"><div class="quiz-content"><h3 id="quiz-question-title">${esc(q.title)}</h3><p id="quiz-question-prompt">${esc(q.prompt)}</p>
-        ${q.options ? `<ol class="quiz-options">${q.options.map((option, i) => `<li><span>${String.fromCharCode(65 + i)}</span><p>${esc(option)}</p></li>`).join('')}</ol>` : ''}
-        ${codeClues ? `<table class="quiz-code-clues"><thead><tr><th scope="col">尝试密码</th><th scope="col">线索</th></tr></thead><tbody>${q.clues.map(([digits, hint]) => `<tr><td><span>${esc(digits)}</span></td><td>${esc(hint)}</td></tr>`).join('')}</tbody></table>${q.image ? btn('quiz-image', '查看题图', 'quiet-button quiz-original-image') : ''}` : q.image ? `<button type="button" id="quiz-image" class="quiz-image-button" aria-label="放大题目图片">${imageHTML(q.image,q.title+'题目图片',q.imageCrop,'quiz-question-image')}<span>点击放大题图</span></button>` : ''}</div>
-        <aside class="quiz-controls"><div class="quiz-clock"><span class="eyebrow">本题倒计时</span><div id="quiz-timer-value" class="timer-display${left <= 10000 ? ' is-urgent' : ''}" aria-live="off">${clock(left)}</div><p id="quiz-timer-status" class="muted">${state.answerVisible ? '答案已揭晓' : left <= 0 ? '时间到，请本队亮答案' : running ? '计时中' : left === q.duration * 1000 ? '准备好后开始计时' : '已暂停'}</p></div>
-        ${btn('quiz-timer-toggle', running ? '暂停计时' : '开始 / 继续', 'primary-button', left <= 0 || state.answerVisible)}
-        ${state.answerVisible ? btn('quiz-hide', '收起答案') : btn('quiz-reveal', '揭晓答案')}
-        ${btn('quiz-draw', exhausted ? '本场题库已抽完' : `轮到 ${label(state.cursor % 3)}，随机抽题`, 'secondary-button', exhausted)}</aside></div>
-        ${state.answerVisible ? `<section id="quiz-answer" class="quiz-answer"><p class="eyebrow">答案揭晓</p><h4>${esc(q.answer || '现场统计后由主持人确认')}</h4>${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}${q.answerImage ? `<button type="button" id="quiz-answer-image" class="quiz-image-button" aria-label="放大答案图片">${imageHTML(q.answerImage,q.title+'答案说明',q.answerImageCrop)}<span>点击放大答案图</span></button>` : ''}${Array.isArray(q.answerImages) ? `<div class="quiz-answer-gallery${q.answerImages.length===1?' quiz-single-illustration':''}">${q.answerImages.map((image,i)=>`<button type="button" class="quiz-image-button" data-quiz-answer-index="${i}" aria-label="放大${esc(image.alt||'答案配图')}">${imageHTML(image.src,image.alt||'答案配图',image.crop,'quiz-answer-tile')}<span>${esc(image.alt||'答案配图')}</span></button>`).join('')}</div>` : ''}</section>` : ''}
-        <div class="quiz-score-row">${stage.groups.map((_, i) => `<div class="quiz-team-score ${i===activeTeam?'is-active':'is-waiting'}"><strong>${label(i)}${i===activeTeam?' · 本题':''}</strong><button type="button" class="primary-button" data-quiz-award="${i}"${awards.includes(i)||i!==activeTeam ? ' disabled' : ''}>${awards.includes(i) ? `已记 +${q.points}` : i!==activeTeam ? '等待轮次' : `答对 +${q.points}`}</button><button type="button" class="quiet-button" data-quiz-undo="${i}"${awards.includes(i) ? '' : ' disabled'}>撤回</button></div>`).join('')}</div>
-        <p class="muted quiz-score-note">A → B → C 轮流作答，主持人只为当轮队伍记分。${exhausted ? '18 道已全部抽完，可以结束本关。' : '抽取下一题时轮到下一队。'}同分最高的组均获胜。</p>`;
+      const left=C.remaining(state),running=state.timer.runningUntil!==null&&left>0,codeClues=q.id==='puzzle-1'&&Array.isArray(q.clues);
+      content=`${navigation(state,questions)}<div class="quiz-turn-banner"><span class="eyebrow">${atLatest?'本题答题队伍':'回看题目 · 原答题队伍'}</span><strong id="quiz-active-team">${label(owner)}</strong><span>${q.points===2?'两分题 · 三队一起思考':'一分题 · 本队作答'}</span></div><div class="quiz-meta-row"><div class="quiz-meta"><span class="badge">${esc(q.category)}</span><span class="quiz-value">${q.points} 分 · ${q.duration/60} 分钟</span></div><span class="muted" id="quiz-progress">当前第 ${state.viewIndex+1} 题 · 已抽 ${state.cursor} / ${state.deck.length}</span></div>
+      <div class="quiz-layout${q.image?' quiz-with-image':''}"><div class="quiz-content"><h3 id="quiz-question-title">${esc(q.title)}</h3><p id="quiz-question-prompt">${esc(q.prompt)}</p>${optionsHTML(q,state)}
+      ${codeClues?`<table class="quiz-code-clues"><thead><tr><th scope="col">尝试密码</th><th scope="col">线索</th></tr></thead><tbody>${q.clues.map(([digits,hint])=>`<tr><td><span>${esc(digits)}</span></td><td>${esc(hint)}</td></tr>`).join('')}</tbody></table>${q.image?btn('quiz-image','查看题图','quiet-button quiz-original-image'):''}`:q.image?`<button type="button" id="quiz-image" class="quiz-image-button" aria-label="放大题目图片">${imageHTML(q.image,q.title+'题目图片',q.imageCrop,'quiz-question-image')}<span>点击放大题图</span></button>`:''}</div>
+      <aside class="quiz-controls"><div class="quiz-clock"><span class="eyebrow">${readOnly?'本题剩余时间':'本题倒计时'}</span><div id="quiz-timer-value" class="timer-display${left<=10000?' is-urgent':''}" aria-live="off">${clock(left)}</div><p id="quiz-timer-status" class="muted">${state.answerVisible?'答案已揭晓':left<=0?'时间到，请亮答案':running?'计时中':left===q.duration*1000?'准备好后开始计时':'已暂停'}</p></div>
+      ${readOnly?'':btn('quiz-timer-toggle',running?'暂停计时':'开始 / 继续','primary-button',left<=0||state.answerVisible)}
+      ${state.answerVisible?btn('quiz-hide','收起答案'):btn('quiz-reveal','揭晓答案')}
+      ${readOnly?'':btn('quiz-draw',exhausted?'本场题库已抽完':atLatest?`轮到 ${label(state.cursor%3)}，抽取新题`:'回到最新题后可抽新题','secondary-button',exhausted||!atLatest)}</aside></div>
+      ${q.points===2?'<div class="quiz-hard-rules"><strong>两分题计分</strong><p>答题队答对：本队 +2，其他队 0。<br>答题队答错：其他答对的队各 +1，本队 0。<br>三队都答错：答题队获得安慰分 +1。</p></div>':''}
+      ${answerHTML(q,state)}${scoresHTML(stage,state,q,questions,readOnly)}`;
     }
-    const history = d.events.slice(-6).reverse();
-    return `<div class="quiz-stage">${state.distribution==='legacy'?'<p class="private-note quiz-legacy-note">这场已开始，保留原抽题顺序和得分。重新开场后，每队会分到 4 道普通题和 2 道解谜题。</p>':''}${content}${history.length ? `<details class="quiz-history"><summary>最近记分</summary>${history.map(e => `<p>第 ${esc(e.question)} 题 · ${label(e.team)} ${e.delta >= 0 ? '+' : ''}${e.delta} 分</p>`).join('')}</details>` : ''}</div>`;
+    const history=d.events.slice(-6).reverse();
+    return `<div class="quiz-stage${readOnly?' quiz-readonly':''}">${state.distribution==='legacy'?'<p class="private-note quiz-legacy-note">这场已开始，保留原抽题顺序和得分。重新开场后，每队会分到 4 道普通题和 2 道解谜题。</p>':''}${content}${history.length?`<details class="quiz-history"><summary>最近记分</summary>${history.map(e=>`<p>第 ${esc(e.question)} 题 · ${label(e.team)} ${e.delta>=0?'+':''}${e.delta} 分</p>`).join('')}</details>`:''}</div>`;
   }
-
-  function action(stage, button, isDemo = false) {
-    const d = stage.data, state = ensure(d, isDemo), id = button.id;
-    if (id === 'quiz-draw') C.draw(d, bank(isDemo));
-    else if (id === 'quiz-timer-toggle') C.toggle(state);
-    else if (id === 'quiz-reveal') C.reveal(state);
-    else if (id === 'quiz-hide') C.conceal(state);
-    else if (button.dataset.quizAward !== undefined) C.award(d, stage.scores, bank(isDemo), Number(button.dataset.quizAward));
-    else if (button.dataset.quizUndo !== undefined) C.award(d, stage.scores, bank(isDemo), Number(button.dataset.quizUndo), true);
+  function action(stage, button, isDemo = false, options = {}) {
+    const d=stage.data,state=ensure(d,isDemo),id=button.id,readOnly=options.readOnly===true;
+    if (id==='quiz-prev') {if(state.viewIndex<=0)return false;C.navigate(d,bank(isDemo),state.viewIndex-1);}
+    else if (id==='quiz-next') {if(state.viewIndex>=state.cursor-1)return false;C.navigate(d,bank(isDemo),state.viewIndex+1);}
+    else if (id==='quiz-latest') {if(!state.cursor)return false;C.navigate(d,bank(isDemo),state.cursor-1);}
+    else if (id==='quiz-history-select') C.navigate(d,bank(isDemo),Number(button.value));
+    else if (id==='quiz-reveal') C.reveal(state);
+    else if (id==='quiz-hide') C.conceal(state);
+    else if (button.dataset.quizOption!==undefined) C.selectOption(state,bank(isDemo),Number(button.dataset.quizOption));
+    else if (readOnly) return false;
+    else if (id==='quiz-draw') C.draw(d,bank(isDemo));
+    else if (id==='quiz-timer-toggle') C.toggle(state);
+    else if (button.dataset.quizAdjust!==undefined) C.adjust(d,stage.scores,bank(isDemo),Number(button.dataset.quizAdjust),Number(button.dataset.delta));
     else return false;
     return true;
   }
-
   function tick(stage) {
     if (!stage.data.quiz) return false;
-    const state = stage.data.quiz, ms = C.remaining(state);
-    const value = document.getElementById('quiz-timer-value');
-    if (value) {value.textContent = clock(ms); value.classList.toggle('is-urgent', ms <= 10000);}
-    const zoom = document.getElementById('quiz-zoom-timer');
-    if (zoom) zoom.textContent = clock(ms);
+    const state=stage.data.quiz,ms=C.remaining(state),value=document.getElementById('quiz-timer-value');
+    if(value){value.textContent=clock(ms);value.classList.toggle('is-urgent',ms<=10000);}
+    const zoom=document.getElementById('quiz-zoom-timer');if(zoom)zoom.textContent=clock(ms);
     return C.expire(state);
   }
-
-  function pause(stage) {return stage.data.quiz ? C.pause(stage.data.quiz) : false;}
-  function conceal(stage) {return stage.data.quiz ? C.conceal(stage.data.quiz) : false;}
-
-  root.AfternoonQuiz = Object.freeze({ensure, validate, html, action, tick, pause, conceal, currentQuestion, turn, imageHTML});
-})(typeof globalThis !== 'undefined' ? globalThis : this);
+  function pause(stage) {return stage.data.quiz?C.pause(stage.data.quiz):false;}
+  function conceal(stage) {return stage.data.quiz?C.conceal(stage.data.quiz):false;}
+  root.AfternoonQuiz=Object.freeze({ensure,validate,html,action,tick,pause,conceal,currentQuestion,turn,imageHTML,navigate});
+})(typeof globalThis!=='undefined'?globalThis:this);
 
 </script>
 <script>
@@ -1638,6 +1733,339 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
 </script>
 <script>
+(function (root, factory) {
+  "use strict";
+
+  const api = factory();
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  } else {
+    root.NumberGame = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  "use strict";
+
+  const RULES = Object.freeze([
+    {
+      id: "demo",
+      label: "教学例题",
+      title: "数位和相乘",
+      points: 0,
+      description: "分别将两个数的十位与个位相加，再把得到的两个和相乘。输入均为 10–99 的整数。",
+      example: "12 & 29 = 33，因为 (1 + 2) × (2 + 9) = 33。",
+    },
+    {
+      id: "r1",
+      label: "第1题",
+      title: "和与绝对差拼接",
+      points: 10,
+      description: "先求两数之和，再求两数之差的绝对值，将两个结果按此顺序直接拼接；差为 0 时也保留这个 0，不补其他前导零。输入均为 10–99 的整数。",
+      example: "23 & 15 = 388，因为和是 38、绝对差是 8，拼接得到 388。",
+    },
+    {
+      id: "r2",
+      label: "第2题",
+      title: "最简分数拼接",
+      points: 15,
+      description: "把第一个数作分子、第二个数作分母，约分为最简分数；分母为 1 时只输出整数，否则将分子和分母按此顺序直接拼接，不补前导零。两个数的输入顺序有意义；输入均为 10–99 的整数。",
+      example: "18 & 24 = 34，因为 18/24 约分为 3/4；24 & 12 = 2，因为 24/12 = 2，整数不再拼接分母 1。",
+    },
+    {
+      id: "r3",
+      label: "第3题",
+      title: "数位重排求差",
+      points: 20,
+      description: "把两个数的四个数位放在一起，重复数字全部保留，分别按从大到小、从小到大排列成两个数，用前者减去后者。升序排列的前导 0 按数值处理，只做一次重排求差。输入均为 10–99 的整数。",
+      example: "23 & 41 = 3087，因为 4321 − 1234 = 3087。",
+    },
+    {
+      id: "r4",
+      label: "第4题",
+      title: "区间内数字 1 计数",
+      points: 25,
+      description: "从较小的数到较大的数，包含两个端点，统计所有整数的通常十进制写法中数字 1 出现的总次数；例如 11 中的两个 1 分别计数。两数相等时只统计这个数一次。输入均为 10–99 的整数。",
+      example: "10 & 21 = 12，因为 10–19 共出现 11 个数字 1，21 再贡献 1 个。",
+    },
+    {
+      id: "r5",
+      label: "第5题",
+      title: "乘积中的封闭圈",
+      points: 30,
+      description: "先将两数相乘，再统计乘积各位数字中的封闭圈：0、6、9 各算 1 个，8 算 2 个，其他数字（包括 4）均算 0 个。输入均为 10–99 的整数。",
+      example: "25 & 32 = 4，因为乘积是 800，封闭圈总数为 2 + 1 + 1 = 4。",
+    },
+  ].map(function (rule) { return Object.freeze(rule); }));
+
+  const ruleIds = new Set(RULES.map(function (rule) { return rule.id; }));
+  const circles = Object.freeze([1, 0, 0, 0, 0, 0, 1, 0, 2, 1]);
+
+  function validateId(id) {
+    if (!ruleIds.has(id)) {
+      throw new RangeError("未知题目：" + String(id));
+    }
+  }
+
+  function validateInput(value) {
+    if (!Number.isInteger(value) || value < 10 || value > 99) {
+      throw new RangeError("输入必须是 10–99 的整数。");
+    }
+  }
+
+  function gcd(a, b) {
+    while (b !== 0) {
+      const remainder = a % b;
+      a = b;
+      b = remainder;
+    }
+    return a;
+  }
+
+  function solve(id, a, b) {
+    validateId(id);
+    validateInput(a);
+    validateInput(b);
+
+    switch (id) {
+      case "demo":
+        return String((Math.floor(a / 10) + a % 10) * (Math.floor(b / 10) + b % 10));
+      case "r1":
+        return String(a + b) + String(Math.abs(a - b));
+      case "r2": {
+        const divisor = gcd(a, b);
+        const numerator = a / divisor, denominator = b / divisor;
+        return denominator === 1 ? String(numerator) : String(numerator) + String(denominator);
+      }
+      case "r3": {
+        const ascendingDigits = (String(a) + String(b)).split("").sort();
+        const low = Number(ascendingDigits.join(""));
+        const high = Number(ascendingDigits.slice().reverse().join(""));
+        return String(high - low);
+      }
+      case "r4": {
+        let count = 0;
+        for (let value = Math.min(a, b); value <= Math.max(a, b); value += 1) {
+          if (Math.floor(value / 10) === 1) count += 1;
+          if (value % 10 === 1) count += 1;
+        }
+        return String(count);
+      }
+      case "r5": {
+        let count = 0;
+        for (const digit of String(a * b)) {
+          count += circles[Number(digit)];
+        }
+        return String(count);
+      }
+    }
+  }
+
+  function pairKey(id, a, b) {
+    validateId(id);
+    validateInput(a);
+    validateInput(b);
+    if (id !== "r2" && a > b) {
+      return id + ":" + b + ":" + a;
+    }
+    return id + ":" + a + ":" + b;
+  }
+
+  // Keep answers as strings so normalization never loses integer precision.
+  function normalizeAnswer(raw) {
+    if (typeof raw === "number") {
+      return Number.isSafeInteger(raw) && raw >= 0 ? String(raw) : null;
+    }
+    if (typeof raw !== "string") return null;
+    const answer = raw.trim();
+    if (!/^[0-9]+$/.test(answer)) return null;
+    return answer.replace(/^0+(?=[0-9])/, "");
+  }
+
+  // Accept a Set or another iterable of keys, without mutating the caller's data.
+  function pickUnseen(id, seenKeys = [], rng = Math.random) {
+    validateId(id);
+    if (seenKeys == null || typeof seenKeys === "string" || typeof seenKeys[Symbol.iterator] !== "function") {
+      throw new TypeError("已使用题目必须是键值数组或集合。");
+    }
+    if (typeof rng !== "function") {
+      throw new TypeError("随机数来源必须是函数。");
+    }
+
+    const seen = new Set(seenKeys);
+    const candidates = [];
+    for (let a = 10; a <= 99; a += 1) {
+      for (let b = id === "r2" ? 10 : a; b <= 99; b += 1) {
+        const key = id + ":" + a + ":" + b;
+        if (!seen.has(key)) candidates.push({ a: a, b: b, key: key });
+      }
+    }
+    if (candidates.length === 0) return null;
+
+    const random = rng();
+    if (typeof random !== "number" || !Number.isFinite(random) || random < 0 || random >= 1) {
+      throw new RangeError("随机数必须在 0（含）到 1（不含）之间。");
+    }
+    return candidates[Math.floor(random * candidates.length)];
+  }
+
+  return Object.freeze({
+    RULES: RULES,
+    solve: solve,
+    pairKey: pairKey,
+    normalizeAnswer: normalizeAnswer,
+    pickUnseen: pickUnseen,
+  });
+});
+
+</script>
+<script>
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.AfternoonRecap = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const roles = {harmony:'调和派',purity:'纯化派',oracle:'占卜师'};
+  const potions = {A:'解药',P:'毒药',E:'空瓶'};
+  const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const slot = value => value === 0 ? '左瓶' : value === 1 ? '右瓶' : '未记录的药瓶';
+  const potion = value => `<span class="recap-potion recap-potion-${['A','P','E'].includes(value)?value.toLowerCase():'unknown'}">${potions[value] || '未记录'}</span>`;
+  function hand(pair) {
+    return Array.isArray(pair) && pair.length === 2 ? `<span class="recap-hand"><span>左 ${potion(pair[0])}</span><span>右 ${potion(pair[1])}</span></span>` : '<span class="muted">未记录</span>';
+  }
+
+  function html(night, options = {}) {
+    const state = night && night.witch;
+    if (!state || state.status !== 'finished' || !Array.isArray(state.players) || !Array.isArray(state.rounds)) {
+      return '<div class="empty-state recap-locked">收官完成后开放全场复盘。</div>';
+    }
+    const people = new Map(state.players.map(p => [p.id,p]));
+    const name = id => people.has(id) ? esc(people.get(id).name) : '未记录的玩家';
+    const mixed = state.result && Number.isInteger(state.result.mixedCount) ? state.result.mixedCount : state.players.filter(p => Array.isArray(p.potions) && p.potions.includes('A') && p.potions.includes('P')).length;
+    const rounds = state.rounds;
+    const count = rounds.reduce((total,r) => total+(r.visits || []).filter(v => v.completed).length,0);
+    const oracle = state.players.find(p => p.role === 'oracle');
+    const prediction = state.prediction && Number.isInteger(state.prediction.value) ? state.prediction.value : null;
+    const predictionText = prediction === null ? '没有留下预言' : `预测 ${prediction} 人 · ${prediction === mixed ? '命中' : '未命中'}`;
+
+    function inspection(visit) {
+      if (!visit.inspection) return `<p class="recap-inspection">查看：${visit.inspectionSkipped ? '放弃本次查看' : '未记录查看'}</p>`;
+      const seen = visit.inspection;
+      return `<div class="recap-inspection"><h5>当时查看</h5><div class="recap-observed">${[seen.p1,seen.p2].map((id,i) => `<div class="recap-observation"><strong>${name(id)}</strong>${hand(seen.hands && seen.hands[i])}</div>`).join('')}</div></div>`;
+    }
+
+    function exchange(visit) {
+      if (visit.swapStatus === 'swapped' && visit.swap) {
+        const swap = visit.swap;
+        const whole = swap.kind === 'whole';
+        const action = whole ? `${name(swap.p1)}与${name(swap.p2)}整组互换` : `${name(swap.p1)}的${slot(swap.s1)} ↔ ${name(swap.p2)}的${slot(swap.s2)}`;
+        return `<div class="recap-swap" data-swap-kind="${whole?'whole':'single'}"><h5>${whole?'整组交换':'单瓶交换'} · ${action}</h5><div class="recap-table-scroll"><table class="recap-swap-table"><thead><tr><th scope="col">玩家</th><th scope="col">交换前</th><th scope="col">交换后</th></tr></thead><tbody>${[swap.p1,swap.p2].map((id,i) => `<tr><th scope="row">${name(id)}</th><td>${hand(swap.before && swap.before[i])}</td><td>${hand(swap.after && swap.after[i])}</td></tr>`).join('')}</tbody></table></div></div>`;
+      }
+      const labels = {passed:'主动不交换',blocked:'选中双空瓶，本次失去交换资格',unavailable:'本关无交换权',pending:'未完成交换决定'};
+      return `<p class="recap-swap" data-swap-status="${esc(visit.swapStatus)}">交换：${labels[visit.swapStatus] || '未记录'}</p>`;
+    }
+
+    function visitHTML(visit, index, round) {
+      const winner = (round.winnerIds || []).includes(visit.actor);
+      let prophecy = '';
+      if (visit.predictionStatus === 'locked') prophecy = `<p class="recap-prediction">收官预言：${state.prediction && state.prediction.roundId === round.id ? `${esc(state.prediction.value)} 人各持一解一毒` : '已封存，数值未记录'}</p>`;
+      else if (visit.predictionStatus === 'skipped') prophecy = '<p class="recap-prediction">收官预言：已放弃</p>';
+      else if (visit.predictionStatus === 'pending') prophecy = '<p class="recap-prediction">收官预言：尚未完成</p>';
+      return `<article class="recap-visit" data-recap-actor="${esc(visit.actor)}"><header><span class="recap-entry-number">${String(index+1).padStart(2,'0')}</span><h4>${name(visit.actor)}</h4><span class="badge">${winner?'关卡赢家':'关卡未胜'} · ${visit.completed?'已完成':'未完成'}</span></header>${inspection(visit)}${exchange(visit)}${prophecy}</article>`;
+    }
+
+    return `<div class="afternoon-recap"><div class="recap-intro"><p class="eyebrow">${options.isDemo?'DEMO · THE AFTERNOON REPLAY':'THE AFTERNOON REPLAY'}</p><h3>这一下午，发生了什么？</h3><p>${rounds.length} 轮密谈 · ${count} 次已完成行动 · 最终 ${mixed} 人各持一解一毒</p></div><section class="recap-final"><h4>每个人最后的两瓶药</h4><div class="recap-table-scroll"><table id="recap-final-potions"><thead><tr><th scope="col">来客</th><th scope="col">身份</th><th scope="col">左瓶</th><th scope="col">右瓶</th></tr></thead><tbody>${state.players.map(p => `<tr class="recap-player" data-recap-player="${esc(p.id)}"><th scope="row">${esc(p.name)}</th><td>${roles[p.role] || '未记录'}</td><td>${potion(p.potions && p.potions[0])}</td><td>${potion(p.potions && p.potions[1])}</td></tr>`).join('')}</tbody></table></div><p id="recap-oracle-summary">占卜师 ${oracle?name(oracle.id):'未记录'}：${predictionText}。最终混合人数为 ${mixed} 人。</p></section><div class="recap-rounds">${rounds.map((round,ri) => `<details class="recap-round" data-recap-round="${esc(round.id)}"${ri===0?' open':''}><summary><span>第 ${esc(round.number)} 关 · ${esc(round.title)}</span><small>${round.isFinal?'收官密谈 · ':''}${(round.visits || []).filter(v=>v.completed).length} / ${(round.visits || []).length} 人完成</small></summary><div class="recap-round-body"><p class="recap-round-winners">关卡赢家：${(round.winnerIds || []).length ? round.winnerIds.map(name).join('、') : '无'}</p><p class="recap-round-order">入场顺序：${(round.order || []).map(name).join(' → ')}</p>${(round.visits || []).map((visit,index) => visitHTML(visit,index,round)).join('')}</div></details>`).join('')}</div></div>`;
+  }
+  return Object.freeze({html});
+});
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const copy=value=>JSON.parse(JSON.stringify(value));
+  function create(options){
+    const $=id=>document.getElementById(id),Q=root.AfternoonQuiz;
+    let chosen=null,index=-1;
+    const demo=()=>typeof options.isDemo==='function'?options.isDemo():!!options.isDemo;
+    const allowed=()=>typeof options.canOpen==='function'&&options.canOpen();
+    const title=i=>{const m=typeof options.meta==='function'?options.meta(i):options.meta&&options.meta[i];return typeof m==='string'?m:m&&m.title||`第 ${i+1} 关`;};
+    function attempt(fn){try{return fn();}catch(error){if(options.toast)options.toast(error.message||'这条记录暂时无法打开。');}}
+    function close(){['review-image-dialog','recap-dialog','review-dialog'].forEach(id=>options.hide(id));chosen=null;index=-1;}
+    function person(id){return options.getNight().roster.find(p=>p.id===id);}
+    const name=id=>esc(person(id)?.name||'未记录的玩家');
+    const signed=value=>Number(value)>=0?'+'+value:String(value);
+
+    function scores(stage){
+      const groups=stage.groups||[];
+      return `<section class="postgame-scoreboard"><h3>这关的成绩</h3><div class="postgame-teams">${groups.map((ids,i)=>`<article><strong>${stage.id==='flip'?ids.map(name).join('、'):`${String.fromCharCode(65+i)} 队`}</strong><b>${esc(stage.id==='flip'?stage.data.totals[ids[0]]:stage.scores[i])} 分</b>${stage.id==='flip'?'':`<p>${ids.map(name).join('、')}</p>`}</article>`).join('')}</div><p class="postgame-winners">本关赢家：${stage.winners.length?stage.winners.map(name).join('、'):'没有赢家'}</p></section>`;
+    }
+    function numbers(stage){
+      if(demo())return '<div class="empty-state postgame-sealed">朋友演示继续封存正式数字题。</div>';
+      const state=stage.data.state;
+      const labels={pending:'等待作答',correct:'数字正确，尚未确认思路',wrong:'数字答案未通过',abandoned:'放弃验证',solved:'规则通过，完整破解','rule-rejected':'数字正确，思路未通过'};
+      return `<div class="postgame-number-rules">${(root.NumberGame?.RULES||[]).map(rule=>{const round=state?.rounds?.[rule.id],history=round?.history||[];return `<details class="postgame-number-rule"><summary>${esc(rule.label)} · ${esc(rule.title)}<small>${history.length} 条记录${round?.winner?` · ${esc(round.winner)} 队破解`:''}</small></summary><div class="postgame-rule-body"><p>${esc(rule.description)}</p><p class="muted">${esc(rule.example)}</p>${history.length?`<ol class="postgame-number-history">${history.map(entry=>{let expected=null;try{expected=root.NumberGame.solve(rule.id,entry.a,entry.b);}catch(_){}return `<li><strong>${esc(entry.team)} 队 · ${entry.kind==='verify'?'验证':'提问'}</strong><p>${esc(entry.a)} &amp; ${esc(entry.b)} = ${esc(expected===null?'未记录':expected)}</p>${entry.kind==='verify'?`<p class="muted">当时作答：${entry.answer==null?'未提交':esc(entry.answer)} · ${esc(labels[entry.outcome]||'结果未记录')}</p>`:''}</li>`;}).join('')}</ol>`:'<p class="empty-state">这道题没有保存的提问或验证记录。</p>'}</div></details>`;}).join('')}</div>`;
+    }
+    function flip(stage){
+      const rounds=stage.data.rounds||[];
+      return `<div class="postgame-flip-rounds"><h3>逐轮记分</h3>${rounds.length?rounds.map((r,i)=>`<details class="postgame-flip-round"><summary>${esc(r.label||`第 ${i+1} 轮`)}</summary><div class="recap-table-scroll"><table class="postgame-table"><thead><tr><th>玩家</th><th>本轮之前</th><th>本轮增减</th><th>本轮之后</th></tr></thead><tbody>${options.getNight().roster.map(p=>{const before=r.before?.[p.id],delta=r.delta?.[p.id];const after=Number.isFinite(before)&&Number.isFinite(delta)?before+delta:null;return `<tr><th>${name(p.id)}</th><td>${before===undefined?'未记录':esc(before)}</td><td>${delta===undefined?'未记录':esc(signed(delta))}</td><td>${after===null?'未记录':esc(after)}</td></tr>`;}).join('')}</tbody></table></div></details>`).join(''):'<p class="empty-state">本关没有逐轮记分记录。</p>'}</div>`;
+    }
+    function timed(stage){
+      const d=stage.data;
+      let h='<p class="private-note">这关没有完整题目记录，可以回看成绩与最后保留的内容。</p>';
+      if(stage.id==='words'&&Array.isArray(d.pair))h+=`<section class="postgame-last-prompt"><h3>最后保留的声母</h3><p>${d.pair.map(s=>esc(String(s).toUpperCase())).join(' · ')}</p><small>答案词写在现场题板上，网页未保存答案。</small></section>`;
+      if(typeof d.text==='string'&&d.text.trim())h+=`<section class="postgame-last-prompt"><h3>最后保留的输入</h3><p>${esc(d.text)}</p></section>`;
+      return h;
+    }
+    function render(){
+      if(!chosen)return;
+      let content=chosen.id==='numbers'?numbers(chosen):chosen.id==='quiz'?Q.html(chosen,demo(),{readOnly:true}):chosen.id==='flip'?flip(chosen):timed(chosen);
+      $('review-title').textContent=title(index)+' · 回看';
+      $('review-body').innerHTML=`<div class="postgame-review"><p class="postgame-frozen">本场成绩已封存；可以回看题目，也可以重新试玩。</p>${scores(chosen)}${content}</div>`;
+    }
+    function open(value){return attempt(()=>{
+      if(!allowed())return options.toast&&options.toast('等颁奖结束后，再一起回看这一下午。');
+      const night=options.getNight(),i=Number(value);
+      if(!Number.isInteger(i)||!night?.stages?.[i])throw Error('请选择有效的游戏关卡。');
+      close();index=i;chosen=copy(night.stages[i]);
+      if(chosen.id==='quiz'){Q.ensure(chosen.data,demo());Q.pause(chosen);}
+      render();options.show('review-dialog');
+    });}
+    function recap(){return attempt(()=>{
+      if(!allowed())return options.toast&&options.toast('等颁奖结束后，再一起复盘。');
+      close();$('recap-body').innerHTML=root.AfternoonRecap.html(options.getNight(),{isDemo:demo()});options.show('recap-dialog');
+    });}
+    function zoom(button){
+      const gallery=button.dataset.quizAnswerIndex,id=button.id,isAnswer=id==='quiz-answer-image'||gallery!==undefined;
+      const q=Q.currentQuestion(chosen.data,demo());if(!q||(isAnswer&&!chosen.data.quiz.answerVisible))return;
+      const item=gallery!==undefined?q.answerImages?.[Number(gallery)]:null;
+      if(gallery!==undefined&&(!Number.isInteger(Number(gallery))||!item))return;
+      const src=item?.src||(isAnswer?q.answerImage:q.image),crop=item?.crop||(isAnswer?q.answerImageCrop:q.imageCrop),alt=item?.alt||q.title+(isAnswer?'答案图':'题目图');
+      if(!src)return;
+      $('review-image-body').innerHTML=`<p class="postgame-image-title">${esc(alt)}</p>${Q.imageHTML(src,alt,crop,'quiz-zoom-image')}`;
+      options.show('review-image-dialog');
+    }
+    $('review-body').addEventListener('click',event=>attempt(()=>{
+      const b=event.target.closest('button');if(!b||!chosen||chosen.id!=='quiz'||!allowed())return;
+      if(['quiz-image','quiz-answer-image'].includes(b.id)||b.dataset.quizAnswerIndex!==undefined)return zoom(b);
+      if(Q.action(chosen,b,demo(),{readOnly:true}))render();
+    }));
+    $('review-body').addEventListener('change',event=>attempt(()=>{
+      if(event.target.id==='quiz-history-select'&&chosen?.id==='quiz'&&allowed()){Q.navigate(chosen,Number(event.target.value),demo());render();}
+    }));
+    $('review-back-final').addEventListener('click',close);
+    $('review-start-practice').addEventListener('click',()=>attempt(()=>{if(!allowed()||index<0)return;const selected=index;close();options.startPractice(selected);}));
+    $('review-dialog').addEventListener('close',()=>{if(!$('review-dialog').open){$('review-body').replaceChildren();chosen=null;index=-1;}});
+    $('recap-dialog').addEventListener('close',()=>{if(!$('recap-dialog').open)$('recap-body').replaceChildren();});
+    $('review-image-dialog').addEventListener('close',()=>{if(!$('review-image-dialog').open)$('review-image-body').replaceChildren();});
+    return Object.freeze({open,recap,close});
+  }
+  root.AfternoonPostgame=Object.freeze({create});
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
 (() => {
   'use strict';
   const G=window.AfternoonGames,W=window.WitchGame,Q=window.AfternoonQuiz,R=window.AfternoonRoster;
@@ -1645,7 +2073,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   const HOST_PREVIEW=params.get('host')==='1';
   const DEMO=!HOST_PREVIEW&&params.get('demo')==='1';
   const REHEARSAL=DEMO||HOST_PREVIEW;
-  const CHILD_REVISION='cf5d0dd1bcd0';
+  const CHILD_REVISION='0a991901026f';
   const KEY=HOST_PREVIEW?'christmas-afternoon-host-v1':DEMO?'christmas-afternoon-demo-v1':'christmas-afternoon-v1',ROSTER='christmas-witch-roster-v1';
   const $=id=>document.getElementById(id);
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1653,11 +2081,11 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   const META=[
     {id:'numbers',title:'数字黑箱',sub:'两支队伍，寻找数字背后的规则',sizes:[3,4]},
     {id:'idioms',title:'打字猜成语',sub:'每组 3 分钟，打字的人不能出现成语里的字',sizes:[2,2,3]},
-    {id:'quiz',title:'问答挑战',sub:'A、B、C 队轮流抽题，只有当轮队伍作答和得分',sizes:[2,2,3]},
+    {id:'quiz',title:'问答挑战',sub:'三队轮流主答，两分题其他队也可作答；主持人按结果记分',sizes:[2,2,3]},
     {id:'flip',title:'Flip 7',sub:'With a Vengeance · Brutal Mode · 线下发牌，线上计分',sizes:null},
     {id:'words',title:'尾词造句',sub:'每组 3 分钟，用一句通顺的话留下最后的词',sizes:[2,2,3]}
   ];
-  let names=Array.from({length:7},(_,i)=>`玩家${i+1}`),night=null,rolling=null,draftGroups=null,confirmAction=null,toastHandle,frameKey='',storageOK=true,corruptSave=false;
+  let names=Array.from({length:7},(_,i)=>`玩家${i+1}`),night=null,rolling=null,draftGroups=null,confirmAction=null,toastHandle,frameKey='',storageOK=true,corruptSave=false,practiceOrigin=null;
   function validNames(a){return R.validNames(a);}
   function restore(raw){
     const n=typeof raw==='string'?JSON.parse(raw):clone(raw),bad=()=>{throw Error('无法读取本场进度');};
@@ -1688,6 +2116,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   try{const r=JSON.parse(localStorage.getItem(ROSTER));if(validNames(r)){sharedNames=r;names=r;}const raw=localStorage.getItem(KEY);if(raw){try{night=restore(raw);names=night.roster.map(x=>x.name);}catch(_){corruptSave=true;}}}catch(_){storageOK=false;}
   if(night&&sharedNames){const repaired=R.repair(night,sharedNames);if(repaired.changed){night=repaired.night;names=night.roster.map(p=>p.name);persistCurrentRoster();}}
   function readRosterLink(renderNow=false){
+    if(practiceOrigin)exitPractice();
     const incoming=R.parseURL(location.href);if(!incoming.present)return false;
     history.replaceState(null,'',incoming.cleanURL);
     if(!validNames(incoming.names)){if(renderNow)toast('名单链接不完整，请在主持工具里修改七人姓名。');return false;}
@@ -1705,7 +2134,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   const teamName=i=>`${String.fromCharCode(65+i)} 队`;
   const teamMembers=(s,i)=>s.groups[i].map(id=>person(id).name).join('、');
   const button=(id,label,style='secondary-button',disabled=false)=>`<button type="button" id="${id}" class="${style}" ${disabled?'disabled':''}>${label}</button>`;
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(night));if(!REHEARSAL)localStorage.setItem(ROSTER,JSON.stringify(names));storageOK=true;corruptSave=false;}catch(_){storageOK=false;}if($('save-status'))$('save-status').textContent=storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';}
+  function save(){if(practiceOrigin){if($('save-status'))$('save-status').textContent='本次试玩不改动本场记录';return;}try{localStorage.setItem(KEY,JSON.stringify(night));if(!REHEARSAL)localStorage.setItem(ROSTER,JSON.stringify(names));storageOK=true;corruptSave=false;}catch(_){storageOK=false;}if($('save-status'))$('save-status').textContent=storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';}
   function change(){save();render();}
   function toast(text){clearTimeout(toastHandle);$('toast').textContent=text;$('toast').hidden=false;toastHandle=setTimeout(()=>$('toast').hidden=true,4000);}
   function attempt(fn){try{fn();}catch(e){toast(e.message||'操作未完成');}}
@@ -1713,7 +2142,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function hide(id){const d=$(id);if(!d.hasAttribute('open'))return;if(typeof d.close==='function')d.close();else{d.removeAttribute('open');d.dispatchEvent(new Event('close'));}}
   function ask(title,text,fn,label='确认'){$('confirm-title').textContent=title;$('confirm-copy').textContent=text;$('confirm-action').textContent=label;confirmAction=fn;show('confirm-dialog');}
   function concealChild(){if(night&&$('game-frame').contentWindow)$('game-frame').contentWindow.postMessage({type:'afternoon:conceal',token:night.id},location.protocol==='file:'?'*':location.origin);}
-  function curtain(){concealQuiz();concealChild();finale.conceal();['host-tools-dialog','edit-names-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
+  function curtain(){concealQuiz();concealChild();finale.conceal();postgame.close();['host-tools-dialog','edit-names-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
   function concealQuiz(){if(night?.phase==='game'&&meta().id==='quiz'){Q.conceal(stage());save();$('game-controls').innerHTML=quizHTML(stage());hide('question-dialog');}}
   function freshGame(m){if(m.id==='flip')return{totals:Object.fromEntries(W.IDS.map(id=>[id,0])),draft:Object.fromEntries(W.IDS.map(id=>[id,0])),rounds:[]};if(m.id==='quiz'){const d={question:'',points:1,number:1,events:[]};Q.ensure(d,DEMO);return d;}if(m.id==='numbers')return{state:null,complete:false};return{teamIndex:0,timers:Array.from({length:3},()=>({remainingMs:180000,runningUntil:null})),done:[false,false,false],text:'',pair:null,locked:false};}
   function createNight(roster){const id=globalThis.crypto?.randomUUID?.()||`night-${Date.now()}-${Math.random().toString(36).slice(2)}`;return{version:1,id,roster:roster.map((name,i)=>({id:`p${i+1}`,name})),witch:W.createGame(roster),stageIndex:0,phase:'briefing',demoOracleOutcome:'lose',stages:META.map(m=>({id:m.id,groups:null,status:'pending',scores:[],winners:[],data:freshGame(m)})),extra:null};}
@@ -1721,7 +2150,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function sendInit(){if(!night)return;const kind=$('game-frame').dataset.kind;const packet={type:'afternoon:init',token:night.id,state:kind==='witch'?night.witch:stage().data.state,teams:{A:'A 队',B:'B 队'}};$('game-frame').contentWindow.postMessage(packet,location.protocol==='file:'?'*':location.origin);}
   function ensureFrame(kind){const key=`${night.id}:${night.stageIndex}:${kind}:${night.phase}`;if(frameKey===key)return;frameKey=key;$('game-frame').dataset.kind=kind;const url=new URL(kind==='numbers'?'number.html':'witch.html',location.href);url.searchParams.set('hub','1');url.searchParams.set('v',CHILD_REVISION);url.searchParams.set('session',night.id);url.searchParams.set('stage',String(night.stageIndex));$('game-frame').src=url.href;}
   function renderGroup(groups){$('group-slots').innerHTML=(groups||[]).map((ids,i)=>`<article class="group-team"><p class="eyebrow">${meta().id==='flip'?`席位 ${i+1}`:teamName(i)}</p><div class="member-list">${ids.map(id=>`<span>${esc(person(id).name)}</span>`).join('')}</div></article>`).join('');}
-  function groupsForStage(){const ids=night.roster.map(x=>x.id);return meta().sizes?G.makeTeams(ids,meta().sizes):G.shuffle(ids).map(id=>[id]);}
+  function groupsForStage(){const ids=night.roster.map(x=>x.id);return meta().sizes?G.makeTeams(ids,meta().sizes):ids.map(id=>[id]);}
   function teamSummary(s){return s.groups.map((ids,i)=>`<article class="team-summary ${(s.id==='quiz'?Q.turn(s):s.data.teamIndex)===i?'is-active':''}"><div><strong>${meta().id==='flip'?esc(person(ids[0]).name):teamName(i)}</strong><span class="score-pill">${meta().id==='flip'?s.data.totals[ids[0]]:s.scores[i]} 分</span></div><p class="member-list">${esc(ids.map(id=>person(id).name).join('、'))}</p></article>`).join('');}
   function clockText(ms){const sec=Math.ceil(ms/1000);return `${Math.floor(sec/60).toString().padStart(2,'0')}:${(sec%60).toString().padStart(2,'0')}`;}
   function timedHTML(s){const d=s.data,i=d.teamIndex,t=d.timers[i],left=G.timerRemaining(t,Date.now()),running=t.runningUntil!==null&&left>0,done=d.done[i];const options=s.groups.map((_,j)=>`<option value="${j}" ${i===j?'selected':''}>${teamName(j)}${d.done[j]?' · 已完成':''}</option>`).join('');let h=`<div class="timer-row"><label class="field">本次挑战<select id="active-team">${options}</select></label><div id="timer-value" class="timer-display ${left<=10000?'is-urgent':''}" aria-live="off">${clockText(left)}</div><div class="action-row">${button('timer-toggle',running?'暂停':'开始 / 继续','primary-button',done)}${button('team-done','结束本组','secondary-button',done)}</div></div>`;
@@ -1731,37 +2160,59 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   function quizHTML(s){Q.ensure(s.data,DEMO);return Q.html(s,DEMO);}
   function cleanFlipDraft(draft){return Object.values(draft).every(v=>String(v).trim()!==''&&Number.isSafeInteger(Number(v))&&Number(v)===0);}
   function flipHTML(s){const d=s.data;return `<div class="action-row"><span class="badge">第 ${d.rounds.length+1} 轮 · 允许负分</span>${button('flip-rules-open','玩法速查','quiet-button')}</div><p class="private-note">线下完成整轮后，填写每个人本轮的正负得分，再统一结算。「本轮 0」只清除本轮输入；累计归零是单独的主持修正。</p><div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>玩家</th><th>累计</th><th>本轮增减</th><th>操作</th></tr></thead><tbody>${s.groups.map(([id])=>`<tr><td>${esc(person(id).name)}</td><td>${d.totals[id]}</td><td><input type="number" inputmode="text" step="1" data-flip-delta="${id}" value="${d.draft[id]}" aria-label="${esc(person(id).name)}本轮增减"></td><td><button type="button" class="quiet-button" data-flip-zero="${id}">本轮 0</button><button type="button" class="quiet-button" data-flip-clear="${id}">累计归零</button></td></tr>`).join('')}</tbody></table></div><div class="action-row">${button('flip-commit','结算整轮','primary-button')}${button('flip-undo','撤回上一轮','secondary-button',!d.rounds.length)}</div><div class="round-history">${d.rounds.slice(-4).reverse().map((r,i)=>`<p>${esc(r.label||`第 ${d.rounds.length-i} 轮`)} · ${night.roster.map(p=>`${esc(p.name)} ${r.delta[p.id]>=0?'+':''}${r.delta[p.id]}`).join(' / ')}</p>`).join('')}</div>`;}
+  function enterFlipDirectly(){
+    if(!night||night.phase!=='group'||meta().id!=='flip')return;
+    clearInterval(rolling);rolling=null;draftGroups=null;
+    const s=stage();s.groups=night.roster.map(p=>[p.id]);s.scores=s.groups.map(()=>0);s.status='playing';night.phase='game';save();
+  }
   function render(){
-    renderDemoControls();if(!night||night.phase!=='final')finale.conceal();
+    enterFlipDirectly();renderDemoControls();if(!night||night.phase!=='final')finale.conceal();
     $('roster-open').textContent=night?(HOST_PREVIEW?'重新预览':DEMO?'重新演示':'重新开场'):'编辑名单';$('host-tools-open').disabled=!night;
-    $('save-status').textContent=corruptSave?'旧进度无法读取，请确认后重新开场。':storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';
-    $('stage-nav').innerHTML=META.map((m,i)=>`<button class="stage-step ${night&&i===night.stageIndex?'is-active':''} ${night?.stages[i].status==='complete'?'is-complete':''}" data-stage="${i}" ${!night||i>night.stageIndex?'disabled':''}><span class="step-number">${i+1}</span><span class="step-name">${m.title}</span><span class="step-status">${night?.stages[i].status==='complete'?'已完成':night&&i===night.stageIndex?'当前':'待开启'}</span></button>`).join('');
+    $('save-status').textContent=practiceOrigin?'本次试玩不改动本场记录':corruptSave?'旧进度无法读取，请确认后重新开场。':storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';
+    $('stage-nav').innerHTML=META.map((m,i)=>`<button class="stage-step ${night&&i===night.stageIndex?'is-active':''} ${night?.stages[i].status==='complete'?'is-complete':''}" data-stage="${i}" ${!night||practiceOrigin||i>night.stageIndex?'disabled':''}><span class="step-number">${i+1}</span><span class="step-name">${m.title}</span><span class="step-status">${night?.stages[i].status==='complete'?'已完成':night&&i===night.stageIndex?'当前':'待开启'}</span></button>`).join('');
     if(!night){selectViews('setup-view');$('status-title').textContent='五个大关，一场平安夜';$('status-copy').textContent='先确认七人名单，再分配秘密身份。所有关卡与密谈会自动衔接。';$('phase-badge').textContent='准备开场';$('name-fields').innerHTML=names.map((n,i)=>`<label class="field">来客 ${i+1}<input name="person-${i}" maxlength="20" value="${esc(n)}" autocomplete="off" required></label>`).join('');return;}
     const s=stage(),m=meta();
-    $('phase-badge').textContent={briefing:'确认身份',group:'滚动分组',game:'游戏进行中',whisper:'女巫密谈',final:'夜宴揭晓'}[night.phase];
+    $('phase-badge').textContent=practiceOrigin?'关卡试玩':{briefing:'确认身份',group:'滚动分组',game:'游戏进行中',whisper:'女巫密谈',final:'夜宴揭晓'}[night.phase];
     $('status-title').textContent=night.phase==='final'?'平安夜，结局揭晓':night.phase==='briefing'?'先与七位来客分别见面':`第 ${night.stageIndex+1} 关 · ${m.title}`;
-    $('status-copy').textContent=night.phase==='briefing'?'每个人只查看身份。自己的药瓶也须占用正式查验名额。':night.phase==='whisper'?'赢家和入场顺序已经带入。按名单逐个密谈，完成七位后继续。':night.phase==='final'?'所有关卡与最后一次密谈已完成。':m.sub;
+    $('status-copy').textContent=night.phase==='briefing'?'首次认身份时可以查看自己的两瓶药。之后每关仍只查验选定的两个人。':night.phase==='whisper'?'赢家和入场顺序已经带入。按名单逐个密谈，完成七位后继续。':night.phase==='final'?'所有关卡与最后一次密谈已完成。':m.sub;
     if(night.phase==='group'){selectViews('group-view');$('group-title').textContent=m.id==='flip'?'随机排个人战席位':`本关分组 · ${m.sizes.join(' / ')} 人`;$('shuffle-start').disabled=!!rolling;$('shuffle-stop').disabled=!rolling;$('group-confirm').disabled=!!rolling||!s.groups;renderGroup(draftGroups||s.groups||[]);return;}
-    if(['briefing','whisper'].includes(night.phase)){selectViews('embed-view');ensureFrame('witch');$('embedded-finish').hidden=true;$('embed-note').textContent=night.phase==='briefing'?'逐一确认身份后，由主持人开始第一关。':'密谈完成按钮会推进到下一位；暂时收起不会跳过行动。';const r=W.currentRound(night.witch);$('next-stage').disabled=night.phase==='whisper'&&r?.status!=='completed';$('next-stage').textContent=night.phase==='briefing'?'身份已确认，开始第一关':night.stageIndex===4?'所有人到齐，揭晓结局':'七人密谈结束，进入下一关';return;}
+    if(['briefing','whisper'].includes(night.phase)){selectViews('embed-view');ensureFrame('witch');$('embedded-finish').hidden=true;$('embed-note').textContent=night.phase==='briefing'?'逐一确认身份和初始药瓶后，由主持人开始第一关。':'密谈完成按钮会推进到下一位；暂时收起不会跳过行动。';const r=W.currentRound(night.witch);$('next-stage').disabled=night.phase==='whisper'&&r?.status!=='completed';$('next-stage').textContent=night.phase==='briefing'?'身份已确认，开始第一关':night.stageIndex===4?'所有人到齐，揭晓结局':'七人密谈结束，进入下一关';return;}
     if(night.phase==='game'&&m.id==='numbers'&&DEMO){selectViews('demo-puzzle-view');$('demo-number-teams').innerHTML=teamSummary(s);return;}
     if(night.phase==='game'&&m.id==='numbers'){selectViews('embed-view');ensureFrame('numbers');$('embed-note').textContent=s.groups.map((_,i)=>`${teamName(i)}：${teamMembers(s,i)}`).join('　｜　');$('embedded-finish').hidden=true;return;}
-    if(night.phase==='game'){selectViews('play-view');$('game-heading').textContent=m.title;$('game-description').textContent=m.sub;$('team-board').innerHTML=teamSummary(s);$('game-controls').innerHTML=m.id==='quiz'?quizHTML(s):m.id==='flip'?flipHTML(s):timedHTML(s);$('finish-game').textContent=m.id==='flip'?'游戏完成，前三名进入赢家组':'本关结束，进入密谈';$('finish-game').disabled=m.id==='flip'?(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft)):['idioms','words'].includes(m.id)?!s.data.done.every(Boolean):false;return;}
+    if(night.phase==='game'){selectViews('play-view');$('game-heading').textContent=m.title;$('game-description').textContent=m.sub;$('team-board').classList.toggle('flip-teams',m.id==='flip');$('team-board').innerHTML=teamSummary(s);$('game-controls').innerHTML=m.id==='quiz'?quizHTML(s):m.id==='flip'?flipHTML(s):timedHTML(s);$('finish-game').textContent=m.id==='flip'?'游戏完成，前三名进入赢家组':'本关结束，进入密谈';$('finish-game').disabled=m.id==='flip'?(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft)):['idioms','words'].includes(m.id)?!s.data.done.every(Boolean):false;if(practiceOrigin){$('finish-game').textContent='结束试玩，返回结局';$('finish-game').disabled=false;}return;}
     if(night.phase==='final'){selectViews('final-view');finale.render();}
   }
   function pauseTimer(){if(night?.phase==='game'&&meta().id==='quiz'){Q.pause(stage());return;}if(!night||night.phase!=='game'||!['idioms','words'].includes(meta().id))return;const d=stage().data,t=d.timers[d.teamIndex];if(t.runningUntil!==null){t.remainingMs=G.timerRemaining(t,Date.now());t.runningUntil=null;}}
-  function beginWhisper(winners){if(night.phase!=='game'||stage().status==='whisper')return;pauseTimer();const s=stage();s.winners=[...new Set(winners)];s.status='whisper';night.witch=W.startRound(night.witch,{title:meta().title,winnerIds:s.winners,isFinal:night.stageIndex===4});night.phase='whisper';concealChild();change();}
-  function endMinigame(){const s=stage(),m=meta();if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
+  function beginWhisper(winners){if(practiceOrigin)return;if(night.phase!=='game'||stage().status==='whisper')return;pauseTimer();const s=stage();s.winners=[...new Set(winners)];s.status='whisper';night.witch=W.startRound(night.witch,{title:meta().title,winnerIds:s.winners,isFinal:night.stageIndex===4});night.phase='whisper';concealChild();change();}
+  function endMinigame(){if(practiceOrigin){exitPractice();return;}const s=stage(),m=meta();if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
   function candidates(){const ids=night.roster.map(x=>x.id);const entries=night.witch.rounds.flatMap(r=>r.visits);const values=ids.map(id=>entries.filter(v=>v.actor===id&&v.inspection&&[v.inspection.p1,v.inspection.p2].includes(id)).length);const limit=Math.min(...values);return ids.filter((_,i)=>values[i]===limit);}
   function exportNight(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),mode:HOST_PREVIEW?'host-preview':DEMO?'demo':'live',game:night},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=HOST_PREVIEW?'平安夜主持预览存档.json':DEMO?'平安夜演示存档.json':'平安夜主持存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('edit-names-open','修改七人姓名','primary-button')}${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${META[i].title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
   function rules(){$('flip-rules-body').innerHTML='<p>轮流选择继续翻牌或停牌；通常翻到重复数字会爆掉。有人集齐七张不同数字牌，或全员停牌／爆掉，本轮结束。</p><p>结算先合计数字，遇 ÷2 先除二向下取整，再处理减分。Brutal Mode 允许本轮负分、向已爆掉者打出修正牌；Flip 7 奖励可选自己加 15，或另一人减 15。</p><p>停牌后仍可能受行动牌影响。特殊牌与连锁效果以规则书为准。</p><p><strong>本活动：</strong>整轮结算后至少一人达到 200 才结束，取总分前三名；与第三名同分者全部算赢家。</p><p><a href="https://gamers-hq.de/media/pdf/fd/17/0a/26_FLIP_7_VENGEANCE_RULES_C.pdf" target="_blank" rel="noopener noreferrer">查看 With a Vengeance 规则书（PDF）</a></p>';show('flip-rules-dialog');}
 
   const finale=window.AfternoonFinale.create({container:$('finale-stage'),getNight:()=>night,save,candidates,toast,isDemo:()=>DEMO});
+  function canReview(){return !practiceOrigin&&night?.phase==='final'&&night.witch.status==='finished'&&(night.finale?.step==='celebration'||night.finale?.wheel?.status==='finished');}
+  function startPractice(index){
+    if(!canReview()||!Number.isInteger(index)||index<0||index>=META.length)return;
+    postgame.close();hide('question-dialog');concealChild();practiceOrigin=night;night=clone(practiceOrigin);
+    night.id=`practice-${globalThis.crypto?.randomUUID?.()||Date.now()}`;night.phase='game';night.stageIndex=index;
+    const s=stage();s.data=freshGame(meta());s.groups=meta().id==='flip'?night.roster.map(p=>[p.id]):s.groups||groupsForStage();s.scores=s.groups.map(()=>0);s.status='playing';s.winners=[];
+    if(s.id==='words')s.data.pair=G.randomInitialPair();frameKey='';draftGroups=null;render();window.scrollTo({top:0,behavior:'auto'});
+  }
+  function exitPractice(){
+    if(!practiceOrigin)return;pauseTimer();concealChild();postgame.close();hide('question-dialog');hide('host-tools-dialog');hide('edit-names-dialog');hide('flip-rules-dialog');
+    night=practiceOrigin;practiceOrigin=null;names=night.roster.map(p=>p.name);frameKey='';draftGroups=null;render();
+  }
+  const postgame=window.AfternoonPostgame.create({getNight:()=>night,canOpen:canReview,meta:META,isDemo:()=>DEMO,show,hide,startPractice,toast});
+  $('practice-exit').addEventListener('click',exitPractice);
+  $('finale-stage').addEventListener('click',e=>attempt(()=>{if(e.target.closest('#recap-open'))postgame.recap();const b=e.target.closest('[data-review-stage]');if(b)postgame.open(Number(b.dataset.reviewStage));}));
+
   function renderDemoControls(){
+    $('practice-toolbar').hidden=!practiceOrigin;if(practiceOrigin)$('practice-title').textContent=meta().title+' · 单独试玩';['demo-toggle','host-preview-toggle','roster-open'].forEach(id=>$(id).disabled=!!practiceOrigin);
     $('demo-toggle').textContent=DEMO?'返回正式场次':'朋友演示';
     $('host-preview-toggle').hidden=DEMO;
     $('host-preview-toggle').textContent=HOST_PREVIEW?'返回正式场次':'主持人预览';
-    $('demo-toolbar').hidden=!REHEARSAL;
+    $('demo-toolbar').hidden=!REHEARSAL||!!practiceOrigin;
     $('demo-toolbar').setAttribute('aria-label',HOST_PREVIEW?'主持人预览控制':'演示控制');
     $('preview-heading').textContent=HOST_PREVIEW?'HOST · 全知可跳过':'DEMO · 流程演示';
     $('preview-copy').textContent=HOST_PREVIEW?'可以查看真实题目与收尾规则，预览进度单独保存。':'正式谜题已封存，演示进度单独保存。';
@@ -1802,7 +2253,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     if(night.stageIndex===4){night.witch=W.finishGame(night.witch);night.phase='final';}else{night.stageIndex++;night.phase='group';draftGroups=null;}
   }
   function demoStep(){
-    if(!REHEARSAL||!night)return;pauseTimer();hide('question-dialog');concealChild();clearInterval(rolling);rolling=null;$('group-slots').classList.remove('is-rolling');
+    if(!REHEARSAL||!night||practiceOrigin)return;pauseTimer();hide('question-dialog');concealChild();clearInterval(rolling);rolling=null;$('group-slots').classList.remove('is-rolling');
     if(night.phase==='briefing')night.phase='group';else if(night.phase==='group')prepareDemoGame();else if(night.phase==='game')finishDemoGame();else if(night.phase==='whisper')finishDemoVisits();
   }
   function switchMode(target){if(night){pauseTimer();save();}concealChild();const u=new URL(location.href);u.searchParams.delete('demo');u.searchParams.delete('host');if(target)u.searchParams.set(target,'1');location.assign(u.href);}
@@ -1811,7 +2262,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   $('demo-outcome').addEventListener('change',e=>{if(REHEARSAL&&night&&!night.witch.prediction){night.demoOracleOutcome=e.target.value;save();}});
   $('demo-winner').addEventListener('change',e=>{if(REHEARSAL&&night){stage().data.demoWinner=e.target.value;save();}});
   $('demo-advance').addEventListener('click',()=>attempt(()=>{demoStep();change();}));
-  $('demo-number-next').addEventListener('click',()=>attempt(()=>{demoStep();change();}));
+  $('demo-number-next').addEventListener('click',()=>attempt(()=>{if(practiceOrigin){exitPractice();return;}demoStep();change();}));
   $('demo-finale').addEventListener('click',()=>attempt(()=>{if(!REHEARSAL||!night)return;for(let step=0;night.phase!=='final'&&step<20;step++)demoStep();change();}));
 
   $('setup-form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);const roster=Array.from({length:7},(_,i)=>String(form.get(`person-${i}`)||'').trim());if(!validNames(roster))return toast('请填写七个不同的名字。');const fn=()=>{names=roster;night=createNight(roster);frameKey='';change();};if(corruptSave)ask('重新开场？','无法读取的旧进度会被新场次覆盖。',fn);else attempt(fn);});
@@ -1821,8 +2272,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   $('group-confirm').addEventListener('click',()=>attempt(()=>{const s=stage();if(rolling||!s.groups)return;s.scores=s.groups.map(()=>0);s.status='playing';if(meta().id==='words')s.data.pair=G.randomInitialPair();night.phase='game';draftGroups=null;change();}));
   $('next-stage').addEventListener('click',()=>attempt(()=>{if(night.phase==='briefing'){night.phase='group';concealChild();change();return;}const r=W.currentRound(night.witch);if(r?.status!=='completed')throw Error('请先完成七位来客的密谈。');if(night.stageIndex===4){ask('揭晓全场结局？','最后一轮密谈已经结束，即将公开女巫胜负。',()=>{night.witch=W.finishGame(night.witch);stage().status='complete';night.phase='final';concealChild();change();},'揭晓结局');}else{stage().status='complete';night.stageIndex++;night.phase='group';draftGroups=null;concealChild();change();}}));
   $('finish-game').addEventListener('click',()=>attempt(endMinigame));
-  $('game-controls').addEventListener('input',e=>{if(!night||night.phase!=='game')return;const d=stage().data;if(e.target.id==='typing-input')d.text=e.target.value;if(e.target.dataset.flipDelta){d.draft[e.target.dataset.flipDelta]=e.target.value;const valid=Object.values(d.draft).every(v=>String(v).trim()!==''&&Number.isSafeInteger(Number(v)));$('flip-commit').disabled=!valid;$('finish-game').disabled=true;}save();});
-  $('game-controls').addEventListener('change',e=>{if(e.target.id==='active-team'){pauseTimer();stage().data.teamIndex=Number(e.target.value);stage().data.text='';stage().data.locked=false;if(meta().id==='words')stage().data.pair=G.randomInitialPair(stage().data.pair);change();}});
+  $('game-controls').addEventListener('input',e=>{if(!night||night.phase!=='game')return;const d=stage().data;if(e.target.id==='typing-input')d.text=e.target.value;if(e.target.dataset.flipDelta){d.draft[e.target.dataset.flipDelta]=e.target.value;const valid=Object.values(d.draft).every(v=>String(v).trim()!==''&&Number.isSafeInteger(Number(v)));$('flip-commit').disabled=!valid;$('finish-game').disabled=!practiceOrigin;}save();});
+  $('game-controls').addEventListener('change',e=>{if(e.target.id==='quiz-history-select'&&night?.phase==='game'&&meta().id==='quiz'){attempt(()=>{Q.navigate(stage(),Number(e.target.value),DEMO);change();});return;}if(e.target.id==='active-team'){pauseTimer();stage().data.teamIndex=Number(e.target.value);stage().data.text='';stage().data.locked=false;if(meta().id==='words')stage().data.pair=G.randomInitialPair(stage().data.pair);change();}});
   $('game-controls').addEventListener('click',e=>attempt(()=>{const b=e.target.closest('button');if(!b)return;const s=stage(),d=s.data,id=b.id;
     if(s.id==='quiz'){
       const gallery=b.dataset.quizAnswerIndex;
@@ -1857,14 +2308,14 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
   window.addEventListener('hashchange',()=>attempt(()=>readRosterLink(true)));
   $('host-tools-dialog').addEventListener('close',()=>$('host-tools-body').replaceChildren());
   $('question-dialog').addEventListener('close',()=>{$('question-body').replaceChildren();$('question-dialog').classList.remove('quiz-image-dialog');});
-  $('stage-nav').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b||!night||Number(b.dataset.stage)>=night.stageIndex)return;const i=Number(b.dataset.stage),s=night.stages[i];$('question-title').textContent=META[i].title+' · 本关成绩';$('question-body').innerHTML='<div class="round-history">'+s.groups.map((ids,j)=>'<p><strong>'+esc(ids.map(id=>person(id).name).join('、'))+'</strong> · '+(s.id==='flip'?s.data.totals[ids[0]]:s.scores[j])+' 分</p>').join('')+'</div><p>获胜者：'+s.winners.map(id=>esc(person(id).name)).join('、')+'</p>';show('question-dialog');});
+  $('stage-nav').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b||!night||practiceOrigin)return;if(canReview()){postgame.open(Number(b.dataset.stage));return;}if(Number(b.dataset.stage)>=night.stageIndex)return;const i=Number(b.dataset.stage),s=night.stages[i];$('question-title').textContent=META[i].title+' · 本关成绩';$('question-body').innerHTML='<div class="round-history">'+s.groups.map((ids,j)=>'<p><strong>'+esc(ids.map(id=>person(id).name).join('、'))+'</strong> · '+(s.id==='flip'?s.data.totals[ids[0]]:s.scores[j])+' 分</p>').join('')+'</div><p>获胜者：'+s.winners.map(id=>esc(person(id).name)).join('、')+'</p>';show('question-dialog');});
   $('veil-button').addEventListener('click',curtain);$('curtain-close').addEventListener('click',()=>hide('curtain-dialog'));$('curtain-dialog').addEventListener('close',()=>{if(night?.phase==='final')finale.render();});
   $('confirm-action').addEventListener('click',()=>{const fn=confirmAction;confirmAction=null;hide('confirm-dialog');if(fn)attempt(fn);});$('confirm-cancel').addEventListener('click',()=>{confirmAction=null;hide('confirm-dialog');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)hide(b.dataset.close);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){concealQuiz();concealChild();hide('host-tools-dialog');hide('edit-names-dialog');finale.conceal();}else if(night?.phase==='final')finale.render();});
-  window.addEventListener('message',e=>{if(!night||e.source!==$('game-frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='afternoon:ready'){sendInit();return;}if(d.type!=='afternoon:state'||d.token!==night.id)return;attempt(()=>{if(d.kind==='witch'&&['briefing','whisper'].includes(night.phase)){const next=W.restore(d.state);if(next.rounds.length!==night.witch.rounds.length||W.currentRound(next)?.id!==W.currentRound(night.witch)?.id)return;next.players.forEach(p=>{p.name=person(p.id).name;});night.witch=next;save();render();}else if(d.kind==='numbers'&&!DEMO&&night.phase==='game'&&meta().id==='numbers'){stage().data.state=clone(d.state);stage().data.complete=d.complete===true;stage().scores=[d.scores.A,d.scores.B];save();if(d.complete===true){const indices=d.winnerTeams.map(t=>t==='A'?0:1);beginWhisper(indices.flatMap(i=>stage().groups[i]));}}});});
+  window.addEventListener('message',e=>{if(!night||e.source!==$('game-frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='afternoon:ready'){sendInit();return;}if(d.type!=='afternoon:state'||d.token!==night.id)return;attempt(()=>{if(d.kind==='witch'&&['briefing','whisper'].includes(night.phase)){const next=W.restore(d.state);if(next.rounds.length!==night.witch.rounds.length||W.currentRound(next)?.id!==W.currentRound(night.witch)?.id)return;next.players.forEach(p=>{p.name=person(p.id).name;});night.witch=next;save();render();}else if(d.kind==='numbers'&&!DEMO&&night.phase==='game'&&meta().id==='numbers'){stage().data.state=clone(d.state);stage().data.complete=d.complete===true;stage().scores=[d.scores.A,d.scores.B];save();if(d.complete===true&&!practiceOrigin){const indices=d.winnerTeams.map(t=>t==='A'?0:1);beginWhisper(indices.flatMap(i=>stage().groups[i]));}}});});
   setInterval(()=>{if(night?.phase==='game'&&meta().id==='quiz'){if(Q.tick(stage())){change();toast('本题时间到，请主持人确认答案后记分。');}return;}if(!night||night.phase!=='game'||!['idioms','words'].includes(meta().id))return;const d=stage().data,t=d.timers[d.teamIndex];if(t.runningUntil===null)return;const ms=G.timerRemaining(t,Date.now());const el=$('timer-value');if(el){el.textContent=clockText(ms);el.classList.toggle('is-urgent',ms<=10000);}if(ms===0){t.remainingMs=0;t.runningUntil=null;d.done[d.teamIndex]=true;change();toast('本组时间到。');}},200);
-  window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{night=e.newValue?restore(e.newValue):null;clearInterval(rolling);rolling=null;draftGroups=null;frameKey='';concealChild();render();curtain();}catch(_){toast('另一窗口的进度无法读取，当前画面已保留。');}});
+  window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{practiceOrigin=null;postgame.close();night=e.newValue?restore(e.newValue):null;clearInterval(rolling);rolling=null;draftGroups=null;frameKey='';concealChild();render();curtain();}catch(_){toast('另一窗口的进度无法读取，当前画面已保留。');}});
   render();$('runtime-notice').hidden=true;
 })();
 

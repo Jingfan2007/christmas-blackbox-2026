@@ -121,7 +121,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     <div class="help-step"><span>03</span><div><h3>赢家换药，输家留下线索</h3><p>普通身份的赢家查看后，可以让选中的两人各交换一瓶，立即生效；也可以放弃。若查看到一对空瓶，本关失去换药机会。输家只查看，不换药。</p></div></div>
     <div class="help-step"><span>04</span><div><h3>占卜师拥有另一种交换</h3><p>占卜师赢得小游戏时，可以将两位玩家的两瓶药整组互换，或选择放弃。身份跟随玩家，药瓶随交换移动。</p></div></div>
     <div class="help-step"><span>05</span><div><h3>自己的行动之后，封存预言</h3><p>主持人须在公布顺序前选定最后一关。占卜师在最后一关完成自己的行动后，预测最终有 0、2、4、6 中的多少人一解一毒。猜中独立获胜，获胜阵营照常结算。</p></div></div>
-    <p class="dialog-note">可以口头交流、试探或保留秘密。密谈默认只展示身份；药瓶仅通过本关两人查验或自己的历史记录查看。本关行动须依次进行，关闭密谈页不会推进顺序，完成本次行动后再请下一位。</p>
+    <p class="dialog-note">可以口头交流、试探或保留秘密。开场确认身份时可以看到自己的两瓶初始药。正式关卡开始后，药瓶通过本关两人查验或自己的历史记录查看。本关行动须依次进行，关闭密谈页不会推进顺序，完成本次行动后再请下一位。</p>
   </div><button class="primary-button wide" data-close="help-dialog">明白了，开始夜宴</button></dialog>
 
   <dialog id="curtain-dialog" class="curtain-dialog" aria-labelledby="curtain-title"><div class="curtain-content"><div class="curtain-moon" aria-hidden="true"><span></span><i>✦</i></div><p class="eyebrow">THE ROOM IS KEEPING A SECRET</p><h2 id="curtain-title">请下一位来客入席</h2><p>上一段密谈，已经留在月光里。</p><button class="secondary-button" id="curtain-close">回到主控台</button><span class="curtain-date">CHRISTMAS EVE · 12 / 24</span></div></dialog>
@@ -671,7 +671,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
       $('round-badge').textContent = '平安夜揭晓';
     } else {
       $('status-title').textContent = open ? `请 ${player(v.actor).name} 进入密谈室` : r ? '七位来客，本关密谈已完成' : '身份已分配，邀请来客确认';
-      $('status-copy').textContent = open ? `第 ${r.number} 关 · ${r.title}。按公布顺序进房，换药当场生效。` : r?.isFinal ? '所有人已完成收官密谈，可以一起揭晓最终结果。' : r ? '下一关结束后，选出赢家并生成新的入场顺序。' : '先逐一确认自己的身份。药瓶须在本关选定两位玩家后查看，包含自己也占一个名额。';
+      $('status-copy').textContent = open ? `第 ${r.number} 关 · ${r.title}。按公布顺序进房，换药当场生效。` : r?.isFinal ? '所有人已完成收官密谈，可以一起揭晓最终结果。' : r ? '下一关结束后，选出赢家并生成新的入场顺序。' : '先逐一确认自己的身份和初始药瓶。正式关卡开始后，每次查看两人，包含自己也占一个名额。';
       $('round-badge').textContent = open ? `${r.isFinal ? '收官 · ' : ''}第 ${r.cursor+1} / 7 位` : r ? '本关完成' : '初次密谈';
     }
     const people = state ? state.players : names.map((name,i) => ({id:`p${i+1}`,name}));
@@ -679,7 +679,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
       const won = ended && state.result.winners.includes(p.id);
       const visit = r?.visits.find(item => item.actor === p.id);
       const canEnter = state && (!open || v.actor === p.id);
-      const footer = ended ? `${roleNames[p.role]}${won ? ' · 获胜' : ''}` : open ? visit.completed ? '本关密谈已完成' : v.actor === p.id ? '当前入场 · 开始密谈' : `第 ${r.order.indexOf(p.id)+1} 位 · 等待入场` : state ? '查看身份与已获得的线索' : '等待分配身份';
+      const footer = ended ? `${roleNames[p.role]}${won ? ' · 获胜' : ''}` : open ? visit.completed ? '本关密谈已完成' : v.actor === p.id ? '当前入场 · 开始密谈' : `第 ${r.order.indexOf(p.id)+1} 位 · 等待入场` : state ? r ? '查看身份与已获得的线索' : '查看身份与初始药瓶' : '等待分配身份';
       return `<button type="button" class="player-card ${won ? 'is-winner' : ''}" data-player="${p.id}" ${canEnter ? '' : 'disabled'} aria-label="${esc(p.name)}，${ended ? '查看揭晓结果' : '进入密谈'}"><span class="seat-label">${String(i+1).padStart(2,'0')} 号来客</span><h3>${esc(p.name)}</h3>${ended ? `<div class="revealed-pair"><span class="badge potion-${p.potions[0].toLowerCase()}">左 · ${potionNames[p.potions[0]]}</span><span class="badge potion-${p.potions[1].toLowerCase()}">右 · ${potionNames[p.potions[1]]}</span></div>` : '<div class="sealed-bottles" aria-hidden="true"><span class="bottle sealed"><i></i></span><span class="bottle sealed"><i></i></span></div>'}<span class="player-footer">${footer}</span></button>`;
     }).join('');
     $('order-panel').hidden = !r;
@@ -710,6 +710,9 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
     $('room-title').textContent = `${p.name}的密谈`;
     $('room-seat').textContent = p.id.slice(1).padStart(2,'0');
     let html = `<section class="identity-card role-${p.role}"><span class="eyebrow">你的秘密身份</span><h3>${roleNames[p.role]}</h3><p>${roleGoals[p.role]}</p></section>`;
+    if (state.status === 'active' && state.rounds.length === 0) {
+      html += `<section id="initial-potions" class="room-section"><h3>你的初始药瓶</h3><div class="potion-pair">${bottle(p.potions[0],'左瓶')}${bottle(p.potions[1],'右瓶')}</div><p class="muted">开场时记住自己的两瓶药。第一关开始后，想再查看自己，也须在两人查验名额中选择自己。</p></section>`;
+    }
     if (acting) {
       const won = r.winnerIds.includes(p.id);
       html += `<section class="room-section"><div class="visit-status">本关${won ? '获胜 · 可以查看并决定交换' : '未获胜 · 可以查看'} · 第 ${r.cursor+1} 位入场</div><h3>查看任意两个人的全部药瓶</h3>`;
@@ -730,7 +733,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overf
       else if (v.swapStatus === 'passed') html += '<p class="muted">你已选择不交换，本回合行动结束。</p>';
       else html += '<p class="muted">本关只有查看权限，没有交换权。</p>';
       html += '</section>';
-    } else html += `<section class="room-section"><p class="muted">${state.status === 'finished' ? '本场已结算。这里仅保留你实际查看过的线索。' : r ? '本关密谈已经完成。下方仅保留你实际查看过的线索，不会更新为现在的药瓶。' : '先记住自己的身份。第一关结束后，按公布顺序入场；想查看自己的药瓶，也须在两人名额中选择自己。'}</p></section>`;
+    } else html += `<section class="room-section"><p class="muted">${state.status === 'finished' ? '本场已结算。这里仅保留你实际查看过的线索。' : r ? '本关密谈已经完成。下方仅保留你实际查看过的线索，不会更新为现在的药瓶。' : '先记住自己的身份和初始药瓶。第一关结束后，按公布顺序入场；以后查看自己的药瓶，也须在两人名额中选择自己。'}</p></section>`;
     if (p.role === 'oracle') {
       html += '<section class="room-section oracle-section"><h3>你的收官预言</h3>';
       if (state.prediction) html += `<p class="secret-clue">已封存：最终 <strong>${state.prediction.value} 人</strong>各持一解一毒。不能再修改。</p>`;
