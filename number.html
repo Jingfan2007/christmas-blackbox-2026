@@ -109,6 +109,22 @@ dialog:not([open]){display:none}
   .dialog-close,.quiet-button{min-width:44px}
 }
 
+.round-top,.round-info,.turn-clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.round-info .points-badge{white-space:nowrap}
+.turn-clock{margin-left:auto;gap:7px;flex-wrap:nowrap}
+.clock-readout{display:grid;justify-items:center;gap:1px;margin-right:5px;color:var(--mint)}
+#clock-value{font-size:1.55rem;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.1}
+#clock-status{font-size:.72rem;letter-spacing:.08em}
+.clock-urgent .clock-readout{color:var(--red)}
+.turn-clock button{white-space:nowrap;min-height:44px;padding:8px 13px;font-size:.875rem}
+.turn-clock .quiet-button{border:1px solid var(--line)}
+@media(max-width:1024px){.round-info{gap:8px}.round-info .eyebrow{display:none}.turn-clock button{padding:8px 10px}}
+@media(max-width:520px){
+  .round-info,.turn-clock{width:100%;justify-content:space-between}
+  .clock-readout{display:flex;gap:9px;margin-right:auto}
+  .turn-clock button{padding:8px 12px}
+}
+
 </style>
 </head>
 <body>
@@ -130,7 +146,14 @@ dialog:not([open]){display:none}
 
     <main class="game-layout">
       <section class="game-card" aria-labelledby="round-heading">
-        <div class="round-top"><div><p class="eyebrow" id="round-kicker">THE UNKNOWN RULE</p><h2 id="round-heading">第 1 题</h2></div><span class="points-badge" id="round-points">10 分</span></div>
+        <div class="round-top">
+          <div class="round-info"><div><p class="eyebrow" id="round-kicker">THE UNKNOWN RULE</p><h2 id="round-heading">第 1 题</h2></div><span class="points-badge" id="round-points">10 分</span></div>
+          <div id="turn-clock" class="turn-clock" role="group" aria-label="40 秒计时提醒">
+            <div class="clock-readout"><span id="clock-value" role="timer">00:40</span><span id="clock-status" role="status">倒计时</span></div>
+            <button type="button" id="clock-toggle" class="secondary-button">开始</button>
+            <button type="button" id="clock-reset" class="quiet-button">重置</button>
+          </div>
+        </div>
         <div class="play-status"><span class="status-line" id="play-status"></span><span class="phase-tag" id="phase-tag">自由试探</span></div>
 
         <div id="query-view">
@@ -162,7 +185,7 @@ dialog:not([open]){display:none}
     <footer class="page-footer"><span>五道黑箱 · 两支队伍 · 一个好玩的下午</span><span id="save-status">进度保存在当前浏览器</span></footer>
   </div>
 
-  <dialog id="help-dialog"><div class="dialog-top"><h2>怎么玩</h2><button class="dialog-close" data-close="help-dialog" aria-label="关闭玩法">×</button></div><ol class="help-list"><li><strong>轮流试探</strong><p>当前队给出两个 10–99 的整数，页面计算结果并留下线索，然后轮到另一队。</p></li><li><strong>每队每题 7 个回合</strong><p>提问和验证共用额度，每次各用 1 回合，重复提问也计次。一队用完后，另一队可继续；两队都用完且未破解，本题结束，双方均得 0 分。</p></li><li><strong>选择验证</strong><p>有猜想时点击「我想验证」。系统抽取本题未出现过的组合，抽题即使用 1 回合；答错、思路未通过或放弃都不返还。第 7 回合仍可正常作答与得分。</p></li><li><strong>完整破解才得分</strong><p>数字答案正确后，由主持人确认思路。全部正确才拿满分并结束该题；否则 0 分，不扣分，有剩余回合时继续游戏。</p></li></ol><p class="dialog-note">教学例题不计分、不限回合。五道正式题依次为 10、15、20、25、30 分。点队伍卡可手动调整当前队；验证期间或回合用完后会锁定。</p><button class="primary-button wide" data-close="help-dialog">开始推理</button></dialog>
+  <dialog id="help-dialog"><div class="dialog-top"><h2>怎么玩</h2><button class="dialog-close" data-close="help-dialog" aria-label="关闭玩法">×</button></div><ol class="help-list"><li><strong>轮流试探</strong><p>当前队给出两个 10–99 的整数，页面计算结果并留下线索，然后轮到另一队。</p></li><li><strong>每队每题 7 个回合</strong><p>提问和验证共用额度，每次各用 1 回合，重复提问也计次。一队用完后，另一队可继续；两队都用完且未破解，本题结束，双方均得 0 分。</p></li><li><strong>选择验证</strong><p>有猜想时点击「我想验证」。系统抽取本题未出现过的组合，抽题即使用 1 回合；答错、思路未通过或放弃都不返还。第 7 回合仍可正常作答与得分。</p></li><li><strong>完整破解才得分</strong><p>数字答案正确后，由主持人确认思路。全部正确才拿满分并结束该题；否则 0 分，不扣分，有剩余回合时继续游戏。</p></li></ol><p class="dialog-note">40 秒倒计时由主持人手动开始、暂停或重置。时间到只作提醒，仍可提问和验证。教学例题不计分、不限回合。五道正式题依次为 10、15、20、25、30 分。点队伍卡可手动调整当前队；验证期间或回合用完后会锁定。</p><button class="primary-button wide" data-close="help-dialog">开始推理</button></dialog>
 
   <dialog id="host-dialog"><div class="dialog-top"><h2>主持手卡</h2><button class="dialog-close" data-close="host-dialog" aria-label="关闭主持手卡">×</button></div><p class="dialog-note">这里会显示规则。请先确认玩家看不到你的屏幕。</p><button class="secondary-button wide" id="reveal-rule">查看当前题规则</button><div id="host-secret" class="host-secret" hidden></div><div class="team-settings"><h3>队伍名称</h3><form id="team-form"><label>A 队<input id="edit-team-a" maxlength="12" autocomplete="off"></label><label>B 队<input id="edit-team-b" maxlength="12" autocomplete="off"></label><button class="secondary-button" type="submit">保存队名</button></form></div><button class="text-button" id="reset-round">重置当前题（清除本题得分与记录）</button></dialog>
 
@@ -207,28 +230,28 @@ dialog:not([open]){display:none}
       example: "18 & 24 = 34，因为 18/24 约分为 3/4；24 & 12 = 2，因为 24/12 = 2，整数不再拼接分母 1。",
     },
     {
-      id: "r3",
-      label: "第3题",
-      title: "数位重排求差",
-      points: 20,
-      description: "把两个数的四个数位放在一起，重复数字全部保留，分别按从大到小、从小到大排列成两个数，用前者减去后者。升序排列的前导 0 按数值处理，只做一次重排求差。输入均为 10–99 的整数。",
-      example: "23 & 41 = 3087，因为 4321 − 1234 = 3087。",
-    },
-    {
       id: "r4",
-      label: "第4题",
+      label: "第3题",
       title: "区间内数字 1 计数",
-      points: 25,
+      points: 20,
       description: "从较小的数到较大的数，包含两个端点，统计所有整数的通常十进制写法中数字 1 出现的总次数；例如 11 中的两个 1 分别计数。两数相等时只统计这个数一次。输入均为 10–99 的整数。",
       example: "10 & 21 = 12，因为 10–19 共出现 11 个数字 1，21 再贡献 1 个。",
     },
     {
       id: "r5",
-      label: "第5题",
+      label: "第4题",
       title: "乘积中的封闭圈",
-      points: 30,
+      points: 25,
       description: "先将两数相乘，再统计乘积各位数字中的封闭圈：0、6、9 各算 1 个，8 算 2 个，其他数字（包括 4）均算 0 个。输入均为 10–99 的整数。",
       example: "25 & 32 = 4，因为乘积是 800，封闭圈总数为 2 + 1 + 1 = 4。",
+    },
+    {
+      id: "r3",
+      label: "第5题",
+      title: "数位重排求差",
+      points: 30,
+      description: "把两个数的四个数位放在一起，重复数字全部保留，分别按从大到小、从小到大排列成两个数，用前者减去后者。升序排列的前导 0 按数值处理，只做一次重排求差。输入均为 10–99 的整数。",
+      example: "23 & 41 = 3087，因为 4321 − 1234 = 3087。",
     },
   ].map(function (rule) { return Object.freeze(rule); }));
 
@@ -364,19 +387,33 @@ dialog:not([open]){display:none}
   let hubToken = null;
   let hubInitialized = false;
   const TURN_LIMIT = 7;
-  const ids = ['demo', 'r1', 'r2', 'r3', 'r4', 'r5'];
+  const ids = G.RULES.map(rule => rule.id);
+  const CLOCK_MS = 40000;
+  const freshClock = () => ({remainingMs: CLOCK_MS, deadline: null});
+  const firstTeam = id => id !== 'demo' && ids.indexOf(id) % 2 === 0 ? 'B' : 'A';
+  let clockTick;
   let storageOK = true;
   let toastTimer;
   let pendingConfirm = null;
-  const freshRound = id => ({turn: id === 'r2' || id === 'r4' ? 'B' : 'A', seen: [], history: [], latest: null, challenge: null, winner: null});
-  const freshState = () => ({version: 1, selected: 'r1', teams: {A: '圣诞树队', B: '姜饼人队'}, rounds: Object.fromEntries(ids.map(id => [id, freshRound(id)]))});
+  const freshRound = id => ({turn: firstTeam(id), seen: [], history: [], latest: null, challenge: null, winner: null});
+  const freshState = () => ({version: 1, ruleOrder: 2, clock: freshClock(), selected: 'r1', teams: {A: '圣诞树队', B: '姜饼人队'}, rounds: Object.fromEntries(ids.map(id => [id, freshRound(id)]))});
   function restoreState(raw) {
       const parsed = JSON.parse(JSON.stringify(raw));
       if (parsed.version !== 1 || !ids.includes(parsed.selected) || !parsed.teams || !parsed.rounds) throw new Error('Invalid state');
+      const clock = parsed.clock;
+      if (!clock || !Number.isFinite(clock.remainingMs) || clock.remainingMs < 0 || clock.remainingMs > CLOCK_MS ||
+          !(clock.deadline === null || Number.isFinite(clock.deadline))) parsed.clock = freshClock();
+      // Rule IDs identify the puzzle, not its current position. Lock in points
+      // already earned under the previous order, including on later reloads.
+      const oldPoints = {demo: 0, r1: 10, r2: 15, r3: 20, r4: 25, r5: 30};
       for (const id of ids) {
         const r = parsed.rounds[id];
         if (!r || !['A', 'B'].includes(r.turn) || !Array.isArray(r.seen) || !Array.isArray(r.history) || (r.winner !== null && !['A', 'B'].includes(r.winner))) throw new Error('Invalid round');
         if (r.challenge && (!Number.isInteger(r.challenge.a) || !Number.isInteger(r.challenge.b) || !['pending', 'correct', 'wrong'].includes(r.challenge.status))) throw new Error('Invalid challenge');
+        if (parsed.ruleOrder !== 2) {
+          if (r.winner) r.awardedPoints = oldPoints[id];
+          else if (id !== parsed.selected && !r.history.length && !r.challenge) r.turn = firstTeam(id);
+        }
         if (id === 'r2') {
           if (r.latest) r.latest.answer = G.solve(id, r.latest.a, r.latest.b);
           for (const entry of r.history) {
@@ -393,6 +430,7 @@ dialog:not([open]){display:none}
           }
         }
       }
+      parsed.ruleOrder = 2;
       for (const t of ['A', 'B']) if (typeof parsed.teams[t] !== 'string') throw new Error('Invalid team');
       return parsed;
   }
@@ -423,6 +461,29 @@ dialog:not([open]){display:none}
   const current = () => state.rounds[state.selected];
   const other = team => team === 'A' ? 'B' : 'A';
   const name = team => state.teams[team];
+  const clockRemaining = () => state.clock.deadline === null ? state.clock.remainingMs :
+    Math.max(0, Math.min(CLOCK_MS, state.clock.deadline - Date.now()));
+  function paintClock() {
+    clearTimeout(clockTick);
+    const ms = clockRemaining(), running = state.clock.deadline !== null && ms > 0;
+    $('clock-value').textContent = '00:' + String(Math.ceil(ms / 1000)).padStart(2, '0');
+    $('turn-clock').classList.toggle('clock-urgent', ms <= 10000);
+    const status = !ms ? '时间到' : running ? '计时中' : ms < CLOCK_MS ? '已暂停' : '倒计时';
+    if ($('clock-status').textContent !== status) $('clock-status').textContent = status;
+    $('clock-toggle').textContent = running ? '暂停' : !ms ? '再来' : ms < CLOCK_MS ? '继续' : '开始';
+    // Expiry changes the readout only. Do not rerender a pending verification,
+    // consume a turn, or send any game event to the host.
+    if (running && !$('turn-clock').hidden) clockTick = setTimeout(paintClock, ms % 1000 || 1000);
+  }
+  $('clock-toggle').addEventListener('click', () => {
+    const ms = clockRemaining();
+    if (state.clock.deadline !== null && ms > 0) state.clock = {remainingMs: ms, deadline: null};
+    else state.clock = {remainingMs: ms || CLOCK_MS, deadline: Date.now() + (ms || CLOCK_MS)};
+    paintClock(); persist();
+  });
+  $('clock-reset').addEventListener('click', () => {
+    state.clock = freshClock(); paintClock(); persist();
+  });
   const usesTouch = () => window.matchMedia('(pointer: coarse)').matches;
   function focusForKeyboard(id) { if (!usesTouch()) $(id).focus(); }
   function dismissKeyboard() { if (usesTouch() && document.activeElement instanceof HTMLInputElement) document.activeElement.blur(); }
@@ -478,9 +539,10 @@ dialog:not([open]){display:none}
     return r.history[r.history.length - 1];
   }
   function challengeEntry(r) { return r.history.find(e => e.id === r.challenge.historyId); }
+  const pointsFor = meta => state.rounds[meta.id].awardedPoints ?? meta.points;
   function scores() {
     const score = {A: 0, B: 0};
-    G.RULES.forEach(meta => { const win = state.rounds[meta.id].winner; if (win) score[win] += meta.points; });
+    G.RULES.forEach(meta => { const win = state.rounds[meta.id].winner; if (win) score[win] += pointsFor(meta); });
     return score;
   }
   function render() {
@@ -490,6 +552,8 @@ dialog:not([open]){display:none}
     document.querySelector('.team-settings').hidden = HUB;
     const r = current(), meta = rule(), score = scores();
     const finished = isFinished(state.selected, r);
+    $('turn-clock').hidden = finished;
+    paintClock();
     if (!finished && !r.challenge && remaining(state.selected, r, r.turn) === 0) r.turn = other(r.turn);
     const completed = ids.slice(1).filter(id => isFinished(id, state.rounds[id])).length;
     const solved = ids.slice(1).filter(id => state.rounds[id].winner).length;
@@ -518,7 +582,7 @@ dialog:not([open]){display:none}
       return btn;
     }));
     $('round-heading').textContent = meta.label;
-    $('round-points').textContent = meta.points ? `${meta.points} 分` : '不计分';
+    $('round-points').textContent = meta.points ? `${pointsFor(meta)} 分` : '不计分';
     $('round-kicker').textContent = meta.id === 'demo' ? 'A LITTLE WARM-UP' : 'THE UNKNOWN RULE';
     $('play-status').textContent = r.winner ? `${name(r.winner)}已破解` : finished ? '回合已用完 · 双方不得分' : `${name(r.turn)}的回合`;
     $('play-status').classList.toggle('is-b', (r.winner || r.turn) === 'B');
@@ -543,7 +607,7 @@ dialog:not([open]){display:none}
       $('round-end-icon').textContent = r.winner ? '✦' : '◇';
       $('round-end-kicker').textContent = r.winner ? 'MYSTERY SOLVED' : 'ROUND CLOSED';
       $('solved-title').textContent = r.winner ? `${name(r.winner)}，破解成功！` : '本题结束，无人得分';
-      $('solved-description').textContent = r.winner ? (meta.points ? `获得 ${meta.points} 分。思路和答案都通过了验证。` : '热身完成。接下来，正式挑战五道黑箱。') : '两队各自用完了 7 个回合，尚未破解。这一题双方均得 0 分。';
+      $('solved-description').textContent = r.winner ? (meta.points ? `获得 ${pointsFor(meta)} 分。思路和答案都通过了验证。` : '热身完成。接下来，正式挑战五道黑箱。') : '两队各自用完了 7 个回合，尚未破解。这一题双方均得 0 分。';
       const unfinished = ids.slice(1).filter(id => !isFinished(id, state.rounds[id]));
       $('next-round').hidden = !unfinished.length;
     }
@@ -615,6 +679,7 @@ dialog:not([open]){display:none}
   $('challenge-abandon').addEventListener('click', () => { if (current().challenge?.status === 'pending') finishUnsolved('abandoned'); });
   function selectRound(id) {
     if (!ids.includes(id)) return;
+    if (id !== state.selected) state.clock = freshClock();
     state.selected = id; $('query-a').value = ''; $('query-b').value = ''; $('answer-input').value = ''; render();
   }
   $('round-nav').addEventListener('click', event => { const btn = event.target.closest('[data-round]'); if (btn) selectRound(btn.dataset.round); });
@@ -644,7 +709,7 @@ dialog:not([open]){display:none}
   $('reset-open').addEventListener('click', () => { if (HUB) return; confirm('重新开始整局游戏？', '会清除五道题与教学例题的记录、验证题和比分。队伍名称保留。', () => { const teams = state.teams; state = freshState(); state.teams = teams; render(); }); });
   $('reset-round').addEventListener('click', () => {
     const id = state.selected; hideDialog('host-dialog');
-    confirm(`重置${rule().label}？`, '只清除这一题的提问记录、验证状态与得分，其他题目保持不变。', () => { state.rounds[id] = freshRound(id); render(); });
+    confirm(`重置${rule().label}？`, '只清除这一题的提问记录、验证状态与得分，其他题目保持不变。', () => { state.rounds[id] = freshRound(id); state.clock = freshClock(); render(); });
   });
   $('confirm-action').addEventListener('click', () => { const action = pendingConfirm; pendingConfirm = null; hideDialog('confirm-dialog'); if (action) action(); });
   $('confirm-dialog').addEventListener('close', () => { pendingConfirm = null; });
