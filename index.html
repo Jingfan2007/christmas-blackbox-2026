@@ -233,6 +233,143 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 @media(max-width:760px){#review-dialog,#recap-dialog,#review-image-dialog{width:calc(100% - 16px);padding-left:14px;padding-right:14px}.postgame-teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.postgame-teams>article{padding:10px}.postgame-scoreboard{padding:13px}.postgame-review h3{font-size:1.05rem}.postgame-number-rule,.postgame-flip-round{padding:0 11px}.postgame-number-rule>summary,.postgame-flip-round>summary{font-size:.9375rem}.postgame-rule-body>p{font-size:.875rem}.postgame-number-history li>p{font-size:1rem}.postgame-last-prompt>p{font-size:1.15rem}}
 
 </style>
+  <style>
+/* The two public charts occupy the same space for both turns. */
+.plane-active .status-banner,.plane-active .stage-nav,.plane-view .teams-grid,
+.plane-view:not(.plane-finished) .stage-footer{display:none}
+.plane-view{padding:12px 18px 0}
+.plane-view .game-controls{padding:0 0 12px}
+.plane-stage{
+  --pl-red:#f65563;--pl-blue:#509bef;--pl-white:#fffdf5;
+  --pl-edge:#53435e;--pl-cell:#342b41;
+  --pl-size:clamp(355px,calc(100vh - 272px),564px);
+  --pl-size:clamp(355px,calc(100svh - 272px),564px);
+  color:var(--text);min-width:0
+}
+.plane-stage h3,.plane-stage h4,.plane-stage p,.plane-stage ol{margin:0}
+.plane-stage h3{font-size:clamp(1.25rem,2.2vw,2rem);line-height:1.34;font-weight:600}
+.plane-stage h4{font-size:1.15rem;font-weight:600;line-height:1.5}
+.plane-stage .eyebrow{color:var(--gold);margin:0 0 5px;letter-spacing:.1em;font-size:.8rem}
+.plane-stage button{touch-action:manipulation}
+.plane-stage .primary-button{font-weight:600}
+.plane-stage button:focus-visible{outline:3px solid #fae1ac;outline-offset:1px}
+.pl-brief,.pl-private{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;max-width:1130px;margin:auto;padding:clamp(18px,4vw,64px) 3%}
+.pl-brief h3{margin:10px 0;color:#ffe8c1}
+.pl-brief p:not(.eyebrow),.pl-guide p,.pl-feedback,.pl-review li{font-size:1rem;line-height:1.75;color:#d1c6da}
+.pl-brief .pl-note{max-width:30em}
+.pl-teams{margin:24px 0}
+.pl-teams>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 12px;border-bottom:1px solid var(--pl-edge)}
+.pl-teams>div.pl-next{background:#45354666;border-radius:8px;color:#ffe4b7}
+.pl-teams b{font-weight:600;white-space:nowrap}
+.pl-teams span,.pl-players span{overflow-wrap:anywhere;line-height:1.4}
+.pl-teams small{color:var(--mint)}
+.pl-brief-main>.primary-button{width:100%}
+.pl-rules{background:radial-gradient(ellipse at 50% 0%,#533c6355,transparent 75%),#1b1624;border:1px solid #503e57;border-radius:18px;text-align:center;padding:22px 26px}
+.pl-rules h4{color:var(--gold);margin:5px 0 10px}
+.pl-rules p+p{margin-top:10px!important}
+.pl-rules .pl-legend{margin:18px auto 0}
+.pl-sample{display:inline-grid;place-items:center;width:120px;height:120px;flex-shrink:0}
+.pl-sample>span{display:grid;grid-template:repeat(4,1fr)/repeat(5,1fr);width:93%;height:74.4%;gap:3px}
+.pl-sample i{border-radius:3px}
+.pl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;color:#e2dbe9;font-size:.96rem}
+.pl-legend span{display:inline-flex;align-items:center;gap:6px}
+.pl-legend i{width:14px;height:14px;border-radius:3px}
+.plane-stage .is-head{background:var(--pl-red)}
+.plane-stage .is-body{background:var(--pl-blue)}
+.plane-stage .is-miss{background:var(--pl-white)}
+.pl-private{padding:14px 1%;grid-template-columns:minmax(270px,0.8fr) minmax(0,1.2fr)}
+.pl-private .pl-grid{max-width:clamp(385px,calc(100vh - 154px),605px)}
+.pl-tools{min-width:0;padding:8px;background:radial-gradient(ellipse at 0% 40%,#412e4b4d,transparent 70%)}
+.pl-tools h3 span{color:var(--gold);margin-left:12px}
+.pl-guide{display:flex;align-items:center;gap:16px;padding:16px 0}
+.pl-guide strong{color:var(--gold)}
+.pl-guide p{font-size:.92rem;margin-top:5px}
+.pl-guide .pl-sample{width:76px;height:76px}
+.pl-directions,.pl-pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pl-directions button,.pl-pair button{padding:10px 2px;font-size:1rem;min-width:0}
+.pl-directions [aria-pressed="true"]{border-color:var(--gold);background:#573e32;color:#ffe5b4}
+.pl-tools .pl-feedback{color:var(--gold);padding:15px 0}
+.pl-tools>button{width:100%}
+.pl-tools .pl-pair{grid-template-columns:1fr 1fr;margin:10px 0 4px}
+.pl-grid{display:grid;grid-template:repeat(11,minmax(0,1fr))/repeat(11,minmax(0,1fr));min-width:0;aspect-ratio:1;gap:3px;width:100%;max-width:var(--pl-size);margin:0 auto;font-variant-numeric:tabular-nums}
+.pl-axis{display:grid;place-items:center;color:#d5c6dd;font-size:clamp(.78rem,1.46vw,1.1rem);font-weight:600}
+.pl-cell{position:relative;display:grid;place-items:center;min-height:0;min-width:0;background:var(--pl-cell);border:1px solid var(--pl-edge);padding:0;margin:0;border-radius:clamp(3px,.45vw,7px);appearance:none;-webkit-appearance:none}
+.pl-cell:disabled{opacity:1;cursor:default}
+.pl-current .pl-cell:enabled,.pl-private .pl-cell:enabled{background:#3a3049;border-color:#655370}
+.pl-cell.is-head::after,.pl-cell.is-miss::after{content:"";width:34%;height:34%;border-radius:50%;border:2px solid #601525;background:#fff2dc}
+.pl-cell.is-miss::after{width:22%;height:22%;border:1.5px solid #7a8191;background:transparent}
+.pl-cell.is-body::after{content:"";width:29%;height:29%;background:#163f71aa;border-radius:1px}
+.plane-stage .pl-cell.is-head{background:var(--pl-red);border-color:#ff8591}
+.plane-stage .pl-cell.is-body{background:var(--pl-blue);border-color:#84bfff}
+.pl-cell.is-preview{opacity:.83;border-style:dashed}
+.plane-stage .pl-cell.is-unfound{opacity:.53}
+.pl-cell.is-last{outline:2px solid #f5d88f;outline-offset:0}
+.plane-stage .pl-cell.is-selected{box-shadow:inset 0 0 0 3px #ffdc94;outline:1px solid var(--gold)}
+.pl-current .pl-cell.is-selected:enabled{background:#745533;border-color:#ffe6ad}
+.pl-current .pl-cell.is-selected::before{content:"+";font-size:1.4rem;color:#fff7de;line-height:1}
+.pl-turn,.pl-board-info,.pl-players,.pl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.pl-turn{margin-bottom:12px;padding:2px 6px}
+.pl-key{display:flex;gap:14px;align-items:center}
+.pl-key .pl-sample{width:54px;height:52px}
+.pl-key .pl-sample>span{gap:2px}
+.pl-key .pl-sample i{border-radius:1.5px}
+.pl-turn h3{font-size:clamp(1.22rem,2.1vw,1.65rem)}
+.pl-turn .eyebrow{font-size:.76rem;margin-bottom:2px}
+.pl-turn .primary-button{min-width:175px;font-size:1.1rem}
+.pl-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pl-board{border:1px solid var(--pl-edge);border-radius:14px;padding:8px 14px 12px;min-width:0;background:#191520}
+.pl-board.pl-current{border-color:#e8c283;background:linear-gradient(150deg,#392b33,#241e2f 45%)}
+.pl-board-info h4{color:var(--text);font-size:1.23rem}
+.pl-current .pl-board-info h4{color:#ffde9e}
+.pl-board-info h4 small{font-weight:400;font-size:.92rem;color:var(--muted);margin-left:6px}
+.pl-board-info strong{font-size:1.4rem;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-players{font-size:.87rem;color:#d8ccdf}
+.pl-players b{white-space:nowrap;font-weight:500;color:var(--mint)}
+.pl-foot{font-size:.86rem;line-height:1.6;padding:8px 3px 0;color:#d2c8da}
+.pl-foot span:last-child{flex-shrink:0}
+.pl-review{margin-top:15px}
+.pl-review details{margin-top:10px;border-top:1px solid var(--pl-edge);padding:6px 0}
+.pl-review summary{cursor:pointer;color:var(--gold);padding:12px 4px}
+.pl-review ol{list-style:none;padding:10px 0}
+.pl-review li{padding:6px;border-bottom:1px solid var(--pl-edge);font-variant-numeric:tabular-nums}
+@media(max-width:960px){
+  .plane-view{padding:12px 9px 0}
+  .pl-private,.pl-brief{gap:14px;padding:12px 0}
+  .pl-brief{grid-template-columns:1.15fr 1fr}
+  .pl-rules{padding:15px}
+  .pl-guide{gap:7px}
+  .pl-boards{gap:8px}
+  .pl-board{padding:8px}
+  .pl-players{font-size:.8rem}
+  .pl-grid{gap:2px}
+  .pl-legend{gap:10px;font-size:.88rem}
+}
+@media(max-width:730px){
+  .pl-brief,.pl-private,.pl-boards{grid-template-columns:minmax(0,1fr)}
+  .pl-private .pl-grid,.pl-grid{max-width:440px}
+  .pl-tools{padding:0}
+  .pl-guide{padding:6px 0}
+  .pl-guide .pl-sample{width:50px;height:50px}
+  .pl-tools .pl-feedback{font-size:.85rem;padding:9px 0}
+  .pl-rules{margin-top:8px}
+  .pl-turn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 4px;padding:0}
+  .pl-turn .primary-button{min-width:0;max-width:42vw;padding:9px;font-size:.95rem}
+  .pl-turn .pl-key{grid-row:2;grid-column:1/-1;justify-content:start}
+  .pl-key .pl-sample{width:38px;height:38px}
+  .pl-current{grid-row:1}
+  .pl-foot{flex-wrap:wrap;gap:4px;font-size:.78rem}
+  .pl-players{flex-wrap:wrap;gap:2px 6px}
+  .pl-teams>div{gap:6px;padding:12px 4px}
+  .pl-review li{font-size:.8rem}
+  .pl-board-info h4 small{font-size:.82rem}
+}
+@media(max-width:430px){
+  .plane-view{padding-inline:5px}
+  .pl-cell.is-head::after{border-width:1px}
+  .pl-review .pl-board{padding-inline:2px}
+}
+
+</style>
 </head>
 <body>
   <div class="runtime-notice" id="runtime-notice" role="status">正在点亮今晚的舞台… 如果提示一直保留，请用 Safari 打开游戏网页。</div>
@@ -246,7 +383,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     <section id="demo-toolbar" class="demo-toolbar" hidden aria-label="演示控制">
       <div><strong id="preview-heading">DEMO · 流程演示</strong><p id="preview-copy">正式谜题已封存，演示进度单独保存。</p></div>
       <div class="demo-options"><label class="field"><span id="preview-outcome-label">演示结局</span><select id="demo-outcome"><option value="lose">占卜师未猜中</option><option value="win">占卜师猜中</option></select></label><label class="field" id="demo-winner-field">示例赢家<select id="demo-winner"></select></label></div>
-      <div class="demo-actions"><button id="demo-advance" class="secondary-button">跳过当前环节</button><button id="demo-finale" class="quiet-button">直接看收尾</button></div>
+      <div class="demo-actions"><button id="demo-advance" class="secondary-button">跳过当前环节</button><button id="demo-planes" class="quiet-button">直达寻机头</button><button id="demo-finale" class="quiet-button">直接看收尾</button></div>
     </section>
     <section id="practice-toolbar" class="practice-toolbar" hidden><div><strong id="practice-title">关卡试玩</strong><p>试玩单独进行，本场成绩、药瓶和转盘结果保留。刷新会回到本场结局。</p></div><button id="practice-exit" class="primary-button">退出试玩，返回结局</button></section>
     <nav class="stage-nav" id="stage-nav" aria-label="五个大关的进度"></nav>
@@ -1020,7 +1157,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
       return heading('A LITTLE LUCK, EQUALLY SHARED',`${bonusPrize()}，会落到谁手里？`,`${n} 位参加者 · 每人相同大小的一份`)+
         `<div class="fin-wheel-layout"><div class="fin-wheel" style="background:conic-gradient(from 0deg,${gradient})"><svg class="fin-wheel-lines" viewBox="0 0 500 500" aria-hidden="true">${lines}</svg>${labels}<div id="finale-pointer" class="fin-pointer" aria-hidden="true"><span></span></div><div class="fin-wheel-center" aria-hidden="true">✦</div></div><div class="fin-wheel-side">${bonusArt()}<p class="fin-card-label">本轮喊停的人</p><h3 id="finale-caller">${w.callerId?esc(name(w.callerId)):'主持人'}</h3><p>${w.callerId?'听到这位玩家喊「停」，主持人就按按钮。':'所有玩家都在加赛圈，由主持人喊停并按按钮。'}</p><div id="finale-wheel-status" class="fin-wheel-status" role="status">${done?`恭喜 ${esc(name(w.winnerId))}！`:w.status==='idle'?'准备好就让指针转起来。':w.status==='running'?'指针转动中，等候喊停…':'正在慢慢停下…'}</div><div class="fin-actions">${done?action('finale-show-celebration','再看获奖庆祝'):w.status==='idle'?action('finale-spin-start','开始转动'):action('finale-spin-stop',w.status==='running'?'停！':'正在减速…',false,w.status!=='running')}</div></div></div>`;
     }
-    function postgameHTML(){return `<section class="postgame-actions"><p class="eyebrow">AFTER THE CELEBRATION</p><h3>回头看看，这个下午。</h3><div class="fin-actions">${action('recap-open','全场复盘')}</div><p>查看各关记录，也可以单独重新试玩。</p><div class="postgame-stage-links">${['数字黑箱','打字猜成语','问答挑战','Flip 7','尾词造句'].map((title,i)=>`<button type="button" class="secondary-button" data-review-stage="${i}">${i+1}. ${title}</button>`).join('')}</div></section>`;}
+    function postgameHTML(){return `<section class="postgame-actions"><p class="eyebrow">AFTER THE CELEBRATION</p><h3>回头看看，这个下午。</h3><div class="fin-actions">${action('recap-open','全场复盘')}</div><p>查看各关记录，也可以单独重新试玩。</p><div class="postgame-stage-links">${['数字黑箱','打字猜成语','问答挑战','Flip 7',night().stages[4].id==='words'?'尾词造句（原版）':'寻机头'].map((title,i)=>`<button type="button" class="secondary-button" data-review-stage="${i}">${i+1}. ${title}</button>`).join('')}</div></section>`;}
     // A saved pre-update oracle victory has no wheel yet. Keep its awards and
     // review available, and let the host opt into the new bonus round once.
     const legacyOracleWin=f=>f.step==='celebration'&&!f.wheel&&C.awards(night().witch).oracleCorrect;
@@ -2262,6 +2399,375 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
 </script>
 <script>
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.AfternoonPlanesCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const isTeam = team => team === 0 || team === 1;
+  const isCell = n => Number.isInteger(n) && n >= 0 && n < 100;
+  const pair = a => Array.isArray(a) && a.length === 2;
+  const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const shape = [[0,0], [-2,1], [-1,1], [0,1], [1,1], [2,1], [0,2], [-1,3], [0,3], [1,3]];
+
+  function create(first = 0) {
+    if (!isTeam(first)) throw Error('请指定 A 队或 B 队先手。');
+    return {version:1, first, layouts:[[],[]], ready:[false,false], started:false, shots:[[],[]], draws:[]};
+  }
+
+  // Coordinates are relative to the nose. Rotate before flattening to avoid row wrap.
+  function cells(plane) {
+    if (!record(plane) || !isCell(plane.head) || !Number.isInteger(plane.dir) || plane.dir < 0 || plane.dir > 3) return null;
+    const result = [];
+    for (let [dx,dy] of shape) {
+      for (let turn = 0; turn < plane.dir; turn++) [dx,dy] = [-dy,dx];
+      const x = plane.head % 10 + dx, y = Math.floor(plane.head / 10) + dy;
+      if (x < 0 || x > 9 || y < 0 || y > 9) return null;
+      result.push(10 * y + x);
+    }
+    return result;
+  }
+  function canPlace(layout, plane) {
+    if (!Array.isArray(layout) || layout.length >= 2) return false;
+    const footprint = cells(plane);
+    if (!footprint) return false;
+    if (!layout.length) return true;
+    const other = cells(layout[0]);
+    return !!other && !footprint.some(i => other.includes(i));
+  }
+  function hit(layout, index) {
+    if (!isCell(index)) throw Error('请选择棋盘内的坐标。');
+    for (const plane of layout) {
+      if (plane.head === index) return 'head';
+      if (cells(plane).includes(index)) return 'body';
+    }
+    return 'miss';
+  }
+  // Store only the two shot histories. All hit results, scores and turns are derived.
+  function scores(d) {
+    return d.shots.map((shots, team) => d.layouts[1-team].filter(p => shots.includes(p.head)).length);
+  }
+  function status(d) {
+    if (!d.ready[0] || !d.ready[1]) return 'setup';
+    if (!d.started) return 'ready';
+    if (d.shots[0].length !== d.shots[1].length) return 'play';
+    const [a,b] = scores(d);
+    if (a === 2 && b === 2) return 'tie';
+    return a === 2 || b === 2 ? 'won' : 'play';
+  }
+  function turn(d) {
+    switch (status(d)) {
+      case 'setup': return d.ready[0] ? 1 : 0;
+      case 'ready': return d.first;
+      case 'play': return d.shots[0].length === d.shots[1].length ? d.first : 1 - d.first;
+      default: return null;
+    }
+  }
+
+  function invalid() { throw Error('寻机头的布阵或出手记录不完整，请检查存档。'); }
+  function validateRound(round, ready, started) {
+    if (!record(round) || !isTeam(round.first) || !pair(round.layouts) || !pair(round.shots)) invalid();
+    for (let team = 0; team < 2; team++) {
+      const planes = round.layouts[team], shots = round.shots[team];
+      if (!Array.isArray(planes) || planes.length > 2 || (ready[team] && planes.length !== 2) ||
+          (team === 1 && !ready[0] && planes.length)) invalid();
+      if (planes.length && !cells(planes[0])) invalid();
+      if (planes.length === 2 && !canPlace([planes[0]], planes[1])) invalid();
+      if (!Array.isArray(shots) || shots.length > 100 || (!started && shots.length) ||
+          new Set(shots).size !== shots.length || !Array.from(shots).every(isCell)) invalid();
+    }
+    if (!started) return;
+    const roundNumber = round.shots[round.first].length;
+    const lead = roundNumber - round.shots[1-round.first].length;
+    if (lead !== 0 && lead !== 1) invalid();
+    // Neither side could have already won before the current pair of shots.
+    for (let team = 0; team < 2; team++) {
+      const previous = round.shots[team].slice(0, Math.max(0, roundNumber - 1));
+      if (round.layouts[1-team].every(plane => previous.includes(plane.head))) invalid();
+    }
+  }
+  function validate(d) {
+    if (!record(d) || d.version !== 1 || !pair(d.ready) ||
+        typeof d.ready[0] !== 'boolean' || typeof d.ready[1] !== 'boolean' ||
+        typeof d.started !== 'boolean' || (d.ready[1] && !d.ready[0]) ||
+        (d.started && !d.ready[1]) || !Array.isArray(d.draws)) invalid();
+    validateRound(d, d.ready, d.started);
+    let first = d.first;
+    for (let i = d.draws.length - 1; i >= 0; i--) {
+      const draw = d.draws[i];
+      validateRound(draw, [true,true], true);
+      if (draw.first !== 1-first || draw.shots[0].length !== draw.shots[1].length ||
+          scores(draw).some(n => n !== 2)) invalid();
+      first = draw.first;
+    }
+    return d;
+  }
+
+  function editable(d, team) {
+    validate(d);
+    if (status(d) !== 'setup' || turn(d) !== team) throw Error('当前不能修改这支队伍的布阵。');
+    return d.layouts[team];
+  }
+  function place(d, team, plane) {
+    const layout = editable(d, team);
+    if (layout.length === 2) throw Error('已放满两架飞机。');
+    if (!cells(plane)) throw Error('飞机超出棋盘，请调整机头位置或方向。');
+    if (!canPlace(layout, plane)) throw Error('两架飞机不能重叠。');
+    layout.push({head:plane.head, dir:plane.dir});
+  }
+  function undo(d, team) {
+    const layout = editable(d, team);
+    if (!layout.length) throw Error('还没有放置飞机。');
+    layout.pop();
+  }
+  // Choose uniformly among complete, unordered layouts. No retries, even with a fixed test RNG.
+  let choices;
+  function allLayouts() {
+    const planes = [], layouts = [];
+    for (let head = 0; head < 100; head++) {
+      for (let dir = 0; dir < 4; dir++) {
+        const plane = {head,dir}, footprint = cells(plane);
+        if (!footprint) continue;
+        for (const other of planes) {
+          if (!other.footprint.some(i => footprint.includes(i))) layouts.push([other.plane,plane]);
+        }
+        planes.push({plane,footprint});
+      }
+    }
+    return layouts;
+  }
+  function randomize(d, team, rng = Math.random) {
+    editable(d, team);
+    if (typeof rng !== 'function') throw Error('随机数来源不正确。');
+    const n = rng();
+    if (!Number.isFinite(n) || n < 0 || n >= 1) throw Error('随机数超出范围。');
+    if (!choices) choices = allLayouts();
+    d.layouts[team] = choices[Math.floor(n * choices.length)].map(p => ({...p}));
+  }
+  function lock(d, team) {
+    if (editable(d, team).length !== 2) throw Error('请先藏好两架飞机。');
+    d.ready[team] = true;
+  }
+  function start(d) {
+    if (status(validate(d)) !== 'ready') throw Error('双方布阵完成后才能开局。');
+    d.started = true;
+  }
+  function fire(d, team, index) {
+    if (status(validate(d)) !== 'play' || turn(d) !== team) throw Error('当前不能由这支队伍出手。');
+    if (d.shots[team].includes(index)) throw Error('本队已经找过这个坐标。');
+    const result = hit(d.layouts[1-team], index);
+    d.shots[team].push(index);
+    return result;
+  }
+  function rematch(d) {
+    if (status(validate(d)) !== 'tie') throw Error('只有同一轮找到两个机头的两队需要重赛。');
+    const {first,layouts,shots,draws} = d;
+    draws.push({first,layouts,shots});
+    Object.assign(d, create(1-first), {draws});
+  }
+
+  return Object.freeze({create, validate, status, turn, cells, canPlace, place, undo, randomize, lock, start, fire, rematch, hit, scores});
+});
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  const C = root.AfternoonPlanesCore;
+  const esc = s => String(s).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+  const directions=['↑ 上','→ 右','↓ 下','← 左'];
+  const coord = i => 'ABCDEFGHIJ'[i%10]+(Math.floor(i/10)+1);
+  const team = t => t===0?'A 队':'B 队';
+  const results = {head:'机头',body:'机身',miss:'空地'};
+  const button = (id,text,disabled=false,style='primary-button') =>
+    `<button type="button" id="${id}" class="${style}" ${disabled?'disabled':''}>${text}</button>`;
+  const label = d => `寻机头 · 第 ${d.draws.length+1} 局`;
+  // Temporary UI only. Neither private access nor an unconfirmed shot survives reload.
+  let activeData=null, openFor=null, selected=null, dir=0;
+  function conceal(){activeData=null;openFor=null;selected=null;dir=0;}
+  function legend(){
+    return `<div class="pl-legend">${Object.entries(results).map(([k,v])=>`<span><i class="is-${k}"></i>${v}</span>`).join('')}</div>`;
+  }
+  function stencil(direction=0){
+    const body=C.cells({head:23,dir:0});
+    return `<span class="pl-sample" aria-label="机头一格、机翼五格、机身一格、机尾三格" role="img"><span style="transform:rotate(${direction*90}deg)">${body.map((x,i)=>`<i class="${i?'is-body':'is-head'}" style="grid-column:${x%10};grid-row:${Math.floor(x/10)-1}"></i>`).join('')}</span></span>`;
+  }
+  function rules(){
+    return `<div class="pl-rules">
+      ${stencil()}
+      <div><h4>每队藏两架，找对方的两个机头</h4>
+        <p>每架占 10 格，朝上、右、下或左。可以相邻，不能重叠或越界。</p>
+        <p>双方每轮各猜一格，只公布这一格。先手找到第二个机头，后手还能猜完本轮。同轮找齐就换先手重赛。</p>
+        ${legend()}
+      </div>
+    </div>`;
+  }
+  // During play, cells are classified only after this team has guessed them.
+  function grid({layout,shots=[],mode,t,enabled=false,pick=null,ghost=null}){
+    const guessed=new Set(shots), preview=new Set(ghost?C.cells(ghost):[]);
+    const last=shots[shots.length-1], lines=['<span></span>'];
+    for(const c of 'ABCDEFGHIJ')lines.push(`<span class="pl-axis">${c}</span>`);
+    for(let i=0;i<100;i++){
+      if(i%10===0)lines.push(`<span class="pl-axis">${i/10+1}</span>`);
+      const seen=guessed.has(i);
+      let type='';
+      if(seen)type=C.hit(layout,i);
+      else if(mode!=='guess'){
+        const location=C.hit(layout,i);
+        if(location!=='miss')type=location;
+      }
+      if(preview.has(i))type=ghost.head===i?'head':'body';
+      const cls=['pl-cell',type&&'is-'+type,preview.has(i)&&'is-preview',
+        mode==='reveal'&&!seen&&type&&'is-unfound',last===i&&'is-last',pick===i&&'is-selected'].filter(Boolean).join(' ');
+      const description=esc(coord(i)+(type?' · '+results[type]:'')+(last===i?' · 最近一次':''));
+      lines.push(mode==='reveal'
+        ? `<span class="${cls}" title="${description}" aria-label="${description}"></span>`
+        : `<button type="button" class="${cls}" data-plane-cell="${i}" aria-label="${description}" aria-pressed="${pick===i}" ${!enabled||seen?'disabled':''}></button>`);
+    }
+    return `<div class="pl-grid" data-plane-board="${t}" role="group" aria-label="${team(t)}${mode==='hide'?'布阵':'找机头的记录'}">${lines.join('')}</div>`;
+  }
+  function gate(d,members){
+    const t=C.turn(d), ready=C.status(d)==='ready';
+    return `<div class="pl-brief"><div class="pl-brief-main">
+      <p class="eyebrow">${label(d)} · ${ready?'可以投屏':'暂停投屏'}</p>
+      <h3>${ready?'双方已锁定，准备起飞':`请 ${team(t)} 单独布阵`}</h3>
+      <p class="pl-note">${ready?`两队的飞机都已隐藏。请恢复电视投屏，${team(d.first)} 先手。`:'请先停止屏幕镜像，只让本队看 iPad。锁定后会自动收起棋盘。'}</p>
+      <div class="pl-teams">${[0,1].map(i=>`<div class="${!ready&&t===i?'pl-next':''}"><b>${team(i)}</b><span>${esc(members(i))}</span><small>${d.ready[i]?'已锁定':i===t?'准备布阵':'等待中'}</small></div>`).join('')}</div>
+      ${ready?button('plane-start','开始对战'):button('plane-unlock',`已停止投屏，进入 ${team(t)} 布阵`)}
+    </div>${rules()}</div>`;
+  }
+  function placement(d,t){
+    const layout=d.layouts[t], full=layout.length===2;
+    const proposal=selected===null?null:{head:selected,dir};
+    const valid=proposal&&C.canPlace(layout,proposal);
+    const feedback=full?'两架已放好。锁定后，本队不能再改动。'
+      :!proposal?'点选机头位置，再确认整架飞机。'
+      :valid?`${coord(selected)} · 机头朝${directions[dir].slice(-1)}，可以放置`
+      :!C.cells(proposal)?'飞机超出边界，请换方向或位置。':'两架飞机有重叠，请换方向或位置。';
+    return `<div class="pl-private">
+      <div class="pl-tools">
+        <p class="eyebrow">${label(d)} · 仅 ${team(t)} 可见</p>
+        <h3>${team(t)} 布阵 <span>${layout.length} / 2</span></h3>
+        <div class="pl-guide">${stencil(dir)}<div><strong>机头朝向</strong><p>蓝色是机身，红色是机头。</p></div></div>
+        <div class="pl-directions">${directions.map((x,i)=>`<button class="secondary-button" type="button" data-plane-dir="${i}" aria-pressed="${dir===i}" ${full?'disabled':''}>${x}</button>`).join('')}</div>
+        <p class="pl-feedback" role="status">${feedback}</p>
+        ${full?button('plane-lock','锁定两架并隐藏'):button('plane-place',`放置第 ${layout.length+1} 架`,!valid)}
+        <div class="pl-pair">${button('plane-undo','撤回一架',!layout.length,'secondary-button')}${button('plane-random',layout.length?'随机重排':'随机摆两架',false,'secondary-button')}</div>
+        ${button('plane-hide','暂时收起棋盘',false,'quiet-button')}
+      </div>
+      ${grid({layout,mode:'hide',t,enabled:!full,pick:selected,ghost:valid?proposal:null})}
+    </div>`;
+  }
+  function lastShot(d,t){
+    const list=d.shots[t], i=list[list.length-1];
+    return i===undefined?'尚未出手':`${coord(i)} · ${results[C.hit(d.layouts[1-t],i)]}`;
+  }
+  function boards(d,members,turn,reveal){
+    const points=C.scores(d);
+    return `<div class="pl-boards">${[0,1].map(t=>`<section class="pl-board ${turn===t?'pl-current':''}">
+      <div class="pl-board-info">
+        <h4>${team(t)} <small>找 ${team(1-t)} 的飞机</small></h4>
+        <strong>${points[t]} / 2</strong>
+      </div>
+      <div class="pl-players"><span>${esc(members(t))}</span><b>${lastShot(d,t)}</b></div>
+      ${grid({layout:d.layouts[1-t],shots:d.shots[t],mode:reveal?'reveal':'guess',t,enabled:t===turn,pick:t===turn?selected:null})}
+    </section>`).join('')}</div>`;
+  }
+  function battle(d,members,status){
+    const t=C.turn(d), scores=C.scores(d), over=status!=='play';
+    const round=Math.min(...d.shots.map(x=>x.length))+(over?0:1);
+    const title=status==='won'?`${team(scores.indexOf(2))} 获胜！`:status==='tie'?'同轮找齐，平局！':
+      scores.includes(2)?`${team(t)} 最后一次机会`:`轮到 ${team(t)} 选坐标`;
+    const info=over?'双方布局已揭晓，淡色格是没猜到的部位。':
+      scores.includes(2)?'先手已找齐。后手本轮找齐就重赛。':'只显示已猜的格子。每轮每队各猜一次。';
+    const control=status==='tie'?button('plane-rematch',`换 ${team(1-d.first)} 先手，重新布阵`):over?''
+      :button('plane-fire',selected===null?'请先选一格':`确认 ${team(t)} · ${coord(selected)}` ,selected===null);
+    return `<div class="pl-battle">
+      <div class="pl-turn">
+        <div aria-live="polite"><p class="eyebrow">${label(d)} · 第 ${round} 轮</p><h3>${title}</h3></div>
+        <div class="pl-key">${stencil()}${legend()}</div>${control}
+      </div>
+      ${boards(d,members,t,over)}
+      <div class="pl-foot"><span>${info}</span><span>${team(d.first)} 先手　·　${team(1-d.first)} 后手</span></div>
+    </div>`;
+  }
+  function html(stage,members){
+    const d=stage.data;
+    if(activeData!==d){conceal();activeData=d;}
+    const status=C.status(d),t=C.turn(d);
+    let page;
+    if(status==='setup'&&openFor===t)page=placement(d,t);
+    else if(status==='ready'||status==='setup')page=gate(d,members);
+    else page=battle(d,members,status);
+    return `<div class="plane-stage" data-plane-status="${status}">${page}</div>`;
+  }
+  function action(stage,b){
+    const d=stage.data;
+    if(activeData!==d)return false;
+    const t=C.turn(d),status=C.status(d);
+    if(status==='setup'){
+      if(b.id==='plane-unlock'){openFor=t;return true;}
+      if(openFor!==t)return false;
+      if(b.id==='plane-hide')conceal();
+      else if(b.dataset.planeDir!==undefined)dir=Number(b.dataset.planeDir);
+      else if(b.dataset.planeCell!==undefined)selected=Number(b.dataset.planeCell);
+      else if(b.id==='plane-place'){C.place(d,t,{head:selected,dir});selected=null;}
+      else if(b.id==='plane-undo'){C.undo(d,t);selected=null;}
+      else if(b.id==='plane-random'){C.randomize(d,t);selected=null;}
+      else if(b.id==='plane-lock'){C.lock(d,t);conceal();}
+      else return false;
+    }else if(b.id==='plane-start'&&status==='ready')C.start(d);
+    else if(status==='play'&&b.dataset.planeCell!==undefined){
+      if(Number(b.closest('[data-plane-board]').dataset.planeBoard)!==t)return false;
+      const i=Number(b.dataset.planeCell);
+      if(d.shots[t].includes(i))return false;
+      selected=selected===i?null:i;
+    }else if(status==='play'&&b.id==='plane-fire'&&selected!==null){
+      C.fire(d,t,selected);selected=null;
+    }else if(status==='tie'&&b.id==='plane-rematch'){C.rematch(d);conceal();}
+    else return false;
+    stage.scores=C.scores(d);
+    return true;
+  }
+  function review(stage,members){
+    const d=stage.data;
+    if(C.status(d)!=='won')return '<p class="private-note">这局没有完整的对战记录。</p>';
+    return `<div class="plane-stage pl-review">${[...d.draws,d].map((round,i)=>{
+      const final=i===d.draws.length;
+      const detail=round.shots[0].map((_,j)=>`<li>第 ${j+1} 轮　${[round.first,1-round.first].map(t=>{
+        const cell=round.shots[t][j];
+        return `${team(t)}　${coord(cell)} · ${results[C.hit(round.layouts[1-t],cell)]}`;
+      }).join('　 /　 ')}</li>`).join('');
+      return `<details ${final?'open':''}><summary>第 ${i+1} 局 · ${final?team(C.scores(round).indexOf(2))+'获胜':'平局'} · ${round.shots[0].length} 轮</summary>
+        ${boards(round,members,null,true)}
+        <p class="pl-foot">淡色是未猜到的部位。下方按出手顺序列出双方坐标。</p>
+        <ol>${detail}</ol></details>`;
+    }).join('')}</div>`;
+  }
+  // A skipped rehearsal must also leave a legal, reviewable two-team outcome.
+  function simulate(stage,winner){
+    if(C.status(stage.data)==='won')return;
+    const d=C.create(stage.data.first);
+    for(const t of [0,1]){C.randomize(d,t);C.lock(d,t);}
+    C.start(d);
+    while(C.status(d)==='play'){
+      const t=C.turn(d),layout=d.layouts[1-t];
+      const cell=t===winner?layout[d.shots[t].length].head:
+        Array.from({length:100},(_,i)=>i).find(i=>!d.shots[t].includes(i)&&C.hit(layout,i)==='miss');
+      C.fire(d,t,cell);
+    }
+    stage.data=d;
+    stage.scores=C.scores(d);
+    conceal();
+  }
+  root.AfternoonPlanes=Object.freeze({html,action,conceal,review,simulate});
+})(globalThis);
+
+</script>
+<script>
 (function (root) {
   'use strict';
   const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2280,7 +2786,7 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
 
     function scores(stage){
       const groups=stage.groups||[];
-      return `<section class="postgame-scoreboard"><h3>这关的成绩</h3><div class="postgame-teams">${groups.map((ids,i)=>`<article><strong>${stage.id==='flip'?ids.map(name).join('、'):`${String.fromCharCode(65+i)} 队`}</strong><b>${esc(stage.id==='flip'?stage.data.totals[ids[0]]:stage.scores[i])} 分</b>${stage.id==='flip'?'':`<p>${ids.map(name).join('、')}</p>`}</article>`).join('')}</div><p class="postgame-winners">本关赢家：${stage.winners.length?stage.winners.map(name).join('、'):'没有赢家'}</p></section>`;
+      return `<section class="postgame-scoreboard"><h3>这关的成绩</h3><div class="postgame-teams">${groups.map((ids,i)=>`<article><strong>${stage.id==='flip'?ids.map(name).join('、'):`${String.fromCharCode(65+i)} 队`}</strong><b>${esc(stage.id==='flip'?stage.data.totals[ids[0]]:stage.scores[i])} ${stage.id==='planes'?'个机头':'分'}</b>${stage.id==='flip'?'':`<p>${ids.map(name).join('、')}</p>`}</article>`).join('')}</div><p class="postgame-winners">本关赢家：${stage.winners.length?stage.winners.map(name).join('、'):'没有赢家'}</p></section>`;
     }
     function numbers(stage){
       if(demo())return '<div class="empty-state postgame-sealed">朋友演示继续封存正式数字题。</div>';
@@ -2301,7 +2807,8 @@ dialog{width:min(550px,calc(100% - 32px));max-height:91vh;max-height:91dvh;overf
     }
     function render(){
       if(!chosen)return;
-      let content=chosen.id==='numbers'?numbers(chosen):chosen.id==='quiz'?Q.html(chosen,demo(),{readOnly:true,roster:options.getNight().roster}):chosen.id==='flip'?flip(chosen):timed(chosen);
+      let content=chosen.id==='numbers'?numbers(chosen):chosen.id==='quiz'?Q.html(chosen,demo(),{readOnly:true,roster:options.getNight().roster}):chosen.id==='flip'?flip(chosen):chosen.id==='planes'?root.AfternoonPlanes.review(chosen,i=>chosen.groups[i].map(id=>person(id).name).join('、')):timed(chosen);
+      $('review-start-practice').textContent=chosen.id==='words'?'试玩寻机头':'重新试玩这一关';
       $('review-title').textContent=title(index)+' · 回看';
       $('review-body').innerHTML=`<div class="postgame-review"><p class="postgame-frozen">本场成绩已封存；可以回看题目，也可以重新试玩。</p>${scores(chosen)}${content}</div>`;
     }
@@ -2382,6 +2889,7 @@ window.renderNumberCard=function(){
 <script>
 (() => {
   'use strict';
+  const P=window.AfternoonPlanesCore,Planes=window.AfternoonPlanes;
   const G=window.AfternoonGames,W=window.WitchGame,Q=window.AfternoonQuiz,R=window.AfternoonRoster;
   const params=new URLSearchParams(location.search);
   const HOST_PREVIEW=params.get('host')==='1';
@@ -2398,8 +2906,11 @@ window.renderNumberCard=function(){
     {id:'idioms',title:'打字猜成语',sub:'每组 3 分钟，打字的人不能出现成语里的字',sizes:[2,2,3]},
     {id:'quiz',title:'问答挑战',sub:'三队轮流主答，两分题其他队也可作答；主持人按结果记分',sizes:[2,2,3]},
     {id:'flip',title:'Flip 7',sub:'With a Vengeance · Brutal Mode · 线下发牌，线上计分',sizes:null},
-    {id:'words',title:'尾词造句',sub:'每组 3 分钟，用一句通顺的话留下最后的词',sizes:[2,2,3]}
+    {id:'planes',title:'寻机头',sub:'两队各藏两架飞机，同轮找齐两个机头就换先手重赛',sizes:[3,4]}
   ];
+  const oldWords={id:'words',title:'尾词造句（原版）',sub:'原版存档，可继续本局或改玩寻机头',sizes:[2,2,3]};
+  const stageMeta=i=>night?.stages[i]?.id==='words'?oldWords:META[i];
+  function freshPlanesStage(){return {id:'planes',groups:null,status:'pending',scores:[],winners:[],data:freshGame(META[4])};}
   let names=Array.from({length:7},(_,i)=>`玩家${i+1}`),night=null,rolling=null,draftGroups=null,confirmAction=null,toastHandle,frameKey='',storageOK=true,corruptSave=false,practiceOrigin=null;
   function validNames(a){return R.validNames(a);}
   function restore(raw){
@@ -2409,13 +2920,27 @@ window.renderNumberCard=function(){
     const w=W.restore(n.witch),ids=w.players.map(p=>p.id);
     if(n.roster.some((p,i)=>p.id!==w.players[i].id||p.name!==w.players[i].name))bad();
     n.stages.forEach((s,i)=>{
-      if(!obj(s)||s.id!==META[i].id||!['pending','playing','whisper','complete'].includes(s.status)||!Array.isArray(s.scores)||!s.scores.every(Number.isFinite)||!Array.isArray(s.winners)||s.winners.some(id=>!ids.includes(id))||!obj(s.data))bad();
+      // Only replace unplayed fifth stages. Old results remain available.
+      if(i===4&&s?.id==='words'&&s.status==='pending')s=n.stages[i]=freshPlanesStage();
+      const old=i===4&&s?.id==='words';
+      if(!obj(s)||(!old&&s.id!==META[i].id)||!['pending','playing','whisper','complete'].includes(s.status)||!Array.isArray(s.scores)||!s.scores.every(Number.isFinite)||!Array.isArray(s.winners)||s.winners.some(id=>!ids.includes(id))||!obj(s.data))bad();
       if(s.groups!==null){if(!Array.isArray(s.groups)||s.groups.some(g=>!Array.isArray(g)||!g.length)||s.groups.flat().length!==7||new Set(s.groups.flat()).size!==7||s.groups.flat().some(id=>!ids.includes(id)))bad();if(s.status!=='pending'&&s.scores.length!==s.groups.length)bad();}
       else if(s.status!=='pending')bad();
       const d=s.data;
       if(s.id==='numbers'){if(d.state!==null&&!obj(d.state)||typeof d.complete!=='boolean')bad();}
       else if(s.id==='flip'){
         if(!obj(d.totals)||!obj(d.draft)||!ids.every(id=>Number.isSafeInteger(d.totals[id])&&['string','number'].includes(typeof d.draft[id]))||!Array.isArray(d.rounds)||d.rounds.some(r=>!obj(r)||!obj(r.before)||!obj(r.delta)||!ids.every(id=>Number.isSafeInteger(r.before[id])&&Number.isSafeInteger(r.delta[id]))))bad();
+      }else if(s.id==='planes'){
+        P.validate(d);
+        if(s.groups&&(s.groups.length!==2||s.groups[0].length!==3||s.groups[1].length!==4))bad();
+        if(s.status!=='pending'){
+          const scores=P.scores(d);
+          if(s.scores.some((value,index)=>value!==scores[index]))bad();
+          if(['complete','whisper'].includes(s.status)){
+            const winners=s.groups[scores.indexOf(2)];
+            if(P.status(d)!=='won'||winners.length!==s.winners.length||winners.some(id=>!s.winners.includes(id)))bad();
+          }
+        }
       }else if(s.id==='quiz'){
         if(typeof d.question!=='string'||!['string','number'].includes(typeof d.points)||!Number.isInteger(d.number)||!Array.isArray(d.events)||d.events.some(e=>!obj(e)||!Number.isInteger(e.team)||!Number.isFinite(e.delta)))bad();Q.ensure(d,DEMO);Q.validate(d,DEMO);
       }else{
@@ -2444,7 +2969,7 @@ window.renderNumberCard=function(){
   }
   readRosterLink();
   const stage=()=>night.stages[night.stageIndex];
-  const meta=()=>META[night.stageIndex];
+  const meta=()=>stageMeta(night.stageIndex);
   const person=id=>night.roster.find(x=>x.id===id);
   const teamName=i=>`${String.fromCharCode(65+i)} 队`;
   const teamMembers=(s,i)=>s.groups[i].map(id=>person(id).name).join('、');
@@ -2457,9 +2982,13 @@ window.renderNumberCard=function(){
   function hide(id){const d=$(id);if(!d.hasAttribute('open'))return;if(typeof d.close==='function')d.close();else{d.removeAttribute('open');d.dispatchEvent(new Event('close'));}}
   function ask(title,text,fn,label='确认'){$('confirm-title').textContent=title;$('confirm-copy').textContent=text;$('confirm-action').textContent=label;confirmAction=fn;show('confirm-dialog');}
   function concealChild(){if(night&&$('game-frame').contentWindow)$('game-frame').contentWindow.postMessage({type:'afternoon:conceal',token:night.id},location.protocol==='file:'?'*':location.origin);}
-  function curtain(){concealQuiz();concealChild();finale.conceal();postgame.close();['host-tools-dialog','edit-names-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
+  function hidePlanes(){
+    Planes.conceal();
+    if(night?.phase==='game'&&stage().id==='planes')$('game-controls').innerHTML=Planes.html(stage(),i=>teamMembers(stage(),i));
+  }
+  function curtain(){hidePlanes();concealQuiz();concealChild();finale.conceal();postgame.close();['host-tools-dialog','edit-names-dialog','confirm-dialog','flip-rules-dialog','question-dialog'].forEach(hide);confirmAction=null;show('curtain-dialog');}
   function concealQuiz(){if(night?.phase==='game'&&meta().id==='quiz'){Q.conceal(stage());save();$('game-controls').innerHTML=quizHTML(stage());hide('question-dialog');}}
-  function freshGame(m){if(m.id==='flip')return{totals:Object.fromEntries(W.IDS.map(id=>[id,0])),draft:Object.fromEntries(W.IDS.map(id=>[id,0])),rounds:[]};if(m.id==='quiz'){const d={question:'',points:1,number:1,events:[]};Q.ensure(d,DEMO);return d;}if(m.id==='numbers')return{state:null,complete:false};return{teamIndex:0,timers:Array.from({length:3},()=>({remainingMs:180000,runningUntil:null})),done:[false,false,false],text:'',pair:null,locked:false};}
+  function freshGame(m){if(m.id==='planes')return P.create(Math.random()<0.5?0:1);if(m.id==='flip')return{totals:Object.fromEntries(W.IDS.map(id=>[id,0])),draft:Object.fromEntries(W.IDS.map(id=>[id,0])),rounds:[]};if(m.id==='quiz'){const d={question:'',points:1,number:1,events:[]};Q.ensure(d,DEMO);return d;}if(m.id==='numbers')return{state:null,complete:false};return{teamIndex:0,timers:Array.from({length:3},()=>({remainingMs:180000,runningUntil:null})),done:[false,false,false],text:'',pair:null,locked:false};}
   function createNight(roster){const id=globalThis.crypto?.randomUUID?.()||`night-${Date.now()}-${Math.random().toString(36).slice(2)}`;return{version:1,id,roster:roster.map((name,i)=>({id:`p${i+1}`,name})),witch:W.createGame(roster),stageIndex:0,phase:'briefing',demoOracleOutcome:'lose',stages:META.map(m=>({id:m.id,groups:null,status:'pending',scores:[],winners:[],data:freshGame(m)})),extra:null};}
   function selectViews(active){['setup-view','group-view','play-view','embed-view','demo-puzzle-view','final-view'].forEach(id=>$(id).hidden=id!==active);$('whisper-footer').hidden=!(night&&['briefing','whisper'].includes(night.phase));}
   function sendInit(){if(!night)return;const kind=$('game-frame').dataset.kind;const packet={type:'afternoon:init',token:night.id,state:kind==='witch'?night.witch:stage().data.state,teams:{A:'A 队',B:'B 队'}};$('game-frame').contentWindow.postMessage(packet,location.protocol==='file:'?'*':location.origin);}
@@ -2491,10 +3020,18 @@ window.renderNumberCard=function(){
     const s=stage();s.groups=night.roster.map(p=>[p.id]);s.scores=s.groups.map(()=>0);s.status='playing';night.phase='game';save();
   }
   function render(){
-    enterFlipDirectly();renderDemoControls();if(!night||night.phase!=='final')finale.conceal();
+    enterFlipDirectly();
+    const planesActive=night?.phase==='game'&&stage().id==='planes';
+    if(!planesActive){
+      Planes.conceal();
+      if($('play-view').classList.contains('plane-view'))$('game-controls').replaceChildren();
+    }
+    $('play-view').classList.toggle('plane-view',planesActive);
+    document.body.classList.toggle('plane-active',planesActive);
+    renderDemoControls();if(!night||night.phase!=='final')finale.conceal();
     $('roster-open').textContent=night?(HOST_PREVIEW?'重新预览':DEMO?'重新演示':'重新开场'):'编辑名单';$('host-tools-open').disabled=!night;
     $('save-status').textContent=practiceOrigin?'本次试玩不改动本场记录':corruptSave?'旧进度无法读取，请确认后重新开场。':storageOK?(HOST_PREVIEW?'主持人预览单独保存 · 正式场次保留':DEMO?'演示进度单独保存 · 正式场次保留':'进度保存在这台设备的当前浏览器'):'保存失败，请保持此页打开';
-    $('stage-nav').innerHTML=META.map((m,i)=>`<button class="stage-step ${night&&i===night.stageIndex?'is-active':''} ${night?.stages[i].status==='complete'?'is-complete':''}" data-stage="${i}" ${!night||practiceOrigin||i>night.stageIndex?'disabled':''}><span class="step-number">${i+1}</span><span class="step-name">${m.title}</span><span class="step-status">${night?.stages[i].status==='complete'?'已完成':night&&i===night.stageIndex?'当前':'待开启'}</span></button>`).join('');
+    $('stage-nav').innerHTML=META.map((m,i)=>`<button class="stage-step ${night&&i===night.stageIndex?'is-active':''} ${night?.stages[i].status==='complete'?'is-complete':''}" data-stage="${i}" ${!night||practiceOrigin||i>night.stageIndex?'disabled':''}><span class="step-number">${i+1}</span><span class="step-name">${stageMeta(i).title}</span><span class="step-status">${night?.stages[i].status==='complete'?'已完成':night&&i===night.stageIndex?'当前':'待开启'}</span></button>`).join('');
     if(!night){selectViews('setup-view');$('status-title').textContent='五个大关，一场平安夜';$('status-copy').textContent='先确认七人名单，再分配秘密身份。所有关卡与密谈会自动衔接。';$('phase-badge').textContent='准备开场';$('name-fields').innerHTML=names.map((n,i)=>`<label class="field">来客 ${i+1}<input name="person-${i}" maxlength="20" value="${esc(n)}" autocomplete="off" required></label>`).join('');return;}
     const s=stage(),m=meta();
     $('phase-badge').textContent=practiceOrigin?'关卡试玩':{briefing:'确认身份',group:'滚动分组',game:'游戏进行中',whisper:'女巫密谈',final:'夜宴揭晓'}[night.phase];
@@ -2504,14 +3041,25 @@ window.renderNumberCard=function(){
     if(['briefing','whisper'].includes(night.phase)){selectViews('embed-view');ensureFrame('witch');$('embedded-finish').hidden=true;$('embed-note').textContent=night.phase==='briefing'?'逐一确认身份和初始药瓶后，由主持人开始第一关。':'密谈完成按钮会推进到下一位；暂时收起不会跳过行动。';const r=W.currentRound(night.witch);$('next-stage').disabled=night.phase==='whisper'&&r?.status!=='completed';$('next-stage').textContent=night.phase==='briefing'?'身份已确认，开始第一关':night.stageIndex===4?'所有人到齐，揭晓结局':'七人密谈结束，进入下一关';return;}
     if(night.phase==='game'&&m.id==='numbers'&&DEMO){selectViews('demo-puzzle-view');$('demo-number-teams').innerHTML=teamSummary(s);return;}
     if(night.phase==='game'&&m.id==='numbers'){selectViews('embed-view');ensureFrame('numbers');$('embed-note').textContent=s.groups.map((_,i)=>`${teamName(i)}：${teamMembers(s,i)}`).join('　｜　');$('embedded-finish').hidden=true;return;}
-    if(night.phase==='game'){selectViews('play-view');$('game-heading').textContent=m.title;$('game-description').textContent=m.sub;$('team-board').classList.toggle('flip-teams',m.id==='flip');$('team-board').innerHTML=teamSummary(s);$('game-controls').innerHTML=m.id==='quiz'?quizHTML(s):m.id==='flip'?flipHTML(s):timedHTML(s);$('finish-game').textContent=m.id==='flip'?'游戏完成，前三名进入赢家组':'本关结束，进入密谈';$('finish-game').disabled=m.id==='flip'?(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft)):['idioms','words'].includes(m.id)?!s.data.done.every(Boolean):false;if(practiceOrigin){$('finish-game').textContent='结束试玩，返回结局';$('finish-game').disabled=false;}return;}
+    if(planesActive){
+      selectViews('play-view');
+      const done=P.status(s.data)==='won';
+      $('game-heading').textContent=m.title;
+      $('team-board').replaceChildren();
+      $('game-controls').innerHTML=Planes.html(s,i=>teamMembers(s,i));
+      $('finish-game').disabled=!done&&!practiceOrigin;
+      $('finish-game').textContent=practiceOrigin?'结束试玩，返回结局':'确认赢家，进入最后一次密谈';
+      $('play-view').classList.toggle('plane-finished',done||!!practiceOrigin);
+      return;
+    }
+    if(night.phase==='game'){selectViews('play-view');$('game-heading').textContent=m.title;$('game-description').textContent=m.sub;$('team-board').classList.toggle('flip-teams',m.id==='flip');$('team-board').innerHTML=teamSummary(s);$('game-controls').innerHTML=m.id==='quiz'?quizHTML(s):m.id==='flip'?flipHTML(s):(s.id==='words'?button('use-planes','改玩寻机头'):'')+timedHTML(s);$('finish-game').textContent=m.id==='flip'?'游戏完成，前三名进入赢家组':'本关结束，进入密谈';$('finish-game').disabled=m.id==='flip'?(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft)):['idioms','words'].includes(m.id)?!s.data.done.every(Boolean):false;if(practiceOrigin){$('finish-game').textContent='结束试玩，返回结局';$('finish-game').disabled=false;}return;}
     if(night.phase==='final'){selectViews('final-view');finale.render();}
   }
   function pauseTimer(){if(night?.phase==='game'&&meta().id==='quiz'){Q.pause(stage());return;}if(!night||night.phase!=='game'||!['idioms','words'].includes(meta().id))return;const d=stage().data,t=d.timers[d.teamIndex];if(t.runningUntil!==null){t.remainingMs=G.timerRemaining(t,Date.now());t.runningUntil=null;}}
   function beginWhisper(winners){if(practiceOrigin)return;if(night.phase!=='game'||stage().status==='whisper')return;pauseTimer();const s=stage();s.winners=[...new Set(winners)];s.status='whisper';night.witch=W.startRound(night.witch,{title:meta().title,winnerIds:s.winners,isFinal:night.stageIndex===4});night.phase='whisper';concealChild();change();}
-  function endMinigame(){if(practiceOrigin){exitPractice();return;}const s=stage(),m=meta();if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
+  function endMinigame(){if(practiceOrigin){exitPractice();return;}const s=stage(),m=meta();if(m.id==='planes'&&P.status(s.data)!=='won')return toast('请先完成寻机头，平局需要重赛。');if(m.id==='flip'){if(!s.data.rounds.length||!G.canFinishFlip(s.data.totals)||!cleanFlipDraft(s.data.draft))return toast('请先结算整轮，并确保至少一人的累计分达到 200。');}else if(['idioms','words'].includes(m.id)&&!s.data.done.every(Boolean))return toast('请先完成三个组的挑战。');const winners=m.id==='flip'?G.flipWinners(s.data.totals):G.topTeamWinnerIds(s.groups,s.scores);ask('本关结束，进入密谈？',`获胜者：${winners.map(id=>person(id).name).join('、')}。确认后会锁定本关得分并生成入场顺序。`,()=>beginWhisper(winners),'确认结果，进入密谈');}
   function exportNight(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),mode:HOST_PREVIEW?'host-preview':DEMO?'demo':'live',game:night},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=HOST_PREVIEW?'平安夜主持预览存档.json':DEMO?'平安夜演示存档.json':'平安夜主持存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('edit-names-open','修改七人姓名','primary-button')}${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${META[i].title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
+  function hostTools(){$('host-tools-body').innerHTML=`<p class="private-note">此页包含秘密，仅供主持人查看。导出文件会包含完整身份和查验记录。</p>${button('edit-names-open','修改七人姓名','primary-button')}${button('export-night','导出主持存档','secondary-button')}<div class="table-scroll"><table class="scoreboard-table"><thead><tr><th>来客</th><th>身份</th><th>左瓶</th><th>右瓶</th></tr></thead><tbody>${night.witch.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${{harmony:'调和派',purity:'纯化派',oracle:'占卜师'}[p.role]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[0]]}</td><td>${{A:'解药',P:'毒药',E:'空瓶'}[p.potions[1]]}</td></tr>`).join('')}</tbody></table></div><div class="round-history">${night.stages.map((s,i)=>`<p>${i+1}. ${stageMeta(i).title} · ${s.status==='complete'?'已完成':s.status==='whisper'?'密谈中':s.status==='playing'?'游戏中':'待开始'}${s.winners.length?` · 获胜者 ${s.winners.map(id=>esc(person(id).name)).join('、')}`:''}</p>`).join('')}</div>`;show('host-tools-dialog');}
   function rules(){$('flip-rules-body').innerHTML='<p>轮流选择继续翻牌或停牌；通常翻到重复数字会爆掉。有人集齐七张不同数字牌，或全员停牌／爆掉，本轮结束。</p><p>结算先合计数字，遇 ÷2 先除二向下取整，再处理减分。Brutal Mode 允许本轮负分、向已爆掉者打出修正牌；Flip 7 奖励可选自己加 15，或另一人减 15。</p><p>停牌后仍可能受行动牌影响。特殊牌与连锁效果以规则书为准。</p><p><strong>本活动：</strong>整轮结算后至少一人达到 200 才结束，取总分前三名；与第三名同分者全部算赢家。</p><p><a href="https://gamers-hq.de/media/pdf/fd/17/0a/26_FLIP_7_VENGEANCE_RULES_C.pdf" target="_blank" rel="noopener noreferrer">查看 With a Vengeance 规则书（PDF）</a></p>';show('flip-rules-dialog');}
 
   const finale=window.AfternoonFinale.create({container:$('finale-stage'),getNight:()=>night,save,toast,isDemo:()=>DEMO,canSkip:REHEARSAL});
@@ -2520,6 +3068,7 @@ window.renderNumberCard=function(){
     if(!canReview()||!Number.isInteger(index)||index<0||index>=META.length)return;
     postgame.close();hide('question-dialog');concealChild();practiceOrigin=night;night=clone(practiceOrigin);
     night.id=`practice-${globalThis.crypto?.randomUUID?.()||Date.now()}`;night.phase='game';night.stageIndex=index;
+    if(index===4&&stage().id==='words')night.stages[4]=freshPlanesStage();
     const s=stage();s.data=freshGame(meta());s.groups=meta().id==='flip'?night.roster.map(p=>[p.id]):s.groups||groupsForStage();s.scores=s.groups.map(()=>0);s.status='playing';s.winners=[];
     if(s.id==='words')s.data.pair=G.randomInitialPair();frameKey='';draftGroups=null;render();window.scrollTo({top:0,behavior:'auto'});
   }
@@ -2527,7 +3076,7 @@ window.renderNumberCard=function(){
     if(!practiceOrigin)return;pauseTimer();concealChild();postgame.close();hide('question-dialog');hide('host-tools-dialog');hide('edit-names-dialog');hide('flip-rules-dialog');
     night=practiceOrigin;practiceOrigin=null;names=night.roster.map(p=>p.name);frameKey='';draftGroups=null;render();
   }
-  const postgame=window.AfternoonPostgame.create({getNight:()=>night,canOpen:canReview,meta:META,isDemo:()=>DEMO,show,hide,startPractice,toast});
+  const postgame=window.AfternoonPostgame.create({getNight:()=>night,canOpen:canReview,meta:stageMeta,isDemo:()=>DEMO,show,hide,startPractice,toast});
   $('practice-exit').addEventListener('click',exitPractice);
   $('finale-stage').addEventListener('click',e=>attempt(()=>{if(e.target.closest('#recap-open'))postgame.recap();const b=e.target.closest('[data-review-stage]');if(b)postgame.open(Number(b.dataset.reviewStage));}));
 
@@ -2546,10 +3095,11 @@ window.renderNumberCard=function(){
     $('demo-outcome').value=night?.demoOracleOutcome||'lose';
     $('demo-advance').disabled=!night||night.phase==='final';
     $('demo-finale').disabled=!night||night.phase==='final';
+    $('demo-planes').hidden=!night||night.stageIndex>=4;
     $('demo-advance').textContent=({briefing:'跳过身份确认',group:'跳过抽签，进入本关',game:'模拟本关结束',whisper:'跳过剩余密谈',final:HOST_PREVIEW?'预览已到收尾':'演示已到收尾'})[night?.phase]||(HOST_PREVIEW?'先开始预览':'先开始演示');
-    const s=night?stage():null,hasTeams=!!(s?.groups&&night.phase==='game'&&s.id!=='flip');
+    const s=night?stage():null,hasTeams=!!(s?.groups&&night.phase==='game'&&s.id!=='flip'&&!(s.id==='planes'&&P.status(s.data)==='won'));
     $('demo-winner-field').hidden=!hasTeams;
-    if(hasTeams){const selected=String(s.data.demoWinner??'0');$('demo-winner').innerHTML=s.groups.map((_,i)=>`<option value="${i}" ${selected===String(i)?'selected':''}>${teamName(i)}</option>`).join('')+`<option value="all" ${selected==='all'?'selected':''}>全部同分</option>`;}
+    if(hasTeams){const selected=String(s.data.demoWinner??'0');$('demo-winner').innerHTML=s.groups.map((_,i)=>`<option value="${i}" ${selected===String(i)?'selected':''}>${teamName(i)}</option>`).join('')+(s.id==='planes'?'':`<option value="all" ${selected==='all'?'selected':''}>全部同分</option>`);}
   }
   function prepareDemoGame(){
     const s=stage();s.groups=s.groups||groupsForStage();s.scores=s.groups.map(()=>0);s.status='playing';
@@ -2557,7 +3107,10 @@ window.renderNumberCard=function(){
   }
   function finishDemoGame(){
     const s=stage(),winner=s.data.demoWinner??'0';let winners;
-    if(s.id==='flip'){
+    if(s.id==='planes'){
+      Planes.simulate(s,winner==='1'?1:0);
+      winners=G.topTeamWinnerIds(s.groups,s.scores);
+    }else if(s.id==='flip'){
       winners=s.groups.slice(0,3).flat();const delta=Object.fromEntries(W.IDS.map(id=>[id,winners.includes(id)?220-winners.indexOf(id)*20:0]));
       s.data.rounds=[{before:Object.fromEntries(W.IDS.map(id=>[id,0])),delta:clone(delta)}];s.data.totals=delta;s.data.draft=Object.fromEntries(W.IDS.map(id=>[id,0]));
     }else{const selected=winner==='all'?s.groups.map((_,i)=>i):[Number(winner)];s.scores=s.groups.map((_,i)=>selected.includes(i)?10:0);winners=selected.flatMap(i=>s.groups[i]);}
@@ -2587,6 +3140,11 @@ window.renderNumberCard=function(){
   $('demo-winner').addEventListener('change',e=>{if(REHEARSAL&&night){stage().data.demoWinner=e.target.value;save();}});
   $('demo-advance').addEventListener('click',()=>attempt(()=>{demoStep();change();}));
   $('demo-number-next').addEventListener('click',()=>attempt(()=>{if(practiceOrigin){exitPractice();return;}demoStep();change();}));
+  $('demo-planes').addEventListener('click',()=>attempt(()=>{
+    if(!REHEARSAL||!night||practiceOrigin)return;
+    for(let step=0;night.stageIndex<4&&step<18;step++)demoStep();
+    change();
+  }));
   $('demo-finale').addEventListener('click',()=>attempt(()=>{if(!REHEARSAL||!night)return;for(let step=0;night.phase!=='final'&&step<20;step++)demoStep();change();}));
 
   $('setup-form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);const roster=Array.from({length:7},(_,i)=>String(form.get(`person-${i}`)||'').trim());if(!validNames(roster))return toast('请填写七个不同的名字。');const fn=()=>{names=roster;night=createNight(roster);frameKey='';change();};if(corruptSave)ask('重新开场？','无法读取的旧进度会被新场次覆盖。',fn);else attempt(fn);});
@@ -2619,6 +3177,19 @@ window.renderNumberCard=function(){
   });
   $('game-controls').addEventListener('change',e=>{if(e.target.id==='quiz-history-select'&&night?.phase==='game'&&meta().id==='quiz'){attempt(()=>{Q.navigate(stage(),Number(e.target.value),DEMO);change();});return;}if(e.target.id==='active-team'){pauseTimer();stage().data.teamIndex=Number(e.target.value);stage().data.text='';stage().data.locked=false;if(meta().id==='words')stage().data.pair=G.randomInitialPair(stage().data.pair);change();}});
   $('game-controls').addEventListener('click',e=>attempt(()=>{const b=e.target.closest('button');if(!b)return;const s=stage(),d=s.data,id=b.id;
+    if(s.id==='planes'){
+      if(night.phase!=='game'||b.disabled)return;
+      if(Planes.action(s,b)){
+        change();
+        if(['plane-unlock','plane-lock','plane-start','plane-hide','plane-rematch'].includes(id))$('play-view').scrollIntoView({block:'start'});
+      }
+      return;
+    }
+    if(s.id==='words'&&id==='use-planes'){
+      ask('改玩寻机头？','保留前四关和密谈记录，清空原版第五关的分数后重新分队。',()=>{
+        night.stages[4]=freshPlanesStage();night.phase='group';draftGroups=null;change();
+      },'切换第五关');return;
+    }
     if(s.id==='quiz'){
       const gallery=b.dataset.quizAnswerIndex;
       if(id==='quiz-image'||id==='quiz-answer-image'||gallery!==undefined){
@@ -2656,13 +3227,14 @@ window.renderNumberCard=function(){
   window.addEventListener('hashchange',()=>attempt(()=>readRosterLink(true)));
   $('host-tools-dialog').addEventListener('close',()=>$('host-tools-body').replaceChildren());
   $('question-dialog').addEventListener('close',()=>{$('question-body').replaceChildren();$('question-dialog').classList.remove('quiz-image-dialog');});
-  $('stage-nav').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b||!night||practiceOrigin)return;if(canReview()){postgame.open(Number(b.dataset.stage));return;}if(Number(b.dataset.stage)>=night.stageIndex)return;const i=Number(b.dataset.stage),s=night.stages[i];$('question-title').textContent=META[i].title+' · 本关成绩';$('question-body').innerHTML='<div class="round-history">'+s.groups.map((ids,j)=>'<p><strong>'+esc(ids.map(id=>person(id).name).join('、'))+'</strong> · '+(s.id==='flip'?s.data.totals[ids[0]]:s.scores[j])+' 分</p>').join('')+'</div><p>获胜者：'+s.winners.map(id=>esc(person(id).name)).join('、')+'</p>';show('question-dialog');});
+  $('stage-nav').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b||!night||practiceOrigin)return;if(canReview()){postgame.open(Number(b.dataset.stage));return;}if(Number(b.dataset.stage)>=night.stageIndex)return;const i=Number(b.dataset.stage),s=night.stages[i];$('question-title').textContent=stageMeta(i).title+' · 本关成绩';$('question-body').innerHTML='<div class="round-history">'+s.groups.map((ids,j)=>'<p><strong>'+esc(ids.map(id=>person(id).name).join('、'))+'</strong> · '+(s.id==='flip'?s.data.totals[ids[0]]:s.scores[j])+' 分</p>').join('')+'</div><p>获胜者：'+s.winners.map(id=>esc(person(id).name)).join('、')+'</p>';show('question-dialog');});
   $('veil-button').addEventListener('click',curtain);$('curtain-close').addEventListener('click',()=>hide('curtain-dialog'));$('curtain-dialog').addEventListener('close',()=>{if(night?.phase==='final')finale.render();});
   $('confirm-action').addEventListener('click',()=>{const fn=confirmAction;confirmAction=null;hide('confirm-dialog');if(fn)attempt(fn);});$('confirm-cancel').addEventListener('click',()=>{confirmAction=null;hide('confirm-dialog');});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)hide(b.dataset.close);});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){concealQuiz();concealChild();hide('host-tools-dialog');hide('edit-names-dialog');finale.conceal();}else if(night?.phase==='final')finale.render();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){hidePlanes();concealQuiz();concealChild();hide('host-tools-dialog');hide('edit-names-dialog');finale.conceal();}else if(night?.phase==='final')finale.render();});
   window.addEventListener('message',e=>{if(!night||e.source!==$('game-frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='afternoon:ready'){sendInit();return;}if(d.type!=='afternoon:state'||d.token!==night.id)return;attempt(()=>{if(d.kind==='witch'&&['briefing','whisper'].includes(night.phase)){const next=W.restore(d.state);if(next.rounds.length!==night.witch.rounds.length||W.currentRound(next)?.id!==W.currentRound(night.witch)?.id)return;next.players.forEach(p=>{p.name=person(p.id).name;});night.witch=next;save();render();}else if(d.kind==='numbers'&&!DEMO&&night.phase==='game'&&meta().id==='numbers'){stage().data.state=clone(d.state);stage().data.complete=d.complete===true;stage().scores=[d.scores.A,d.scores.B];save();if(d.complete===true&&!practiceOrigin){const indices=d.winnerTeams.map(t=>t==='A'?0:1);beginWhisper(indices.flatMap(i=>stage().groups[i]));}}});});
   setInterval(()=>{if(night?.phase==='game'&&meta().id==='quiz'){if(Q.tick(stage())){change();toast('本题时间到，请主持人确认答案后记分。');}return;}if(!night||night.phase!=='game'||!['idioms','words'].includes(meta().id))return;const d=stage().data,t=d.timers[d.teamIndex];if(t.runningUntil===null)return;const ms=G.timerRemaining(t,Date.now());const el=$('timer-value');if(el){el.textContent=clockText(ms);el.classList.toggle('is-urgent',ms<=10000);}if(ms===0){t.remainingMs=0;t.runningUntil=null;d.done[d.teamIndex]=true;change();toast('本组时间到。');}},200);
+  window.addEventListener('pagehide',hidePlanes);
   window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{practiceOrigin=null;postgame.close();night=e.newValue?restore(e.newValue):null;clearInterval(rolling);rolling=null;draftGroups=null;frameKey='';concealChild();render();curtain();}catch(_){toast('另一窗口的进度无法读取，当前画面已保留。');}});
   render();$('runtime-notice').hidden=true;
 })();
